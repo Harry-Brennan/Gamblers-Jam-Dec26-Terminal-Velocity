@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="1_sj08y"]
 [ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_w13fm"]
 [ext_resource type="Texture2D" uid="uid://dhgn40q10foj" path="res://texture_07.png" id="3_vs2o0"]
+[ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="4_m67uy"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w13fm"]
 panorama = ExtResource("1_w13fm")
@@ -36,3 +37,16 @@ use_collision = true
 collision_layer = 4
 size = Vector3(50, 1, 50)
 material = SubResource("StandardMaterial3D_487v6")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D" unique_id=1811370987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7379913, -12.770185)
+use_collision = true
+collision_layer = 4
+size = Vector3(23.136963, 1, 15.543213)
+material = SubResource("StandardMaterial3D_487v6")
+
+[node name="Checkpoint" parent="." unique_id=872184042 instance=ExtResource("4_m67uy")]
+transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 0.13338089)
+
+[node name="Checkpoint2" parent="." unique_id=1633943178 instance=ExtResource("4_m67uy")]
+transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 11.133381)

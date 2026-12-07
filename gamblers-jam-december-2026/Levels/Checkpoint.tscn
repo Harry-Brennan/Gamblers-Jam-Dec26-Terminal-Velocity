@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://hvnn7oaktnfq"]
+
+[ext_resource type="Script" uid="uid://b5r1lpyg4gdnh" path="res://Levels/Checkpoint.gd" id="1_631uh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_487v6"]
+
+[node name="Checkpoint" type="Node3D" unique_id=872184042]
+script = ExtResource("1_631uh")
+
+[node name="Checkpoint Area" type="Area3D" parent="." unique_id=429635453]
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape3D" parent="Checkpoint Area" unique_id=1997660354]
+shape = SubResource("BoxShape3D_487v6")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[connection signal="body_shape_entered" from="Checkpoint Area" to="." method="_on_checkpoint_area_body_shape_entered"]

@@ -7,15 +7,37 @@ const JUMP_VELOCITY = 4.5
 var movement_lerp_speed = 3.0
 var direction = Vector3.ZERO
 
+var sliding : bool = false
+var sliding_collision_height : float = 1
+var collision_lerp_speed = 2
+var sliding_required_velocity = 5
+@onready var sliding_standup_ray = %"Sliding Standup Ray"
+
+
+@onready var collision_shape : CollisionShape3D = $"Player Collision"
+
+var current_checkpoint : Node3D = null
+
+
 
 func _physics_process(delta):
+	#print(-global_transform.basis.z.dot(velocity))
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding():
 		velocity.y = JUMP_VELOCITY
+	
+	if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity:
+		_sliding()
+	else:
+		sliding = false
+		if sliding_standup_ray.is_colliding():
+			_death()
+
+	collision_shape.shape.height = lerp(collision_shape.shape.height, sliding_collision_height if sliding else 2.0, (collision_lerp_speed * 0.04) if sliding else (collision_lerp_speed * 0.04) * 2)
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -31,3 +53,29 @@ func _physics_process(delta):
 
 	move_and_slide()
 	
+func _sliding():
+	sliding = true
+
+func _death():
+	$"Camera Fade"._start_camera_fade(true)
+
+func _respawn():
+	
+	if current_checkpoint:
+		global_position = current_checkpoint.global_position
+		global_rotation = current_checkpoint.global_rotation
+		velocity = Vector3.ZERO
+	else:
+		global_position = Vector3(0,1,0)
+		global_rotation = Vector3(0,0,0)
+		velocity = Vector3.ZERO
+		
+	await get_tree().create_timer(.5).timeout
+	$"Camera Fade"._start_camera_fade(false)
+	$"Optional Trackers Display"._reset_timer()
+
+func _reached_checkpoint(checkpoint : Node3D):
+	current_checkpoint = checkpoint
+
+func _reached_end_level():
+	pass
