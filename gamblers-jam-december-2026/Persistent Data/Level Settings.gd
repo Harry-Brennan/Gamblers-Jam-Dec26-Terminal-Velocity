@@ -22,3 +22,12 @@ func _increment_current_level() -> String:
 			return "Null"
 	else:
 		return level_names[levels_completed.size() - 1]
+
+func _format_level_name(_level_index : int) -> String:
+	if _level_index <= (level_names.size() - 1):
+		var unformatted_name = level_names[_level_index]
+		var formatted_name = unformatted_name.substr(13, unformatted_name.length() - 5)
+		formatted_name = formatted_name.substr(0, formatted_name.length() - 5)
+		return formatted_name
+	else:
+		return "Null"

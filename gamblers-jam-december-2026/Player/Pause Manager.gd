@@ -14,7 +14,7 @@ func _process(delta):
 			_pause()
 
 func _pause():
-	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	paused = true
 	get_tree().paused = true
 	$"..".visible = true

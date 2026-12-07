@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://buyvxftv84qnl" path="res://Player/Camera Controller.gd" id="2_q3lat"]
 [ext_resource type="Script" uid="uid://3vwixo1y2w5v" path="res://Player/Camera_Fade.gd" id="3_tok1r"]
 [ext_resource type="Script" uid="uid://hp40muhr4io1" path="res://Player/Optional_Trackers_Display.gd" id="4_ddoul"]
+[ext_resource type="Shader" uid="uid://bpnfmdl11237g" path="res://Shaders/FishEye.gdshader" id="5_0j2ni"]
 [ext_resource type="Script" uid="uid://dvt7xh8a8i4mn" path="res://Player/Pause Manager.gd" id="5_8g4oa"]
 [ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="6_6ysni"]
 [ext_resource type="PackedScene" uid="uid://bvr2eqy6vh4yt" path="res://UI/Options.tscn" id="7_vlldt"]
@@ -11,6 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v0k0e"]
+shader = ExtResource("5_0j2ni")
+shader_parameter/fish_intensity = 2.000000095
 
 [node name="Player" type="CharacterBody3D" unique_id=278132283 groups=["Player"]]
 collision_mask = 30
@@ -71,31 +76,39 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
+metadata/_edit_use_anchors_ = true
 
 [node name="Speed Tracker" type="Label" parent="Optional Trackers Display/Control" unique_id=766025754]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
+anchors_preset = -1
+anchor_left = 1.0477431
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 1.0477431
 anchor_bottom = 0.5
-offset_left = -162.0
-offset_top = -76.0
-offset_right = -19.0
-offset_bottom = -53.0
+offset_left = -220.0
+offset_top = -82.0
+offset_right = -77.0
+offset_bottom = 20.0
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_font_sizes/font_size = 74
 text = "0"
+metadata/_edit_use_anchors_ = true
 
 [node name="Timer" type="Label" parent="Optional Trackers Display/Control" unique_id=1291899703]
 unique_name_in_owner = true
-layout_mode = 0
-offset_left = 983.0
-offset_top = 317.0
-offset_right = 1135.0
-offset_bottom = 392.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.047743056
+anchor_right = 0.047743056
+offset_left = 932.0
+offset_top = 313.5
+offset_right = 1084.0
+offset_bottom = 415.5
+theme_override_font_sizes/font_size = 74
 text = "0.00"
+metadata/_edit_use_anchors_ = true
 
 [node name="Pause Layer" type="CanvasLayer" parent="." unique_id=1227775186]
 process_mode = 3
@@ -158,6 +171,18 @@ visible = false
 
 [node name="LevelSelect" parent="Level Complete Layer" unique_id=1264929879 instance=ExtResource("9_j23h2")]
 visible = false
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1672511480]
+material = SubResource("ShaderMaterial_v0k0e")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Resume" to="Pause Layer/Pause Manager" method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]

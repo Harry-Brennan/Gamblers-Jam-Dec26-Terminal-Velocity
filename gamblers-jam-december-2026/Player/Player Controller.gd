@@ -21,8 +21,16 @@ var current_checkpoint : Node3D = null
 var number_of_restarts : int = 0
 @onready var optional_trackers : CanvasLayer = $"Optional Trackers Display"
 
+var listening_for_movement_input : bool = true
 
 func _physics_process(delta):
+	
+	if listening_for_movement_input:
+		if Input.is_action_just_pressed("Move Backward") or Input.is_action_just_pressed("Move Forward") or Input.is_action_just_pressed("Move Right") or Input.is_action_just_pressed("Move Left"):
+			listening_for_movement_input = false
+			$"Optional Trackers Display"._update_waiting_for_movement(false)
+	
+	
 	if Input.is_action_just_pressed("Restart from Checkpoint"):
 		_death()
 	if Input.is_action_just_pressed("Restart Level"):
@@ -76,6 +84,8 @@ func _respawn():
 		%Camera.target_rotation = Vector2(current_checkpoint.global_rotation.x, current_checkpoint.global_rotation.y)
 		velocity = Vector3.ZERO
 	else:
+		listening_for_movement_input = true
+		$"Optional Trackers Display"._update_waiting_for_movement(true)
 		global_position = Vector3(0,1,0)
 		global_rotation = Vector3(0,0,0)
 		%Camera.target_rotation = Vector2(0,0)
