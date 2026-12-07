@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dt1tnnw2222qc"]
+
+[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_ng0yx"]
+[ext_resource type="Script" uid="uid://cqdg7l47rwxjb" path="res://Main Menu/Main Menu UI.gd" id="2_fxvm1"]
+[ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="3_2gs5d"]
+[ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="4_n72od"]
+[ext_resource type="PackedScene" uid="uid://bvr2eqy6vh4yt" path="res://UI/Options.tscn" id="5_b61v4"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rp140"]
+panorama = ExtResource("1_ng0yx")
+
+[sub_resource type="Sky" id="Sky_hr4vk"]
+sky_material = SubResource("PanoramaSkyMaterial_rp140")
+
+[sub_resource type="Environment" id="Environment_487v6"]
+background_mode = 2
+sky = SubResource("Sky_hr4vk")
+
+[node name="MainMenu" type="Node3D" unique_id=631730474]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=409546707]
+
+[node name="World Env" type="Node3D" parent="." unique_id=2103344431]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World Env" unique_id=963038636]
+environment = SubResource("Environment_487v6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Env" unique_id=932074773]
+
+[node name="Main Menu UI" type="Control" parent="." unique_id=1226848798]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_fxvm1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main Menu UI" unique_id=1119223215]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 62.0
+offset_top = -134.0
+offset_right = 272.0
+offset_bottom = 134.0
+grow_vertical = 2
+
+[node name="Play Continue Button" parent="Main Menu UI/VBoxContainer" unique_id=259868535 instance=ExtResource("3_2gs5d")]
+layout_mode = 2
+text = "START"
+
+[node name="Level Select Button" parent="Main Menu UI/VBoxContainer" unique_id=1417675740 instance=ExtResource("3_2gs5d")]
+layout_mode = 2
+text = "LEVEL SELECT"
+
+[node name="Options Button" parent="Main Menu UI/VBoxContainer" unique_id=1782194103 instance=ExtResource("3_2gs5d")]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="Quit Button" parent="Main Menu UI/VBoxContainer" unique_id=887379745 instance=ExtResource("3_2gs5d")]
+layout_mode = 2
+text = "QUIT"
+
+[node name="LevelSelect" parent="." unique_id=1264929879 instance=ExtResource("4_n72od")]
+visible = false
+
+[node name="Options" parent="." unique_id=873813043 instance=ExtResource("5_b61v4")]
+visible = false
+
+[connection signal="pressed" from="Main Menu UI/VBoxContainer/Level Select Button" to="Main Menu UI" method="_on_level_select_button_pressed"]
+[connection signal="pressed" from="Main Menu UI/VBoxContainer/Options Button" to="Main Menu UI" method="_on_options_button_pressed"]
+[connection signal="pressed" from="Main Menu UI/VBoxContainer/Quit Button" to="Main Menu UI" method="_on_quit_button_pressed"]
+[connection signal="returning_from_level_select" from="LevelSelect" to="Main Menu UI" method="_on_level_select_returning_from_level_select"]
+[connection signal="returning_from_options" from="Options" to="Main Menu UI" method="_on_options_returning_from_options"]

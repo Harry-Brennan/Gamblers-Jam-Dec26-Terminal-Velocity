@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://byv536ndlh60t"]
+
+[ext_resource type="Script" uid="uid://d3k0i54bocaxl" path="res://UI/Level Select.gd" id="1_v4k1u"]
+[ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="2_lbek1"]
+
+[node name="LevelSelect" type="Control" unique_id=1264929879]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v4k1u")
+
+[node name="Return Button" parent="." unique_id=259868535 instance=ExtResource("2_lbek1")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 29.0
+offset_top = -75.0
+offset_right = 100.0
+offset_bottom = -44.0
+grow_vertical = 0
+text = "RETURN"
+
+[connection signal="pressed" from="Return Button" to="." method="_on_return_button_pressed"]

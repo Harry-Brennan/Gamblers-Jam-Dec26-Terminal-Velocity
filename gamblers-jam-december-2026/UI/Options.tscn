@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://bvr2eqy6vh4yt"]
+
+[ext_resource type="Script" uid="uid://ch18v7645432o" path="res://UI/Options.gd" id="1_yb41d"]
+[ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="2_0fjul"]
+
+[node name="Options" type="Control" unique_id=873813043]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yb41d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=724105194]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 22.0
+offset_top = -164.0
+offset_right = 398.0
+offset_bottom = 165.0
+grow_vertical = 2
+
+[node name="Volume Settings" type="Label" parent="VBoxContainer" unique_id=443631477]
+layout_mode = 2
+text = "VOLUME SETTINGS"
+
+[node name="Master Volume Panel" type="Panel" parent="VBoxContainer" unique_id=498766143]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Master Volume Panel" unique_id=1502109252]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MASTER VOLUME"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Master Volume Panel" unique_id=607613673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 175.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Master Volume Slider" type="HSlider" parent="VBoxContainer/Master Volume Panel/MarginContainer" unique_id=640706581]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="Music Volume Panel" type="Panel" parent="VBoxContainer" unique_id=1539504742]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Music Volume Panel" unique_id=245645948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MUSIC VOLUME"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Music Volume Panel" unique_id=918702932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 175.0
+offset_top = -0.5
+offset_right = -1.0
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Music Volume Slider" type="HSlider" parent="VBoxContainer/Music Volume Panel/MarginContainer" unique_id=597574911]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="SFX Volume Panel" type="Panel" parent="VBoxContainer" unique_id=1638880894]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/SFX Volume Panel" unique_id=246039164]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SFX VOLUME"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/SFX Volume Panel" unique_id=1084273001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 175.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SFX Volume Slider" type="HSlider" parent="VBoxContainer/SFX Volume Panel/MarginContainer" unique_id=2043989559]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="Game Settings" type="Label" parent="VBoxContainer" unique_id=1509467913]
+layout_mode = 2
+text = "
+GAME SETTINGS"
+
+[node name="Look Sensitivity Panel" type="Panel" parent="VBoxContainer" unique_id=2052086164]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Look Sensitivity Panel" unique_id=1435202356]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LOOK SENSITIVITY"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Look Sensitivity Panel" unique_id=121362632]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 175.0
+offset_top = -0.5
+offset_right = -1.0
+offset_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Look Sensitivity Slider" type="HSlider" parent="VBoxContainer/Look Sensitivity Panel/MarginContainer" unique_id=8270273]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="Speed Tracker Panel" type="Panel" parent="VBoxContainer" unique_id=818397301]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Speed Tracker Panel" unique_id=331300815]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SHOW SPEEDOMETER"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Speed Tracker Panel" unique_id=2095845410]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 72.0
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Speed Tracker Enabled Checkbox" type="CheckBox" parent="VBoxContainer/Speed Tracker Panel/MarginContainer" unique_id=1176547414]
+layout_mode = 2
+
+[node name="Timer Panel" type="Panel" parent="VBoxContainer" unique_id=1894764815]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/Timer Panel" unique_id=540994455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "SHOW TIMER"
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/Timer Panel" unique_id=1366040429]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 72.0
+offset_top = -12.0
+offset_right = 96.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Timer Enabled Checkbox" type="CheckBox" parent="VBoxContainer/Timer Panel/MarginContainer" unique_id=976616533]
+layout_mode = 2
+
+[node name="Return Button" parent="." unique_id=259868535 instance=ExtResource("2_0fjul")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -95.0
+offset_right = 111.0
+offset_bottom = -64.0
+grow_vertical = 0
+text = "RETURN"
+
+[connection signal="value_changed" from="VBoxContainer/Master Volume Panel/MarginContainer/Master Volume Slider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/Music Volume Panel/MarginContainer/Music Volume Slider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="VBoxContainer/SFX Volume Panel/MarginContainer/SFX Volume Slider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="pressed" from="Return Button" to="." method="_on_return_button_pressed"]
