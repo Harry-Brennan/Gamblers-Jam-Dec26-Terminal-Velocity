@@ -47,9 +47,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 175.0
+offset_left = 200.0
 offset_top = -1.0
-offset_right = -92.0
+offset_right = -66.99902
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -70,6 +70,7 @@ offset_bottom = 40.0
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Music Volume Panel" type="Panel" parent="VBoxContainer" unique_id=1539504742]
@@ -91,9 +92,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 175.0
+offset_left = 200.0
 offset_top = -0.5
-offset_right = -92.0
+offset_right = -66.99902
 offset_bottom = 1.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -114,6 +115,7 @@ offset_bottom = 40.0
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SFX Volume Panel" type="Panel" parent="VBoxContainer" unique_id=1638880894]
@@ -135,9 +137,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 175.0
+offset_left = 200.0
 offset_top = -1.0
-offset_right = -92.0
+offset_right = -66.99902
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -158,6 +160,7 @@ offset_bottom = 40.0
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Game Settings" type="Label" parent="VBoxContainer" unique_id=1509467913]
@@ -184,9 +187,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 175.0
+offset_left = 200.0
 offset_top = -0.5
-offset_right = -92.0
+offset_right = -66.99902
 offset_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
@@ -209,6 +212,7 @@ offset_bottom = 40.0
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Speed Tracker Panel" type="Panel" parent="VBoxContainer" unique_id=818397301]

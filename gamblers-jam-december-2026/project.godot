@@ -30,6 +30,11 @@ BuildSettings="*uid://btbx7dnfqyeax"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="uid://c8ip22ekwieuj"
+theme/custom_font="uid://cenn1e7ao0e88"
+
 [input]
 
 "Move Forward"={
