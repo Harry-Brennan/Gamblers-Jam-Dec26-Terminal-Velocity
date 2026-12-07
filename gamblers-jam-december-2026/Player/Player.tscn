@@ -7,10 +7,12 @@
 [ext_resource type="Script" uid="uid://dvt7xh8a8i4mn" path="res://Player/Pause Manager.gd" id="5_8g4oa"]
 [ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="6_6ysni"]
 [ext_resource type="PackedScene" uid="uid://bvr2eqy6vh4yt" path="res://UI/Options.tscn" id="7_vlldt"]
+[ext_resource type="PackedScene" uid="uid://d3os0rgwqimyo" path="res://UI/Level Complete Screen.tscn" id="8_s1rgi"]
+[ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
 
-[node name="Player" type="CharacterBody3D" unique_id=278132283]
+[node name="Player" type="CharacterBody3D" unique_id=278132283 groups=["Player"]]
 collision_mask = 30
 script = ExtResource("1_3qydi")
 
@@ -148,6 +150,15 @@ visible = false
 process_mode = 3
 script = ExtResource("5_8g4oa")
 
+[node name="Level Complete Layer" type="CanvasLayer" parent="." unique_id=1387799350]
+layer = 13
+visible = false
+
+[node name="LevelCompleteScreen" parent="Level Complete Layer" unique_id=451265596 instance=ExtResource("8_s1rgi")]
+
+[node name="LevelSelect" parent="Level Complete Layer" unique_id=1264929879 instance=ExtResource("9_j23h2")]
+visible = false
+
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Resume" to="Pause Layer/Pause Manager" method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]
@@ -157,3 +168,5 @@ script = ExtResource("5_8g4oa")
 [connection signal="returning_from_options" from="Pause Layer/Options" to="Pause Layer/Pause Manager" method="_on_options_returning_from_options"]
 [connection signal="speed_tracker_toggled" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
 [connection signal="timer_toggled" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
+[connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
+[connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]

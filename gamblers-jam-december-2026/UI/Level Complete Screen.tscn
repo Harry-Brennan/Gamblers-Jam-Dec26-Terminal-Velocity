@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://d3os0rgwqimyo"]
+
+[ext_resource type="Script" uid="uid://divjtt1e6bec1" path="res://UI/Level Complete Screen.gd" id="1_chm2w"]
+[ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="2_fjuys"]
+
+[node name="LevelCompleteScreen" type="Control" unique_id=451265596]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chm2w")
+
+[node name="Level Name" type="Label" parent="." unique_id=1646880232]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -105.0
+offset_right = 88.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Time" type="Label" parent="." unique_id=387620363]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -89.0
+offset_top = -39.0
+offset_right = 89.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Deaths Restarts" type="Label" parent="." unique_id=1334605219]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = 12.0
+offset_right = 79.0
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Replay" parent="." unique_id=259868535 instance=ExtResource("2_fjuys")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = 63.0
+offset_right = -92.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "REPLAY LEVEL"
+
+[node name="Continue" parent="." unique_id=1312017159 instance=ExtResource("2_fjuys")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.0
+offset_top = -15.0
+offset_right = 216.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONTINUE"
+
+[node name="Main Menu" parent="." unique_id=1659060636 instance=ExtResource("2_fjuys")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -208.0
+offset_top = -15.0
+offset_right = -104.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "MAIN MENU"
+
+[node name="Level Select" parent="." unique_id=847451905 instance=ExtResource("2_fjuys")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 125.0
+offset_top = 63.0
+offset_right = 237.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "LEVEL SELECT"
+
+[connection signal="pressed" from="Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Main Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]

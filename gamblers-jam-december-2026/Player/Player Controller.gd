@@ -18,6 +18,8 @@ var sliding_required_velocity = 5
 
 var current_checkpoint : Node3D = null
 
+var number_of_restarts : int = 0
+@onready var optional_trackers : CanvasLayer = $"Optional Trackers Display"
 
 
 func _physics_process(delta):
@@ -63,6 +65,7 @@ func _sliding():
 	sliding = true
 
 func _death():
+	number_of_restarts += 1
 	$"Camera Fade"._start_camera_fade(true)
 
 func _respawn():
@@ -88,6 +91,16 @@ func _reached_checkpoint(checkpoint : Node3D):
 	current_checkpoint = checkpoint
 
 func _reached_end_level():
+	$"Optional Trackers Display"._level_complete()
 	velocity = Vector3.ZERO
 	$"Camera Fade"._level_end_fade()
 	print("reached_level_end")
+	$"Level Complete Layer/LevelCompleteScreen"._setup_level_complete_screen()
+	await get_tree().create_timer(1).timeout
+	$"Level Complete Layer".visible = true
+
+func _restart_level():
+	current_checkpoint = null
+	_death()
+	await get_tree().create_timer(0.05).timeout
+	number_of_restarts = 0
