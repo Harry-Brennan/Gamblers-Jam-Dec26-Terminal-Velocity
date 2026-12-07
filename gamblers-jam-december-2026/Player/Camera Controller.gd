@@ -1,0 +1,49 @@
+extends Camera3D
+
+@onready var player = $"../.."
+@onready var neck = %Neck
+
+var max_horizontal_camera_tilt = 0.05
+var max_vertical_camera_tilt = 0.03
+var camera_tilt_lerp_speed = 1
+
+var mouse_sensitivity = 0.2
+
+var look_down_max_angle : float = 80
+var look_up_max_angle : float = 75
+
+var target_rotation : Vector2
+var rotation_speed : float = 0.0025
+var ease_curve: float = 0.1
+
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _unhandled_input(event):
+	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseMotion:
+			target_rotation -= event.relative * rotation_speed
+			target_rotation.y = clampf(target_rotation.y, deg_to_rad(-look_down_max_angle),deg_to_rad(look_up_max_angle))
+			#rotation.y = lerp(rotation.y, deg_to_rad(-event.relative.x * mouse_sensitivity), 0.04 * 5)
+			#player.rotate_y(deg_to_rad(-event.relative.x * mouse_sensitivity))
+			#neck.rotation.x = lerp(neck.rotation.x, deg_to_rad(-event.relative.y * mouse_sensitivity), 0.04 * 5)
+			#neck.rotate_x(deg_to_rad(-event.relative.y * mouse_sensitivity))
+			#neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-look_down_max_angle),deg_to_rad(look_up_max_angle))
+	
+func _process(delta):
+	_camera_tilt(0.04)
+
+	
+	_rotate_camera_delayed()
+	
+func _camera_tilt(delta):
+	#print(velocity.x / move_speed)
+	var rotated_velocity = player.velocity * transform.basis
+	#print(str(rotated_velocity) + " " + str(velocity))
+	rotation.z = lerp(rotation.z, (-rotated_velocity.x / player.move_speed) * max_horizontal_camera_tilt, delta * camera_tilt_lerp_speed)
+	rotation.x = lerp(rotation.x, (rotated_velocity.z / player.move_speed) * max_vertical_camera_tilt, delta * camera_tilt_lerp_speed)
+	
+func _rotate_camera_delayed():
+	player.rotation.y = lerp_angle(player.rotation.y, target_rotation.x, ease(0.04, ease_curve))
+	neck.rotation.x = lerp_angle(neck.rotation.x, target_rotation.y, ease(0.04, ease_curve))
+	
