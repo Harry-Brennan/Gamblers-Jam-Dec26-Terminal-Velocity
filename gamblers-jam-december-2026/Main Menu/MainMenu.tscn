@@ -69,6 +69,7 @@ visible = false
 [node name="Options" parent="." unique_id=873813043 instance=ExtResource("5_b61v4")]
 visible = false
 
+[connection signal="pressed" from="Main Menu UI/VBoxContainer/Play Continue Button" to="Main Menu UI" method="_on_play_continue_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Level Select Button" to="Main Menu UI" method="_on_level_select_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Options Button" to="Main Menu UI" method="_on_options_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Quit Button" to="Main Menu UI" method="_on_quit_button_pressed"]

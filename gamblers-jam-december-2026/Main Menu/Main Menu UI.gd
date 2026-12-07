@@ -1,11 +1,15 @@
 extends Control
 
 
+func _ready():
+	_setup_main_menu_UI()
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
+
+
 func _setup_main_menu_UI():
-	# need to update this depending on if we have done a level previously or not
-	$"VBoxContainer/Play Continue Button".text = "START" if true else "CONTINUE"
+	$"VBoxContainer/Play Continue Button".text = "START" if LevelSettings.levels_completed.size() < 1 else "CONTINUE"
 	# need to update this depending on if we are in a web build or not
-	if false:
+	if BuildSettings.in_web_build:
 		$VBoxContainer.remove_child($"VBoxContainer/Quit Button")
 
 
@@ -30,3 +34,7 @@ func _on_level_select_returning_from_level_select():
 
 func _on_options_returning_from_options():
 	$".".visible = true
+
+
+func _on_play_continue_button_pressed():
+	get_tree().change_scene_to_file("res://Levels/Testing Level.tscn")

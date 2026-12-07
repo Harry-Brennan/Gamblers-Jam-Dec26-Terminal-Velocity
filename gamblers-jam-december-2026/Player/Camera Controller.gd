@@ -17,6 +17,7 @@ var rotation_speed : float = 0.0025
 var ease_curve: float = 0.1
 
 func _ready():
+	mouse_sensitivity = PlayerSettings.look_sensitivity
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event):
@@ -47,3 +48,7 @@ func _rotate_camera_delayed():
 	player.rotation.y = lerp_angle(player.rotation.y, target_rotation.x, ease(0.04, ease_curve))
 	neck.rotation.x = lerp_angle(neck.rotation.x, target_rotation.y, ease(0.04, ease_curve))
 	
+
+
+func _on_options_mouse_sensitivity_changed():
+	mouse_sensitivity = PlayerSettings.look_sensitivity
