@@ -21,10 +21,16 @@ var current_checkpoint : Node3D = null
 
 
 func _physics_process(delta):
+	if Input.is_action_just_pressed("Restart from Checkpoint"):
+		_death()
+	if Input.is_action_just_pressed("Restart Level"):
+		current_checkpoint = null
+		_death()
+	
 	#print(-global_transform.basis.z.dot(velocity))
 	# Add the gravity.
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * 0.02
 
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding():
@@ -64,18 +70,24 @@ func _respawn():
 	if current_checkpoint:
 		global_position = current_checkpoint.global_position
 		global_rotation = current_checkpoint.global_rotation
+		%Camera.target_rotation = Vector2(current_checkpoint.global_rotation.x, current_checkpoint.global_rotation.y)
 		velocity = Vector3.ZERO
 	else:
 		global_position = Vector3(0,1,0)
 		global_rotation = Vector3(0,0,0)
+		%Camera.target_rotation = Vector2(0,0)
 		velocity = Vector3.ZERO
 		
 	await get_tree().create_timer(.5).timeout
 	$"Camera Fade"._start_camera_fade(false)
-	$"Optional Trackers Display"._reset_timer()
+	
+	if !current_checkpoint:
+		$"Optional Trackers Display"._reset_timer()
 
 func _reached_checkpoint(checkpoint : Node3D):
 	current_checkpoint = checkpoint
 
 func _reached_end_level():
-	pass
+	velocity = Vector3.ZERO
+	$"Camera Fade"._level_end_fade()
+	print("reached_level_end")

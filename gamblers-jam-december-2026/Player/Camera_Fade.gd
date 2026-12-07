@@ -31,3 +31,8 @@ func _create_fade_to_black_tween(_to_black):
 func _fade_black_finished():
 	print("FADE BLACK FINISHED")
 	$".."._respawn()
+
+func _level_end_fade():
+	fade_to_black_tween = get_tree().create_tween()
+	#fade_to_black_tween.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	fade_to_black_tween.tween_property(fade_black_rect, "color", Color(0.0, 0.0, 0.0, 1.0), 1)

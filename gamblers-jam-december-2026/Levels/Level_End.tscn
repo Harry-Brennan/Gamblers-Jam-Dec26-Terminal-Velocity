@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://1vprj334rrih"]
+
+[ext_resource type="Script" uid="uid://biqlk18a4js5" path="res://Levels/Level End.gd" id="1_77bk7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mrbqn"]
+
+[node name="LevelEnd" type="Node3D" unique_id=417451496]
+script = ExtResource("1_77bk7")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=861499085]
+collision_layer = 8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=834176046]
+shape = SubResource("BoxShape3D_mrbqn")
+debug_color = Color(0.962218, 0, 0.503052, 1)
+
+[connection signal="body_shape_entered" from="Area3D" to="." method="_on_area_3d_body_shape_entered"]

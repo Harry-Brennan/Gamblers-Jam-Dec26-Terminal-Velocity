@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_w13fm"]
 [ext_resource type="Texture2D" uid="uid://dhgn40q10foj" path="res://texture_07.png" id="3_vs2o0"]
 [ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="4_m67uy"]
+[ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="5_ccpif"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w13fm"]
 panorama = ExtResource("1_w13fm")
@@ -26,7 +27,6 @@ environment = SubResource("Environment_487v6")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=234464019]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
-light_color = Color(1, 0.68522406, 0.66543514, 1)
 light_energy = 0.8
 
 [node name="Player" parent="." unique_id=278132283 instance=ExtResource("1_sj08y")]
@@ -50,3 +50,6 @@ transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 0.
 
 [node name="Checkpoint2" parent="." unique_id=1633943178 instance=ExtResource("4_m67uy")]
 transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 11.133381)
+
+[node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("5_ccpif")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -14.941336, 2.3757591, 3.1146355)

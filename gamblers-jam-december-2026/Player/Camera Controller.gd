@@ -38,7 +38,7 @@ func _process(delta):
 	
 func _camera_tilt(delta):
 	#print(velocity.x / move_speed)
-	var rotated_velocity = player.velocity * transform.basis
+	var rotated_velocity = player.velocity * player.transform.basis
 	#print(str(rotated_velocity) + " " + str(velocity))
 	rotation.z = lerp(rotation.z, (-rotated_velocity.x / player.move_speed) * max_horizontal_camera_tilt, delta * camera_tilt_lerp_speed)
 	rotation.x = lerp(rotation.x, (rotated_velocity.z / player.move_speed) * max_vertical_camera_tilt, delta * camera_tilt_lerp_speed)
