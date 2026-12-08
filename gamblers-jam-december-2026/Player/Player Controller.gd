@@ -14,7 +14,16 @@ var current_movement_state : movement_states
 #MOVE SPEED AND JUMPING
 const move_speed : float = 10
 const JUMP_VELOCITY = 5.5
+var jumped : bool = true
 
+#COYOTE TIME
+var jump_coyote_time_active : bool = false
+var jump_coyote_max_time : float = 0.075
+var jump_coyote_timer: float
+
+var off_platform_coyote_time_active : bool = false
+var off_platform_coyote_max_time : float = 0.05
+var off_platform_coyote_timer : float
 
 #MOVEMENT INPUT
 var movement_lerp_speed = 3.0
@@ -55,9 +64,7 @@ var velocity_horizontal_death : float = 25
 
 
 func _physics_process(delta):
-	print(velocity.y)
-	#print(movement_states.find_key(current_movement_state))
-	#print(movement_states.find_key(current_movement_state))
+	print(str(off_platform_coyote_time_active) + " - " + str(jump_coyote_time_active))
 	if velocity:
 		if (transform.origin + velocity).dot(Vector3.UP) != 1.0:
 			horizontal_impact_ray.look_at(transform.origin + velocity, Vector3.UP)
@@ -67,12 +74,19 @@ func _physics_process(delta):
 		_horizontal_impact_check()
 	
 	
-	if is_on_floor() and current_movement_state == movement_states.Falling or current_movement_state == movement_states.Jumping:
+	if is_on_floor() and (current_movement_state == movement_states.Falling or current_movement_state == movement_states.Jumping):
 		_land_on_floor()
 		_update_current_state(movement_states.Running)
 		
 	if !is_on_floor() and current_movement_state != movement_states.Jumping and current_movement_state != movement_states.Respawning:
 		_update_current_state(movement_states.Falling)
+		off_platform_coyote_time_active = true
+		off_platform_coyote_timer = off_platform_coyote_max_time
+		
+	if off_platform_coyote_time_active:
+		off_platform_coyote_timer -= delta
+		if off_platform_coyote_timer <= 0:
+			off_platform_coyote_time_active = false
 	
 	if listening_for_movement_input:
 		if Input.is_action_just_pressed("Move Backward") or Input.is_action_just_pressed("Move Forward") or Input.is_action_just_pressed("Move Right") or Input.is_action_just_pressed("Move Left"):
@@ -94,12 +108,23 @@ func _physics_process(delta):
 	# Handle jump.
 	if current_movement_state != movement_states.Respawning:
 		if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding() and current_movement_state != movement_states.Jumping:
-			velocity.y = JUMP_VELOCITY
-			if current_movement_state == movement_states.Sliding:
-				_end_sliding(false)
-			_update_current_state(movement_states.Jumping)
-			%"Jumping Timer".start()
-	
+			_jump()
+		elif Input.is_action_just_pressed("Jump") and jumped:
+			jump_coyote_timer = jump_coyote_max_time
+			jump_coyote_time_active = true
+		elif Input.is_action_just_pressed("Jump") and off_platform_coyote_time_active:
+			_jump()
+		
+		
+		if jump_coyote_time_active:
+			jump_coyote_timer -= delta
+			print(jump_coyote_timer)
+			if jump_coyote_timer <= 0:
+				jump_coyote_time_active = false
+			
+		if jump_coyote_time_active and is_on_floor():
+			_jump()
+			
 		if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and current_movement_state != movement_states.Sliding and !slide_cooldown_active and is_on_floor() and current_movement_state != movement_states.Jumping:
 			_sliding()
 		elif Input.is_action_just_released("Slide"):
@@ -167,12 +192,30 @@ func _physics_process(delta):
 	
 func _update_current_state(_new_state : movement_states):
 	if _new_state != current_movement_state:
-		print("Update current state: " + str(movement_states.find_key(_new_state)) + " from previous state: " + str(movement_states.find_key(current_movement_state)))
+		#print("Update current state: " + str(movement_states.find_key(_new_state)) + " from previous state: " + str(movement_states.find_key(current_movement_state)))
 		previous_state = current_movement_state
 		current_movement_state = _new_state
 
+func _jump():
+	if !jumped:
+		jumped = true
+		if current_movement_state == movement_states.Sliding:
+				_end_sliding(false)
+		velocity.y = JUMP_VELOCITY
+		_update_current_state(movement_states.Jumping)
+		%"Jumping Timer".start()
+		if jump_coyote_time_active:
+			print("COYOTE TIME INPUT JUMP")
+		elif off_platform_coyote_time_active:
+			print("OFF PLATFORM COYOTE TIME JUMP")
+		
+		
+		jump_coyote_time_active = false
+		off_platform_coyote_time_active = false
+
 func _land_on_floor():
-	print(last_velocity.y)
+	jumped = false
+	#print(last_velocity.y)
 	if abs(last_velocity.y) > vertical_velocity_death:
 		_death()
 
@@ -180,6 +223,10 @@ func _horizontal_impact_check():
 	print(last_velocity.length())
 	if last_velocity.length() >= velocity_horizontal_death:
 		_death()
+
+func _coyote_time_jump_input_check():
+	pass
+
 
 func _sliding():
 	slide_timer = slide_max_time

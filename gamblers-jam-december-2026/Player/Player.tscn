@@ -213,7 +213,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Jumping Timer" type="Timer" parent="." unique_id=1024310081]
 unique_name_in_owner = true
-wait_time = 0.05
+wait_time = 0.02
 one_shot = true
 
 [node name="Horizontal Impact Ray" type="RayCast3D" parent="." unique_id=1285277072]
