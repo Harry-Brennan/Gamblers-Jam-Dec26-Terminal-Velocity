@@ -21,7 +21,7 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event):
-	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+	if Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED and player.current_movement_state != player.movement_states.Respawning:
 		if event is InputEventMouseMotion:
 			target_rotation -= event.relative * rotation_speed
 			target_rotation.y = clampf(target_rotation.y, deg_to_rad(-look_down_max_angle),deg_to_rad(look_up_max_angle))

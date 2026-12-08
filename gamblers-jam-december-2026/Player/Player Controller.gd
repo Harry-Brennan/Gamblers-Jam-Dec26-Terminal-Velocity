@@ -5,13 +5,14 @@ enum movement_states{
 	Running,
 	Sliding,
 	Jumping,
-	Falling
+	Falling,
+	Respawning
 	
 }
 var current_movement_state : movement_states
 
 #MOVE SPEED AND JUMPING
-const move_speed : float = 10
+const move_speed : float = 50
 const JUMP_VELOCITY = 5.5
 
 
@@ -48,21 +49,29 @@ var last_velocity : Vector3
 
 #VELOCITY DEATH REQUIREMENTS
 var vertical_velocity_death : float = 25
-
-
+var velocity_horizontal_death : float = 25
+@onready var horizontal_impact_ray = %"Horizontal Impact Ray"
 
 
 
 func _physics_process(delta):
-	
+	print(velocity.y)
 	#print(movement_states.find_key(current_movement_state))
+	#print(movement_states.find_key(current_movement_state))
+	if velocity:
+		if (transform.origin + velocity).dot(Vector3.UP) != 1.0:
+			horizontal_impact_ray.look_at(transform.origin + velocity, Vector3.UP)
+			#print(horizontal_impact_ray.rotation)
 	
-	if is_on_floor() and current_movement_state != movement_states.Running and current_movement_state != movement_states.Sliding:
-		
+	if horizontal_impact_ray.is_colliding():
+		_horizontal_impact_check()
+	
+	
+	if is_on_floor() and current_movement_state == movement_states.Falling or current_movement_state == movement_states.Jumping:
 		_land_on_floor()
 		_update_current_state(movement_states.Running)
 		
-	if !is_on_floor() and current_movement_state != movement_states.Jumping:
+	if !is_on_floor() and current_movement_state != movement_states.Jumping and current_movement_state != movement_states.Respawning:
 		_update_current_state(movement_states.Falling)
 	
 	if listening_for_movement_input:
@@ -83,50 +92,58 @@ func _physics_process(delta):
 		velocity += get_gravity() * 0.02
 
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding() and current_movement_state != movement_states.Jumping:
-		velocity.y = JUMP_VELOCITY
-		_update_current_state(movement_states.Jumping)
-		%"Jumping Timer".start()
+	if current_movement_state != movement_states.Respawning:
+		if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding() and current_movement_state != movement_states.Jumping:
+			velocity.y = JUMP_VELOCITY
+			_update_current_state(movement_states.Jumping)
+			%"Jumping Timer".start()
 	
-	if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and !current_movement_state == movement_states.Sliding and !slide_cooldown_active and is_on_floor():
-		_sliding()
-	elif Input.is_action_just_released("Slide"):
-		_end_sliding(true)
-	elif !is_on_floor() and current_movement_state == movement_states.Sliding:
-		_end_sliding(false)
-	elif current_movement_state == movement_states.Jumping:
-		_end_sliding(false)
+		if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and !current_movement_state == movement_states.Sliding and !slide_cooldown_active and is_on_floor():
+			_sliding()
+		elif Input.is_action_just_released("Slide"):
+			_end_sliding(true)
+		elif !is_on_floor() and current_movement_state == movement_states.Sliding:
+			_end_sliding(false)
+		elif current_movement_state == movement_states.Jumping:
+			_end_sliding(false)
 
 	collision_shape.shape.height = lerp(collision_shape.shape.height, sliding_collision_height if current_movement_state == movement_states.Sliding else 2.0, (collision_lerp_speed * 0.04) if current_movement_state == movement_states.Sliding else (collision_lerp_speed * 0.04) * 2)
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir = Input.get_vector("Move Left", "Move Right", "Move Forward", "Move Backward")
-	if input_dir:
-		last_input_direction = input_dir
-	if !input_dir and !is_on_floor():
-		direction = lerp(direction,(transform.basis * Vector3(last_input_direction.x, 0, last_input_direction.y)).normalized(), 0.04 * movement_lerp_speed)
-	else:
-		last_input_direction = input_dir
-		direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
-	
-	if direction:
-		if current_movement_state == movement_states.Sliding:
-			velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+	if current_movement_state != movement_states.Respawning:
+		var input_dir = Input.get_vector("Move Left", "Move Right", "Move Forward", "Move Backward")
+		if input_dir:
+			last_input_direction = input_dir
+		if !input_dir and !is_on_floor():
+			direction = lerp(direction,(transform.basis * Vector3(last_input_direction.x, 0, last_input_direction.y)).normalized(), 0.04 * movement_lerp_speed)
 		else:
-			velocity.x = direction.x * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
-			velocity.z = direction.z * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
-	elif is_on_floor():
-		if current_movement_state == movement_states.Sliding:
-			velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+			last_input_direction = input_dir
+			direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
+		
+		if direction:
+			if current_movement_state == movement_states.Sliding:
+				velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+			else:
+				velocity.x = direction.x * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
+				velocity.z = direction.z * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
+		elif is_on_floor():
+			if current_movement_state == movement_states.Sliding:
+				velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+			else:
+				velocity.x = move_toward(velocity.x, 0, 1)
+				velocity.z = move_toward(velocity.z, 0, 1)
 		else:
 			velocity.x = move_toward(velocity.x, 0, 1)
 			velocity.z = move_toward(velocity.z, 0, 1)
+		move_and_slide()
 	else:
-		velocity.x = move_toward(velocity.x, 0, 1)
-		velocity.z = move_toward(velocity.z, 0, 1)
-
-	move_and_slide()
+		velocity.x = 0
+		velocity.z = 0
+		last_input_direction = Vector2.ZERO
+		direction = Vector3.ZERO
+		move_and_slide()
+		
 	
 	if current_movement_state == movement_states.Sliding:
 		slide_timer -= delta
@@ -136,9 +153,12 @@ func _physics_process(delta):
 			slide_cooldown_active = true
 			slide_complete_cooldown_timer = slide_complete_cooldown_max_time
 	if slide_cooldown_active:
-		slide_complete_cooldown_timer -= delta
-		if slide_complete_cooldown_timer <= 0:
+		if current_movement_state == movement_states.Respawning:
 			slide_cooldown_active = false
+		else:
+			slide_complete_cooldown_timer -= delta
+			if slide_complete_cooldown_timer <= 0:
+				slide_cooldown_active = false
 
 	last_velocity = get_real_velocity()
 	
@@ -154,6 +174,10 @@ func _land_on_floor():
 	if abs(last_velocity.y) > vertical_velocity_death:
 		_death()
 
+func _horizontal_impact_check():
+	print(last_velocity.length())
+	if last_velocity.length() >= velocity_horizontal_death:
+		_death()
 
 func _sliding():
 	slide_timer = slide_max_time
@@ -165,29 +189,34 @@ func _end_sliding(_from_ending_sliding : bool):
 		_death()
 
 func _death():
-	number_of_restarts += 1
-	$"Camera Fade"._start_camera_fade(true)
+	if current_movement_state != movement_states.Respawning:
+		_update_current_state(movement_states.Respawning)
+		number_of_restarts += 1
+		$"Camera Fade"._start_camera_fade(true)
 
 func _respawn():
 	
 	if current_checkpoint:
+		velocity = Vector3.ZERO
 		global_position = current_checkpoint.global_position
 		global_rotation = current_checkpoint.global_rotation
 		%Camera.target_rotation = Vector2(current_checkpoint.global_rotation.x, current_checkpoint.global_rotation.y)
+	else:#
 		velocity = Vector3.ZERO
-	else:
 		listening_for_movement_input = true
 		$"Optional Trackers Display"._update_waiting_for_movement(true)
 		global_position = Vector3(0,1,0)
 		global_rotation = Vector3(0,0,0)
 		%Camera.target_rotation = Vector2(0,0)
-		velocity = Vector3.ZERO
 		
-	await get_tree().create_timer(.5).timeout
+	await get_tree().create_timer(0.5).timeout
 	$"Camera Fade"._start_camera_fade(false)
 	
 	if !current_checkpoint:
 		$"Optional Trackers Display"._reset_timer()
+	
+	await get_tree().create_timer(0.125).timeout
+	_update_current_state(movement_states.Running)
 
 func _reached_checkpoint(checkpoint : Node3D):
 	current_checkpoint = checkpoint

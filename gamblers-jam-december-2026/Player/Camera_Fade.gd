@@ -4,7 +4,7 @@ var fade_to_black_tween : Tween
 @onready var fade_black_rect : ColorRect = %"Black Fade"
 
 var fade_to_black_duration = 0.0025
-var fade_from_black_duration = 0.5
+var fade_from_black_duration = 0.25
 
 func _start_camera_fade(_to_black : bool):
 	if fade_to_black_tween:

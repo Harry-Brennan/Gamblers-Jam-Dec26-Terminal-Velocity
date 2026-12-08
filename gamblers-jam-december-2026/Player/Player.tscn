@@ -198,6 +198,15 @@ unique_name_in_owner = true
 wait_time = 0.05
 one_shot = true
 
+[node name="Horizontal Impact Ray" type="RayCast3D" parent="." unique_id=1285277072]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, 0, -1)
+collision_mask = 4
+hit_from_inside = true
+collide_with_areas = true
+debug_shape_thickness = 3
+
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Resume" to="Pause Layer/Pause Manager" method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]
