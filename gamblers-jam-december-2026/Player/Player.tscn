@@ -17,7 +17,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v0k0e"]
 shader = ExtResource("5_0j2ni")
-shader_parameter/fish_intensity = 2.000000095
+shader_parameter/fish_intensity = 1.0000000475
 
 [node name="Player" type="CharacterBody3D" unique_id=278132283 groups=["Player"]]
 collision_mask = 30
@@ -85,10 +85,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -171.0
-offset_top = 14.0
-offset_right = 41.0
-offset_bottom = 62.0
+offset_left = -170.0
+offset_top = 16.0
+offset_right = 42.0
+offset_bottom = 64.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
 
@@ -96,7 +96,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
-text = "0.00"
+text = "0.00	"
 vertical_alignment = 1
 
 [node name="Speed Container" type="PanelContainer" parent="Optional Trackers Display/Control" unique_id=288765515]
@@ -104,10 +104,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -102.0
-offset_top = 88.5
-offset_right = -69.0
-offset_bottom = 136.5
+offset_left = -155.0
+offset_top = 93.0
+offset_right = -122.0
+offset_bottom = 141.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
 
@@ -193,6 +193,11 @@ mouse_force_pass_scroll_events = false
 color = Color(1, 1, 1, 0)
 metadata/_edit_use_anchors_ = true
 
+[node name="Jumping Timer" type="Timer" parent="." unique_id=1024310081]
+unique_name_in_owner = true
+wait_time = 0.05
+one_shot = true
+
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Resume" to="Pause Layer/Pause Manager" method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]
@@ -204,3 +209,4 @@ metadata/_edit_use_anchors_ = true
 [connection signal="timer_toggled" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
 [connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
 [connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]
+[connection signal="timeout" from="Jumping Timer" to="." method="_on_jumping_timer_timeout"]

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cenn1e7ao0e88"
-path="res://.godot/imported/IsaacScribble.ttf-5584ea2f61c0e25be538cf56f51b7f15.fontdata"
+uid="uid://bwmv0q1yjqlu1"
+path="res://.godot/imported/PixelMechaBold.ttf-be1659dff3be6b28bbff538db0d514cd.fontdata"
 
 [deps]
 
-source_file="res://Theme/IsaacScribble.ttf"
-dest_files=["res://.godot/imported/IsaacScribble.ttf-5584ea2f61c0e25be538cf56f51b7f15.fontdata"]
+source_file="res://Theme/PixelMechaBold.ttf"
+dest_files=["res://.godot/imported/PixelMechaBold.ttf-be1659dff3be6b28bbff538db0d514cd.fontdata"]
 
 [params]
 

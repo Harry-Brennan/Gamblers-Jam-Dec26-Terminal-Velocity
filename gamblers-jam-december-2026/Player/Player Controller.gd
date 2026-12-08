@@ -2,17 +2,24 @@ extends CharacterBody3D
 
 
 const move_speed = 10
-const JUMP_VELOCITY = 4.5
+const JUMP_VELOCITY = 5.5
+var jumping : bool = false
 
 var movement_lerp_speed = 3.0
 var direction = Vector3.ZERO
+var last_input_direction : Vector2
 
 var sliding : bool = false
-var sliding_collision_height : float = 1
-var collision_lerp_speed = 2
-var sliding_required_velocity = 5
+var sliding_collision_height : float = .75
+var collision_lerp_speed = 1
+var sliding_required_velocity = 8
 @onready var sliding_standup_ray = %"Sliding Standup Ray"
-
+var slide_timer : float
+var slide_max_time : float = 3
+var sliding_speed : float = 15
+var slide_complete_cooldown_max_time : float = 1
+var slide_complete_cooldown_timer
+var slide_cooldown_active : bool = false
 
 @onready var collision_shape : CollisionShape3D = $"Player Collision"
 
@@ -44,33 +51,71 @@ func _physics_process(delta):
 
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding():
+		print("JUMP")
 		velocity.y = JUMP_VELOCITY
+		jumping = true
+		%"Jumping Timer".start()
 	
-	if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity:
+	if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and !sliding and !slide_cooldown_active and is_on_floor():
 		_sliding()
-	else:
-		sliding = false
-		if sliding_standup_ray.is_colliding():
-			_death()
+	elif Input.is_action_just_released("Slide"):
+		_end_sliding()
+	elif !is_on_floor():
+		_end_sliding()
+	elif jumping:
+		_end_sliding()
 
 	collision_shape.shape.height = lerp(collision_shape.shape.height, sliding_collision_height if sliding else 2.0, (collision_lerp_speed * 0.04) if sliding else (collision_lerp_speed * 0.04) * 2)
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir = Input.get_vector("Move Left", "Move Right", "Move Forward", "Move Backward")
-	direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
+	if input_dir:
+		last_input_direction = input_dir
+	if !input_dir and !is_on_floor():
+		direction = lerp(direction,(transform.basis * Vector3(last_input_direction.x, 0, last_input_direction.y)).normalized(), 0.04 * movement_lerp_speed)
+	else:
+		last_input_direction = input_dir
+		direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
 	
 	if direction:
-		velocity.x = direction.x * move_speed
-		velocity.z = direction.z * move_speed
+		if sliding:
+			velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+		else:
+			velocity.x = direction.x * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
+			velocity.z = direction.z * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
 	elif is_on_floor():
+		if sliding:
+			velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+		else:
+			velocity.x = move_toward(velocity.x, 0, 1)
+			velocity.z = move_toward(velocity.z, 0, 1)
+	else:
 		velocity.x = move_toward(velocity.x, 0, 1)
 		velocity.z = move_toward(velocity.z, 0, 1)
 
 	move_and_slide()
 	
+	if sliding:
+		slide_timer -= delta
+		print(slide_timer)
+		if slide_timer <= 0:
+			_end_sliding()
+			slide_cooldown_active = true
+			slide_complete_cooldown_timer = slide_complete_cooldown_max_time
+	if slide_cooldown_active:
+		slide_complete_cooldown_timer -= delta
+		if slide_complete_cooldown_timer <= 0:
+			slide_cooldown_active = false
+	
 func _sliding():
+	slide_timer = slide_max_time
 	sliding = true
+
+func _end_sliding():
+	sliding = false
+	if sliding_standup_ray.is_colliding():
+		_death()
 
 func _death():
 	number_of_restarts += 1
@@ -114,3 +159,7 @@ func _restart_level():
 	_death()
 	await get_tree().create_timer(0.05).timeout
 	number_of_restarts = 0
+
+
+func _on_jumping_timer_timeout():
+	jumping = false
