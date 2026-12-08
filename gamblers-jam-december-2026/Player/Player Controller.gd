@@ -1,14 +1,26 @@
 extends CharacterBody3D
 
+#STATE MACHINE
+enum movement_states{
+	Running,
+	Sliding,
+	Jumping,
+	Falling
+	
+}
+var current_movement_state : movement_states
 
-const move_speed = 10
+#MOVE SPEED AND JUMPING
+const move_speed : float = 10
 const JUMP_VELOCITY = 5.5
-var jumping : bool = false
 
+
+#MOVEMENT INPUT
 var movement_lerp_speed = 3.0
 var direction = Vector3.ZERO
 var last_input_direction : Vector2
 
+#SLIDING
 var sliding : bool = false
 var sliding_collision_height : float = .75
 var collision_lerp_speed = 1
@@ -21,16 +33,37 @@ var slide_complete_cooldown_max_time : float = 1
 var slide_complete_cooldown_timer
 var slide_cooldown_active : bool = false
 
+#COMPONENTS OF PLAYER
 @onready var collision_shape : CollisionShape3D = $"Player Collision"
 
+#LEVEL DATA TRACKING
 var current_checkpoint : Node3D = null
-
 var number_of_restarts : int = 0
 @onready var optional_trackers : CanvasLayer = $"Optional Trackers Display"
-
 var listening_for_movement_input : bool = true
 
+#PREVIOUS FRAME INFORMATION
+var previous_state : movement_states = movement_states.Running
+var last_velocity : Vector3
+
+#VELOCITY DEATH REQUIREMENTS
+var vertical_velocity_death : float = 25
+
+
+
+
+
 func _physics_process(delta):
+	
+	#print(movement_states.find_key(current_movement_state))
+	
+	if is_on_floor() and current_movement_state != movement_states.Running and current_movement_state != movement_states.Sliding:
+		
+		_land_on_floor()
+		_update_current_state(movement_states.Running)
+		
+	if !is_on_floor() and current_movement_state != movement_states.Jumping:
+		_update_current_state(movement_states.Falling)
 	
 	if listening_for_movement_input:
 		if Input.is_action_just_pressed("Move Backward") or Input.is_action_just_pressed("Move Forward") or Input.is_action_just_pressed("Move Right") or Input.is_action_just_pressed("Move Left"):
@@ -50,22 +83,21 @@ func _physics_process(delta):
 		velocity += get_gravity() * 0.02
 
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding():
-		print("JUMP")
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding() and current_movement_state != movement_states.Jumping:
 		velocity.y = JUMP_VELOCITY
-		jumping = true
+		_update_current_state(movement_states.Jumping)
 		%"Jumping Timer".start()
 	
-	if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and !sliding and !slide_cooldown_active and is_on_floor():
+	if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and !current_movement_state == movement_states.Sliding and !slide_cooldown_active and is_on_floor():
 		_sliding()
 	elif Input.is_action_just_released("Slide"):
-		_end_sliding()
-	elif !is_on_floor():
-		_end_sliding()
-	elif jumping:
-		_end_sliding()
+		_end_sliding(true)
+	elif !is_on_floor() and current_movement_state == movement_states.Sliding:
+		_end_sliding(false)
+	elif current_movement_state == movement_states.Jumping:
+		_end_sliding(false)
 
-	collision_shape.shape.height = lerp(collision_shape.shape.height, sliding_collision_height if sliding else 2.0, (collision_lerp_speed * 0.04) if sliding else (collision_lerp_speed * 0.04) * 2)
+	collision_shape.shape.height = lerp(collision_shape.shape.height, sliding_collision_height if current_movement_state == movement_states.Sliding else 2.0, (collision_lerp_speed * 0.04) if current_movement_state == movement_states.Sliding else (collision_lerp_speed * 0.04) * 2)
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -79,13 +111,13 @@ func _physics_process(delta):
 		direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
 	
 	if direction:
-		if sliding:
+		if current_movement_state == movement_states.Sliding:
 			velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
 		else:
 			velocity.x = direction.x * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
 			velocity.z = direction.z * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
 	elif is_on_floor():
-		if sliding:
+		if current_movement_state == movement_states.Sliding:
 			velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
 		else:
 			velocity.x = move_toward(velocity.x, 0, 1)
@@ -96,24 +128,39 @@ func _physics_process(delta):
 
 	move_and_slide()
 	
-	if sliding:
+	if current_movement_state == movement_states.Sliding:
 		slide_timer -= delta
-		print(slide_timer)
+		#print(slide_timer)
 		if slide_timer <= 0:
-			_end_sliding()
+			_end_sliding(true)
 			slide_cooldown_active = true
 			slide_complete_cooldown_timer = slide_complete_cooldown_max_time
 	if slide_cooldown_active:
 		slide_complete_cooldown_timer -= delta
 		if slide_complete_cooldown_timer <= 0:
 			slide_cooldown_active = false
+
+	last_velocity = get_real_velocity()
 	
+	
+func _update_current_state(_new_state : movement_states):
+	if _new_state != current_movement_state:
+		print("Update current state: " + str(movement_states.find_key(_new_state)) + " from previous state: " + str(movement_states.find_key(current_movement_state)))
+		previous_state = current_movement_state
+		current_movement_state = _new_state
+
+func _land_on_floor():
+	print(last_velocity.y)
+	if abs(last_velocity.y) > vertical_velocity_death:
+		_death()
+
+
 func _sliding():
 	slide_timer = slide_max_time
-	sliding = true
+	_update_current_state(movement_states.Sliding)
 
-func _end_sliding():
-	sliding = false
+func _end_sliding(_from_ending_sliding : bool):
+	_update_current_state(movement_states.Running if _from_ending_sliding else movement_states.Jumping)
 	if sliding_standup_ray.is_colliding():
 		_death()
 
@@ -162,4 +209,6 @@ func _restart_level():
 
 
 func _on_jumping_timer_timeout():
-	jumping = false
+	if !is_on_floor():
+		_update_current_state(movement_states.Falling)
+	
