@@ -22,8 +22,10 @@ var jump_coyote_max_time : float = 0.075
 var jump_coyote_timer: float
 
 var off_platform_coyote_time_active : bool = false
-var off_platform_coyote_max_time : float = 0.05
+var off_platform_coyote_max_time : float = 0.1
 var off_platform_coyote_timer : float
+
+var off_platform_coyote_time_activated_this_fall : bool = false
 
 #MOVEMENT INPUT
 var movement_lerp_speed = 3.0
@@ -78,10 +80,11 @@ func _physics_process(delta):
 		_land_on_floor()
 		_update_current_state(movement_states.Running)
 		
-	if !is_on_floor() and current_movement_state != movement_states.Jumping and current_movement_state != movement_states.Respawning:
+	if !is_on_floor() and current_movement_state != movement_states.Jumping and current_movement_state != movement_states.Respawning and !off_platform_coyote_time_active and !off_platform_coyote_time_activated_this_fall:
 		_update_current_state(movement_states.Falling)
 		off_platform_coyote_time_active = true
 		off_platform_coyote_timer = off_platform_coyote_max_time
+		off_platform_coyote_time_activated_this_fall = true
 		
 	if off_platform_coyote_time_active:
 		off_platform_coyote_timer -= delta
@@ -215,6 +218,7 @@ func _jump():
 
 func _land_on_floor():
 	jumped = false
+	off_platform_coyote_time_activated_this_fall = false
 	#print(last_velocity.y)
 	if abs(last_velocity.y) > vertical_velocity_death:
 		_death()
