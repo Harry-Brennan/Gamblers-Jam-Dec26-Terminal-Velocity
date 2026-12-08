@@ -9,11 +9,17 @@
 [ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="6_6ysni"]
 [ext_resource type="PackedScene" uid="uid://bvr2eqy6vh4yt" path="res://UI/Options.tscn" id="7_vlldt"]
 [ext_resource type="PackedScene" uid="uid://d3os0rgwqimyo" path="res://UI/Level Complete Screen.tscn" id="8_s1rgi"]
+[ext_resource type="Shader" uid="uid://b7ort2a36d022" path="res://Shaders/BG Blur.gdshader" id="8_v0k0e"]
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_487v6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5wa8t"]
+shader = ExtResource("8_v0k0e")
+shader_parameter/strength = 2.00000009174012
+shader_parameter/mix_percentage = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v0k0e"]
 shader = ExtResource("5_0j2ni")
@@ -122,10 +128,22 @@ vertical_alignment = 1
 [node name="Pause Layer" type="CanvasLayer" parent="." unique_id=1227775186]
 process_mode = 3
 layer = 11
+
+[node name="ColorRect" type="ColorRect" parent="Pause Layer" unique_id=538861808]
 visible = false
+material = SubResource("ShaderMaterial_5wa8t")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(1, 1, 1, 0)
 
 [node name="Pause Menu" type="Control" parent="Pause Layer" unique_id=1462121501]
 process_mode = 3
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -14,6 +14,7 @@ func _process(delta):
 			_pause()
 
 func _pause():
+	$"../ColorRect".visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	paused = true
 	get_tree().paused = true
@@ -22,6 +23,7 @@ func _pause():
 	$"../Options".visible = false
 	
 func _unpause():
+	$"../ColorRect".visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	paused = false
 	get_tree().paused = false

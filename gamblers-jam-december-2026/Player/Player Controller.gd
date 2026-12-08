@@ -12,7 +12,7 @@ enum movement_states{
 var current_movement_state : movement_states
 
 #MOVE SPEED AND JUMPING
-const move_speed : float = 50
+const move_speed : float = 10
 const JUMP_VELOCITY = 5.5
 
 
@@ -95,10 +95,12 @@ func _physics_process(delta):
 	if current_movement_state != movement_states.Respawning:
 		if Input.is_action_just_pressed("Jump") and is_on_floor() and !sliding_standup_ray.is_colliding() and current_movement_state != movement_states.Jumping:
 			velocity.y = JUMP_VELOCITY
+			if current_movement_state == movement_states.Sliding:
+				_end_sliding(false)
 			_update_current_state(movement_states.Jumping)
 			%"Jumping Timer".start()
 	
-		if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and !current_movement_state == movement_states.Sliding and !slide_cooldown_active and is_on_floor():
+		if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and current_movement_state != movement_states.Sliding and !slide_cooldown_active and is_on_floor() and current_movement_state != movement_states.Jumping:
 			_sliding()
 		elif Input.is_action_just_released("Slide"):
 			_end_sliding(true)
