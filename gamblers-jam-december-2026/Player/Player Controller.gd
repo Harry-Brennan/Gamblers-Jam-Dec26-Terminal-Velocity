@@ -68,7 +68,7 @@ var horizontal_impact_ray_y_clamp : float = 10
 
 
 func _physics_process(delta):
-	print(str(horizontal_impact_ray.global_transform.origin) + " - " + str((transform.origin + velocity)))
+	#print(str(horizontal_impact_ray.global_transform.origin) + " - " + str((transform.origin + velocity)))
 	if velocity:
 		if (horizontal_impact_ray.global_transform.origin) != transform.origin + velocity:
 			if !(horizontal_impact_ray.global_transform.origin.is_equal_approx(transform.origin + velocity)):
@@ -203,7 +203,10 @@ func _update_current_state(_new_state : movement_states):
 		current_movement_state = _new_state
 
 func _jump():
-	if !jumped:
+	print("ATTEMPTING JUMP")
+	print(jumped)
+	if !jumped or is_on_floor():
+		print("JUMP SUCCESSFUL")
 		jumped = true
 		if current_movement_state == movement_states.Sliding:
 				_end_sliding(false)
@@ -220,6 +223,7 @@ func _jump():
 		off_platform_coyote_time_active = false
 
 func _land_on_floor():
+	print("LANDED ON FLOOR")
 	jumped = false
 	off_platform_coyote_time_activated_this_fall = false
 	#print(last_velocity.y)
