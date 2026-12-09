@@ -153,13 +153,13 @@ func _physics_process(delta):
 		
 		if direction:
 			if current_movement_state == movement_states.Sliding:
-				velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+				velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
 			else:
-				velocity.x = direction.x * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
-				velocity.z = direction.z * (move_speed if !sliding else sliding_speed * (slide_timer / slide_max_time))
+				velocity.x = direction.x * (move_speed if !sliding else sliding_speed * ((slide_timer / slide_max_time) + 0.1))
+				velocity.z = direction.z * (move_speed if !sliding else sliding_speed * ((slide_timer / slide_max_time) + 0.1))
 		elif is_on_floor():
 			if current_movement_state == movement_states.Sliding:
-				velocity = -global_transform.basis.z * sliding_speed * (slide_timer / slide_max_time)
+				velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
 			else:
 				velocity.x = move_toward(velocity.x, 0, 1)
 				velocity.z = move_toward(velocity.z, 0, 1)

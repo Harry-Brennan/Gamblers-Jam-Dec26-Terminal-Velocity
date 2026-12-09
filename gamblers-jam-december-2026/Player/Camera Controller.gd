@@ -22,7 +22,7 @@ var ease_curve: float = 0.1
 
 #SLIDING TILTING
 var slide_tilt_active : bool = false
-var slide_tilt_max_amount : float = -0.1
+var slide_tilt_max_amount : float = -0.075
 var slide_tilt_lerp_speed : float = 0.5
 var slide_tilt_direction : bool = true
 
