@@ -203,10 +203,8 @@ func _update_current_state(_new_state : movement_states):
 		current_movement_state = _new_state
 
 func _jump():
-	print("ATTEMPTING JUMP")
-	print(jumped)
 	if !jumped or is_on_floor():
-		print("JUMP SUCCESSFUL")
+		%Camera._jump_animation()
 		jumped = true
 		if current_movement_state == movement_states.Sliding:
 				_end_sliding(false)
@@ -223,7 +221,8 @@ func _jump():
 		off_platform_coyote_time_active = false
 
 func _land_on_floor():
-	print("LANDED ON FLOOR")
+	#if !Input.is_action_pressed("Slide"):
+	%Camera._land_animation()
 	jumped = false
 	off_platform_coyote_time_activated_this_fall = false
 	#print(last_velocity.y)

@@ -1,8 +1,9 @@
 extends Camera3D
 
-@onready var player = $"../../.."
+@onready var player = $"../../../.."
 @onready var neck = %Neck
 @onready var eyes = %Eyes
+@onready var camera_animation_player = %"Camera Animations"
 
 #MOVEMENT TILTING
 var max_horizontal_camera_tilt = 0.05
@@ -95,8 +96,28 @@ func _head_bobbing(delta):
 			head_bobbing_vector.y = sin(head_bobbing_index)
 			head_bobbing_vector.x = sin(head_bobbing_index / 2) + 0.5
 			
-			eyes.position.y = lerp(eyes.position.y, head_bobbing_vector.y * (head_bobbing_intensity / 2), delta * head_bobbing_lerp_speed)
+			eyes.position.y = lerp(eyes.position.y, head_bobbing_vector.y * (head_bobbing_intensity / 2) + 0.5, delta * head_bobbing_lerp_speed)
 			eyes.position.x = lerp(eyes.position.x, head_bobbing_vector.x * (head_bobbing_intensity / 2), delta * head_bobbing_lerp_speed)
 	else:
-		eyes.position.y = lerp(eyes.position.y, 0.0, delta * head_bobbing_lerp_speed)
+		eyes.position.y = lerp(eyes.position.y, 0.5, delta * head_bobbing_lerp_speed)
 		eyes.position.x = lerp(eyes.position.x, 0.0, delta * head_bobbing_lerp_speed)
+
+func _land_animation():
+	var random_land_animation_index = randi_range(0,2)
+	match random_land_animation_index:
+		0:
+			camera_animation_player.play("Land")
+		1:
+			camera_animation_player.play("Land_2")
+		2:
+			camera_animation_player.play("Land_3")
+
+func _jump_animation():
+	var random_jump_animation_index = randi_range(0,2)
+	match random_jump_animation_index:
+		0:
+			camera_animation_player.play("Jump")
+		1:
+			camera_animation_player.play("Jump_2")
+		2:
+			camera_animation_player.play("Jump_3")
