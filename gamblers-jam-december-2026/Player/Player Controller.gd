@@ -228,15 +228,13 @@ func _horizontal_impact_check():
 	if last_velocity.length() >= velocity_horizontal_death:
 		_death()
 
-func _coyote_time_jump_input_check():
-	pass
-
-
 func _sliding():
+	%Camera._start_slide_tilt()
 	slide_timer = slide_max_time
 	_update_current_state(movement_states.Sliding)
 
 func _end_sliding(_from_ending_sliding : bool):
+	%Camera._stop_slide_tilt()
 	_update_current_state(movement_states.Running if _from_ending_sliding else movement_states.Jumping)
 	if sliding_standup_ray.is_colliding():
 		_death()
