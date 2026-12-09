@@ -1,7 +1,8 @@
 extends Camera3D
 
-@onready var player = $"../.."
+@onready var player = $"../../.."
 @onready var neck = %Neck
+@onready var eyes = %Eyes
 
 #MOVEMENT TILTING
 var max_horizontal_camera_tilt = 0.05
@@ -26,6 +27,14 @@ var slide_tilt_max_amount : float = -0.075
 var slide_tilt_lerp_speed : float = 0.5
 var slide_tilt_direction : bool = true
 
+#HEADING BOBBING
+const head_bobbing_speed = 14 # how fast we move side to side and up and down
+const head_bobbing_intensity = 0.2 # how much we move side to side and up and down
+#intensity is in meters
+var head_bobbing_vector = Vector2.ZERO
+var head_bobbing_index = 0.0 # how far along the sin function we are
+var head_bobbing_lerp_speed = 10
+
 func _ready():
 	mouse_sensitivity = PlayerSettings.look_sensitivity
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -42,10 +51,11 @@ func _unhandled_input(event):
 			#neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-look_down_max_angle),deg_to_rad(look_up_max_angle))
 	
 func _process(delta):
-	print(rotation.z)
+	#print(rotation.z)
 	_camera_tilt(0.04)
 	_rotate_camera_delayed()
 	_lerp_slide_tilt(0.04)
+	_head_bobbing(delta)
 	
 func _camera_tilt(delta):
 	#print(velocity.x / move_speed)
@@ -76,3 +86,17 @@ func _lerp_slide_tilt(delta):
 		rotation.z = lerp(rotation.z, slide_tilt_max_amount if slide_tilt_direction else 0.0, slide_tilt_lerp_speed * delta)
 		if rotation.z == 0 and !slide_tilt_direction:
 			slide_tilt_active = false
+
+func _head_bobbing(delta):
+	if player.current_movement_state == player.movement_states.Running:
+		head_bobbing_index += head_bobbing_speed*delta
+		
+		if player.last_input_direction != Vector2.ZERO:
+			head_bobbing_vector.y = sin(head_bobbing_index)
+			head_bobbing_vector.x = sin(head_bobbing_index / 2) + 0.5
+			
+			eyes.position.y = lerp(eyes.position.y, head_bobbing_vector.y * (head_bobbing_intensity / 2), delta * head_bobbing_lerp_speed)
+			eyes.position.x = lerp(eyes.position.x, head_bobbing_vector.x * (head_bobbing_intensity / 2), delta * head_bobbing_lerp_speed)
+	else:
+		eyes.position.y = lerp(eyes.position.y, 0.0, delta * head_bobbing_lerp_speed)
+		eyes.position.x = lerp(eyes.position.x, 0.0, delta * head_bobbing_lerp_speed)

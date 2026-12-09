@@ -60,16 +60,19 @@ var last_velocity : Vector3
 
 #VELOCITY DEATH REQUIREMENTS
 var vertical_velocity_death : float = 25
-var velocity_horizontal_death : float = 25
-@onready var horizontal_impact_ray = %"Horizontal Impact Ray"
 
+#HORIZONTAL DEATH
+@onready var horizontal_impact_ray = %"Horizontal Impact Ray"
+var velocity_horizontal_death : float = 25
+var horizontal_impact_ray_y_clamp : float = 10
 
 
 func _physics_process(delta):
-	print(str(off_platform_coyote_time_active) + " - " + str(jump_coyote_time_active))
+	print(str(horizontal_impact_ray.global_transform.origin) + " - " + str((transform.origin + velocity)))
 	if velocity:
-		if (transform.origin + velocity).dot(Vector3.UP) != 1.0:
-			horizontal_impact_ray.look_at(transform.origin + velocity, Vector3.UP)
+		if (horizontal_impact_ray.global_transform.origin) != transform.origin + velocity:
+			if !(horizontal_impact_ray.global_transform.origin.is_equal_approx(transform.origin + velocity)):
+				horizontal_impact_ray.look_at(transform.origin + Vector3(velocity.x,clampf(velocity.y, -horizontal_impact_ray_y_clamp,horizontal_impact_ray_y_clamp),velocity.z), Vector3.UP)
 			#print(horizontal_impact_ray.rotation)
 	
 	if horizontal_impact_ray.is_colliding():
@@ -121,7 +124,7 @@ func _physics_process(delta):
 		
 		if jump_coyote_time_active:
 			jump_coyote_timer -= delta
-			print(jump_coyote_timer)
+			#print(jump_coyote_timer)
 			if jump_coyote_timer <= 0:
 				jump_coyote_time_active = false
 			
@@ -224,7 +227,7 @@ func _land_on_floor():
 		_death()
 
 func _horizontal_impact_check():
-	print(last_velocity.length())
+	#print(last_velocity.length())
 	if last_velocity.length() >= velocity_horizontal_death:
 		_death()
 
@@ -276,7 +279,7 @@ func _reached_end_level():
 	$"Optional Trackers Display"._level_complete()
 	velocity = Vector3.ZERO
 	$"Camera Fade"._level_end_fade()
-	print("reached_level_end")
+	#print("reached_level_end")
 	$"Level Complete Layer/LevelCompleteScreen"._setup_level_complete_screen()
 	await get_tree().create_timer(1).timeout
 	$"Level Complete Layer".visible = true

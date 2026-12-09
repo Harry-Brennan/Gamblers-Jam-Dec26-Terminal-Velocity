@@ -36,7 +36,10 @@ shape = SubResource("CapsuleShape3D_3qydi")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="Camera" type="Camera3D" parent="Neck" unique_id=2009371993]
+[node name="Eyes" type="Node3D" parent="Neck" unique_id=69164646]
+unique_name_in_owner = true
+
+[node name="Camera" type="Camera3D" parent="Neck/Eyes" unique_id=2009371993]
 unique_name_in_owner = true
 script = ExtResource("2_q3lat")
 
@@ -229,7 +232,7 @@ debug_shape_thickness = 3
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Quit Game" to="Pause Layer/Pause Manager" method="_on_quit_game_pressed"]
-[connection signal="mouse_sensitivity_changed" from="Pause Layer/Options" to="Neck/Camera" method="_on_options_mouse_sensitivity_changed"]
+[connection signal="mouse_sensitivity_changed" from="Pause Layer/Options" to="Neck/Eyes/Camera" method="_on_options_mouse_sensitivity_changed"]
 [connection signal="returning_from_options" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
 [connection signal="returning_from_options" from="Pause Layer/Options" to="Pause Layer/Pause Manager" method="_on_options_returning_from_options"]
 [connection signal="speed_tracker_toggled" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
