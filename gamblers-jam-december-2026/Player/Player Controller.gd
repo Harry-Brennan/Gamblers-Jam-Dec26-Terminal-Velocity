@@ -13,6 +13,12 @@ var current_movement_state : movement_states
 
 #TARGET VELOCITY
 var target_velocity : Vector3 = Vector3.ZERO
+var ground_target_speed : float = 10.0
+var air_target_speed : float = 0.2
+#FRICTION
+var air_friction : float = 0.2
+var ground_friction : float = 1
+
 
 #MOVE SPEED AND JUMPING
 const move_speed : float = 10
@@ -97,8 +103,11 @@ func _physics_process(delta):
 		_land_on_floor()
 		_update_current_state(movement_states.Running)
 		
-	if !is_on_floor() and current_movement_state != movement_states.Jumping and current_movement_state != movement_states.Respawning and !off_platform_coyote_time_active and !off_platform_coyote_time_activated_this_fall:
+	if !is_on_floor() and current_movement_state != movement_states.Jumping:
 		_update_current_state(movement_states.Falling)
+	
+	if !is_on_floor() and current_movement_state != movement_states.Jumping and current_movement_state != movement_states.Respawning and !off_platform_coyote_time_active and !off_platform_coyote_time_activated_this_fall:
+		
 		off_platform_coyote_time_active = true
 		off_platform_coyote_timer = off_platform_coyote_max_time
 		off_platform_coyote_time_activated_this_fall = true
@@ -146,7 +155,7 @@ func _physics_process(delta):
 		if jump_coyote_time_active and is_on_floor():
 			_jump()
 			
-		if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and current_movement_state != movement_states.Sliding and !slide_cooldown_active and is_on_floor() and current_movement_state != movement_states.Jumping:
+		if Input.is_action_pressed("Slide") and -global_transform.basis.z.dot(velocity) > sliding_required_velocity and current_movement_state != movement_states.Sliding and !slide_cooldown_active and is_on_floor() and current_movement_state != movement_states.Jumping and !(velocity.y >= vertical_velocity_death):
 			_sliding()
 		elif Input.is_action_just_released("Slide"):
 			_end_sliding(true)
@@ -156,7 +165,7 @@ func _physics_process(delta):
 			_end_sliding(false)
 
 	collision_shape.shape.height = lerp(collision_shape.shape.height, sliding_collision_height if current_movement_state == movement_states.Sliding else 2.0, (collision_lerp_speed * 0.04) if current_movement_state == movement_states.Sliding else (collision_lerp_speed * 0.04) * 2)
-
+	last_velocity = get_real_velocity()
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	if current_movement_state != movement_states.Respawning:
@@ -169,6 +178,7 @@ func _physics_process(delta):
 			last_input_direction = input_dir
 			direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
 		
+		#VELOCITY SETTING
 		if direction:
 			if current_movement_state == movement_states.Sliding:
 				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
@@ -179,13 +189,13 @@ func _physics_process(delta):
 			if current_movement_state == movement_states.Sliding:
 				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
 			else:
-				target_velocity.x = move_toward(velocity.x, 0, 0.04)
-				target_velocity.z = move_toward(velocity.z, 0, 0.04)
+				target_velocity.x = move_toward(velocity.x, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
+				target_velocity.z = move_toward(velocity.z, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
 		else:
-			target_velocity.x = move_toward(velocity.x, 0, 0.04)
-			target_velocity.z = move_toward(velocity.z, 0, 0.04)
-		velocity.x = move_toward(velocity.x,target_velocity.x, 0.04 * 10.0 if is_on_floor() else .20)
-		velocity.z = move_toward(velocity.z,target_velocity.z,0.04 * 10.0 if is_on_floor() else .20)
+			target_velocity.x = move_toward(velocity.x, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
+			target_velocity.z = move_toward(velocity.z, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
+		velocity.x = move_toward(velocity.x,target_velocity.x, 0.04 * ground_target_speed if is_on_floor() else air_target_speed)
+		velocity.z = move_toward(velocity.z,target_velocity.z,0.04 * ground_target_speed if is_on_floor() else air_target_speed)
 		move_and_slide()
 	else:
 		velocity.x = 0
@@ -209,8 +219,6 @@ func _physics_process(delta):
 			slide_complete_cooldown_timer -= delta
 			if slide_complete_cooldown_timer <= 0:
 				slide_cooldown_active = false
-
-	last_velocity = get_real_velocity()
 	
 	if wall_kick_cooldown:
 		wall_kick_cooldown_timer -= delta
@@ -219,9 +227,7 @@ func _physics_process(delta):
 			
 	if Input.is_action_just_pressed("Jump") and can_wall_kick:
 		_wall_kick()
-			
-			
-			
+
 func _update_current_state(_new_state : movement_states):
 	if _new_state != current_movement_state:
 		#print("Update current state: " + str(movement_states.find_key(_new_state)) + " from previous state: " + str(movement_states.find_key(current_movement_state)))
@@ -236,7 +242,7 @@ func _jump():
 				_end_sliding(false)
 		
 		#velocity = velocity + (-global_transform.basis.z * 15)
-		velocity += (Vector3.UP * JUMP_VELOCITY) + -global_transform.basis.z * (JUMP_VELOCITY * 2)
+		velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2))
 		_update_current_state(movement_states.Jumping)
 		%"Jumping Timer".start()
 		if jump_coyote_time_active:
@@ -253,8 +259,8 @@ func _land_on_floor():
 	%Camera._land_animation()
 	jumped = false
 	off_platform_coyote_time_activated_this_fall = false
-	#print(last_velocity.y)
-	if abs(last_velocity.y) > vertical_velocity_death:
+	print(last_velocity.y)
+	if abs(last_velocity.y) >= vertical_velocity_death:
 		_death()
 
 func _horizontal_impact_check():
@@ -340,6 +346,7 @@ func _wall_kick_detection():
 
 func _wall_kick():
 	print("WALL KICK")
+	%Camera._jump_animation()
 	wall_kick_cooldown_timer = wall_kick_cooldown_time
 	wall_kick_cooldown = true
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
