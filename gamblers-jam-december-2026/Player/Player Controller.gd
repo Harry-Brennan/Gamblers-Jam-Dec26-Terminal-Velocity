@@ -15,10 +15,11 @@ var current_movement_state : movement_states
 var target_velocity : Vector3 = Vector3.ZERO
 var ground_target_speed : float = 10.0
 var air_target_speed : float = 0.2
-#FRICTION
-var air_friction : float = 0.2
-var ground_friction : float = 1
 
+#FRICTION
+var air_friction : float = 0.02
+var ground_friction : float = 1
+var air_control : float = 1.2
 
 #MOVE SPEED AND JUMPING
 const move_speed : float = 10
@@ -37,7 +38,7 @@ var off_platform_coyote_timer : float
 var off_platform_coyote_time_activated_this_fall : bool = false
 
 #MOVEMENT INPUT
-var movement_lerp_speed = 3.0
+var movement_lerp_speed = 4.0
 var direction = Vector3.ZERO
 var last_input_direction : Vector2
 
@@ -45,7 +46,7 @@ var last_input_direction : Vector2
 var sliding : bool = false
 var sliding_collision_height : float = .75
 var collision_lerp_speed = 1
-var sliding_required_velocity = 8
+var sliding_required_velocity = 4
 @onready var sliding_standup_ray = %"Sliding Standup Ray"
 var slide_timer : float
 var slide_max_time : float = 3
@@ -53,6 +54,7 @@ var sliding_speed : float = 15
 var slide_complete_cooldown_max_time : float = 1
 var slide_complete_cooldown_timer
 var slide_cooldown_active : bool = false
+var speed_when_started_slide : float
 
 #COMPONENTS OF PLAYER
 @onready var collision_shape : CollisionShape3D = $"Player Collision"
@@ -181,19 +183,26 @@ func _physics_process(delta):
 		#VELOCITY SETTING
 		if direction:
 			if current_movement_state == movement_states.Sliding:
-				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
+				target_velocity = -global_transform.basis.z * (speed_when_started_slide * 1.25) * ((slide_timer / slide_max_time) + 0.1)
+			elif is_on_floor():
+				target_velocity.x = direction.x * (move_speed)
+				target_velocity.z = direction.z * (move_speed)
 			else:
 				target_velocity.x = direction.x * (move_speed)
 				target_velocity.z = direction.z * (move_speed)
+				#target_velocity.x = move_toward(target_velocity.x, direction.x * (move_speed * ((velocity.x / 2) + 1) * 2), 0.04 * air_control)
+				#target_velocity.z = move_toward(target_velocity.z, direction.z * (move_speed * ((velocity.z / 2) + 1) * 2), 0.04 * air_control)
 		elif is_on_floor():
 			if current_movement_state == movement_states.Sliding:
 				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
 			else:
-				target_velocity.x = move_toward(velocity.x, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
-				target_velocity.z = move_toward(velocity.z, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
+				print("GROUND FRICION")
+				target_velocity.x = move_toward(velocity.x, 0, 0.04 * ground_friction)
+				target_velocity.z = move_toward(velocity.z, 0, 0.04 * ground_friction)
 		else:
-			target_velocity.x = move_toward(velocity.x, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
-			target_velocity.z = move_toward(velocity.z, 0, 0.04 * ground_friction if is_on_floor() else air_friction)
+			print("AIR FRICTION")
+			target_velocity.x = move_toward(velocity.x, 0, 0.04 * air_friction)
+			target_velocity.z = move_toward(velocity.z, 0, 0.04 * air_friction)
 		velocity.x = move_toward(velocity.x,target_velocity.x, 0.04 * ground_target_speed if is_on_floor() else air_target_speed)
 		velocity.z = move_toward(velocity.z,target_velocity.z,0.04 * ground_target_speed if is_on_floor() else air_target_speed)
 		move_and_slide()
@@ -239,10 +248,11 @@ func _jump():
 		%Camera._jump_animation()
 		jumped = true
 		if current_movement_state == movement_states.Sliding:
-				_end_sliding(false)
-		
-		#velocity = velocity + (-global_transform.basis.z * 15)
-		velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2))
+			_end_sliding(false)
+			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.7))
+		else:
+			#velocity = velocity + (-global_transform.basis.z * 15)
+			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.2))
 		_update_current_state(movement_states.Jumping)
 		%"Jumping Timer".start()
 		if jump_coyote_time_active:
@@ -269,6 +279,7 @@ func _horizontal_impact_check():
 		_death()
 
 func _sliding():
+	speed_when_started_slide = -global_transform.basis.z.dot(velocity) * 1.2
 	%Camera._start_slide_tilt()
 	slide_timer = slide_max_time
 	_update_current_state(movement_states.Sliding)
