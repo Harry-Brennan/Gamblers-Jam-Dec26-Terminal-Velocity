@@ -451,6 +451,16 @@ hit_from_inside = true
 collide_with_areas = true
 debug_shape_thickness = 3
 
+[node name="Wall Kick Right" type="RayCast3D" parent="." unique_id=1695182454]
+unique_name_in_owner = true
+target_position = Vector3(1.5, 0, 0)
+collision_mask = 4
+
+[node name="Wall Kick Left" type="RayCast3D" parent="." unique_id=302256960]
+unique_name_in_owner = true
+target_position = Vector3(-1.5, 0, 0)
+collision_mask = 4
+
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Resume" to="Pause Layer/Pause Manager" method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]

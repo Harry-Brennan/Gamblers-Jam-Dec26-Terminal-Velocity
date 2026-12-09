@@ -11,6 +11,9 @@ enum movement_states{
 }
 var current_movement_state : movement_states
 
+#TARGET VELOCITY
+var target_velocity : Vector3 = Vector3.ZERO
+
 #MOVE SPEED AND JUMPING
 const move_speed : float = 10
 const JUMP_VELOCITY = 5.5
@@ -66,8 +69,18 @@ var vertical_velocity_death : float = 25
 var velocity_horizontal_death : float = 25
 var horizontal_impact_ray_y_clamp : float = 10
 
+#WALL KICKS
+var wall_kick_force : float = 15
+var wall_kick_cooldown : bool = false
+var can_wall_kick : bool = false
+var wall_kick_cooldown_time : float = .75
+var wall_kick_cooldown_timer : float
+@onready var wall_kick_ray_right = %"Wall Kick Right"
+@onready var wall_kick_ray_left = %"Wall Kick Left"
+var wall_kick_side : bool # true is right false is left
 
 func _physics_process(delta):
+	#print(velocity)
 	#print(str(horizontal_impact_ray.global_transform.origin) + " - " + str((transform.origin + velocity)))
 	if velocity:
 		if (horizontal_impact_ray.global_transform.origin) != transform.origin + velocity:
@@ -78,6 +91,7 @@ func _physics_process(delta):
 	if horizontal_impact_ray.is_colliding():
 		_horizontal_impact_check()
 	
+	_wall_kick_detection()
 	
 	if is_on_floor() and (current_movement_state == movement_states.Falling or current_movement_state == movement_states.Jumping):
 		_land_on_floor()
@@ -122,6 +136,7 @@ func _physics_process(delta):
 			_jump()
 		
 		
+		
 		if jump_coyote_time_active:
 			jump_coyote_timer -= delta
 			#print(jump_coyote_timer)
@@ -156,19 +171,21 @@ func _physics_process(delta):
 		
 		if direction:
 			if current_movement_state == movement_states.Sliding:
-				velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
+				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
 			else:
-				velocity.x = direction.x * (move_speed if !sliding else sliding_speed * ((slide_timer / slide_max_time) + 0.1))
-				velocity.z = direction.z * (move_speed if !sliding else sliding_speed * ((slide_timer / slide_max_time) + 0.1))
+				target_velocity.x = direction.x * (move_speed)
+				target_velocity.z = direction.z * (move_speed)
 		elif is_on_floor():
 			if current_movement_state == movement_states.Sliding:
-				velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
+				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
 			else:
-				velocity.x = move_toward(velocity.x, 0, 1)
-				velocity.z = move_toward(velocity.z, 0, 1)
+				target_velocity.x = move_toward(velocity.x, 0, 0.04)
+				target_velocity.z = move_toward(velocity.z, 0, 0.04)
 		else:
-			velocity.x = move_toward(velocity.x, 0, 1)
-			velocity.z = move_toward(velocity.z, 0, 1)
+			target_velocity.x = move_toward(velocity.x, 0, 0.04)
+			target_velocity.z = move_toward(velocity.z, 0, 0.04)
+		velocity.x = move_toward(velocity.x,target_velocity.x, 0.04 * 10.0 if is_on_floor() else .20)
+		velocity.z = move_toward(velocity.z,target_velocity.z,0.04 * 10.0 if is_on_floor() else .20)
 		move_and_slide()
 	else:
 		velocity.x = 0
@@ -195,7 +212,16 @@ func _physics_process(delta):
 
 	last_velocity = get_real_velocity()
 	
-	
+	if wall_kick_cooldown:
+		wall_kick_cooldown_timer -= delta
+		if wall_kick_cooldown_timer <= 0:
+			wall_kick_cooldown = false
+			
+	if Input.is_action_just_pressed("Jump") and can_wall_kick:
+		_wall_kick()
+			
+			
+			
 func _update_current_state(_new_state : movement_states):
 	if _new_state != current_movement_state:
 		#print("Update current state: " + str(movement_states.find_key(_new_state)) + " from previous state: " + str(movement_states.find_key(current_movement_state)))
@@ -208,7 +234,9 @@ func _jump():
 		jumped = true
 		if current_movement_state == movement_states.Sliding:
 				_end_sliding(false)
-		velocity.y = JUMP_VELOCITY
+		
+		#velocity = velocity + (-global_transform.basis.z * 15)
+		velocity += (Vector3.UP * JUMP_VELOCITY) + -global_transform.basis.z * (JUMP_VELOCITY * 2)
 		_update_current_state(movement_states.Jumping)
 		%"Jumping Timer".start()
 		if jump_coyote_time_active:
@@ -298,3 +326,22 @@ func _on_jumping_timer_timeout():
 	if !is_on_floor():
 		_update_current_state(movement_states.Falling)
 	
+func _wall_kick_detection():
+	can_wall_kick = !is_on_floor() and !wall_kick_cooldown and wall_kick_ray_left.is_colliding() or wall_kick_ray_right.is_colliding()
+	if can_wall_kick:
+		if wall_kick_ray_left.is_colliding() and !wall_kick_ray_right.is_colliding():
+			wall_kick_side = true
+		elif wall_kick_ray_right.is_colliding() and !wall_kick_ray_left.is_colliding():
+			wall_kick_side = false
+		elif wall_kick_ray_left.is_colliding() and wall_kick_ray_right.is_colliding():
+			wall_kick_side = true if abs(wall_kick_ray_left.get_collision_point() - global_position) < abs(wall_kick_ray_right.get_collision_point() - global_position) else false
+	
+	#print(can_wall_kick)
+
+func _wall_kick():
+	print("WALL KICK")
+	wall_kick_cooldown_timer = wall_kick_cooldown_time
+	wall_kick_cooldown = true
+	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
+	velocity = (-global_transform.basis.z * (wall_kick_force * 1.5)) + (away_from_wall_direction * (wall_kick_force / 2) + Vector3.UP * (wall_kick_force / 3))
+	move_and_slide()
