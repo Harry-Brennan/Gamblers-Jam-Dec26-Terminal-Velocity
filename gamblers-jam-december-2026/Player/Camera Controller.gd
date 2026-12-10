@@ -189,6 +189,5 @@ func _stop_terminal_velocity_shake():
 	is_shaking = false
 
 func _speed_lines_calculations():
-	
 	%"Speed Lines".material.set_shader_parameter("line_density", lerp(%"Speed Lines".material.get_shader_parameter("line_density"),clampf((0 if player.velocity.length() <= speed_lines_minimum_velocity else player.velocity.length() / speed_lines_maximum_velocity) * speed_lines_max_density, 0, 1), 0.04 * 3))
-	print(%"Speed Lines".material.get_shader_parameter("line_density"))
+	#print(%"Speed Lines".material.get_shader_parameter("line_density"))

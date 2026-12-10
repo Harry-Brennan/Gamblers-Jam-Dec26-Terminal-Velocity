@@ -46,6 +46,13 @@ collision_layer = 4
 size = Vector3(23.136963, 1, 15.543213)
 material = SubResource("StandardMaterial3D_487v6")
 
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1824291060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -135.33325, 0, 15.226501)
+use_collision = true
+collision_layer = 4
+size = Vector3(220.6665, 1, 19.546997)
+material = SubResource("StandardMaterial3D_487v6")
+
 [node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1369027539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0806656, 0, 42.66751)
 use_collision = true

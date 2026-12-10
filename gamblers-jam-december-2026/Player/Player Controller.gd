@@ -16,6 +16,8 @@ var target_velocity : Vector3 = Vector3.ZERO
 var ground_target_speed : float = 10.0
 var air_target_speed : float = 0.2
 
+var max_target_velocity := Vector3(40,100,40)
+
 #FRICTION
 var air_friction : float = 0.02
 var ground_friction : float = 1
@@ -102,6 +104,10 @@ var pull_cooldown_time : float = 1.5
 @onready var pull_detection_ray : ShapeCast3D = %"Pull Detection Ray"
 var pull_force : float = 25
 var can_pull : bool = false
+
+#MOMENTUM
+var speed_when_started_in_air : Vector3
+var speed_when_started_ground : Vector3
 
 
 func _physics_process(delta):
@@ -199,7 +205,7 @@ func _physics_process(delta):
 		else:
 			last_input_direction = input_dir
 			direction = lerp(direction,(transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), 0.04 * movement_lerp_speed)
-		
+
 		#VELOCITY SETTING
 		if direction:
 			if current_movement_state == movement_states.Sliding:
@@ -208,8 +214,8 @@ func _physics_process(delta):
 				target_velocity.x = direction.x * (move_speed)
 				target_velocity.z = direction.z * (move_speed)
 			else:
-				target_velocity.x = direction.x * (move_speed)
-				target_velocity.z = direction.z * (move_speed)
+				target_velocity.x = (speed_when_started_in_air.x * 0.4) + (direction.x * (move_speed))
+				target_velocity.z = (speed_when_started_in_air.z * 0.4) + (direction.z * (move_speed))
 				#target_velocity.x = move_toward(target_velocity.x, direction.x * (move_speed * ((velocity.x / 2) + 1) * 2), 0.04 * air_control)
 				#target_velocity.z = move_toward(target_velocity.z, direction.z * (move_speed * ((velocity.z / 2) + 1) * 2), 0.04 * air_control)
 		elif is_on_floor():
@@ -223,6 +229,10 @@ func _physics_process(delta):
 			#print("AIR FRICTION")
 			target_velocity.x = move_toward(velocity.x, 0, 0.04 * air_friction)
 			target_velocity.z = move_toward(velocity.z, 0, 0.04 * air_friction)
+		
+		#target_velocity.x = move_toward(target_velocity.x, 0, 0.04 * 5)
+		#target_velocity.z = move_toward(target_velocity.z, 0, 0.04 * 5)
+		target_velocity = clamp(target_velocity, -max_target_velocity, max_target_velocity)
 		velocity.x = move_toward(velocity.x,target_velocity.x, 0.04 * ground_target_speed if is_on_floor() else air_target_speed)
 		velocity.z = move_toward(velocity.z,target_velocity.z,0.04 * ground_target_speed if is_on_floor() else air_target_speed)
 		move_and_slide()
@@ -270,6 +280,14 @@ func _update_current_state(_new_state : movement_states):
 		#print("Update current state: " + str(movement_states.find_key(_new_state)) + " from previous state: " + str(movement_states.find_key(current_movement_state)))
 		previous_state = current_movement_state
 		current_movement_state = _new_state
+		
+		match current_movement_state:
+			movement_states.Running:
+				speed_when_started_ground = velocity
+			movement_states.Jumping:
+				speed_when_started_in_air = velocity
+			movement_states.Falling:
+				speed_when_started_in_air = velocity
 
 func _jump():
 	if !jumped or is_on_floor():
@@ -279,10 +297,10 @@ func _jump():
 		#print(time_sliding)
 		if current_movement_state == movement_states.Sliding:
 			_end_sliding(false)
-			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.7)) + ((-global_transform.basis.z * 10) if time_sliding <= slide_perfect_jump_time else Vector3(0,0,0))
+			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.7)) + ((-global_transform.basis.z * 4) if time_sliding <= slide_perfect_jump_time else Vector3(0,0,0))
 		else:
 			#velocity = velocity + (-global_transform.basis.z * 15)
-			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.2)) + ((-global_transform.basis.z * 10) if time_on_floor <= perfect_jump_time_on_floor else Vector3(0,0,0))
+			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.2)) + ((-global_transform.basis.z * 4) if time_on_floor <= perfect_jump_time_on_floor else Vector3(0,0,0))
 		_update_current_state(movement_states.Jumping)
 		%"Jumping Timer".start()
 		if jump_coyote_time_active:
@@ -392,7 +410,8 @@ func _wall_kick():
 	wall_kick_cooldown_timer = wall_kick_cooldown_time
 	wall_kick_cooldown = true
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
-	velocity = (-global_transform.basis.z * (wall_kick_force * 1.5)) + (away_from_wall_direction * (wall_kick_force / 2) + Vector3.UP * (wall_kick_force / 3))
+	velocity = (-global_transform.basis.z * (wall_kick_force * 1.1)) + (away_from_wall_direction * (wall_kick_force / 1.5) + Vector3.UP * (wall_kick_force / 1.2))
+	speed_when_started_in_air = velocity
 	move_and_slide()
 
 func _pull_point_detection():
@@ -418,4 +437,6 @@ func _pull_point():
 		var pull_direction = (current_aimed_pull_point.global_position - global_position).normalized()
 		velocity += pull_direction * pull_force
 		target_velocity = velocity
+		if current_movement_state == movement_states.Jumping or movement_states.Falling:
+			speed_when_started_in_air = velocity
 		
