@@ -102,7 +102,6 @@ var pull_cooldown_time : float = 1.5
 @onready var pull_detection_ray : ShapeCast3D = %"Pull Detection Ray"
 var pull_force : float = 25
 var can_pull : bool = false
-var sphere
 
 
 func _physics_process(delta):
@@ -276,8 +275,8 @@ func _jump():
 	if !jumped or is_on_floor():
 		%Camera._jump_animation()
 		jumped = true
-		print(time_on_floor)
-		print(time_sliding)
+		#print(time_on_floor)
+		#print(time_sliding)
 		if current_movement_state == movement_states.Sliding:
 			_end_sliding(false)
 			velocity += (Vector3.UP * JUMP_VELOCITY) + (direction if direction else -global_transform.basis.z * (JUMP_VELOCITY * 2) + (velocity * 0.7)) + ((-global_transform.basis.z * 10) if time_sliding <= slide_perfect_jump_time else Vector3(0,0,0))
@@ -301,7 +300,7 @@ func _land_on_floor():
 	%Camera._land_animation()
 	jumped = false
 	off_platform_coyote_time_activated_this_fall = false
-	print(last_velocity.y)
+	#print(last_velocity.y)
 	if abs(last_velocity.y) >= vertical_velocity_death:
 		_death()
 
@@ -398,7 +397,7 @@ func _wall_kick():
 
 func _pull_point_detection():
 	if pull_detection_ray.is_colliding() and !pull_cooldown_active:
-		print(pull_detection_ray.get_collision_point(0))
+		#print(pull_detection_ray.get_collision_point(0))
 		if pull_detection_ray.get_collider(0).is_class("StaticBody3D"):
 			can_pull = true
 			current_aimed_pull_point = pull_detection_ray.get_collider(0)

@@ -279,7 +279,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera" type="Camera3D" parent="Neck/Head/Eyes" unique_id=2009371993]
 unique_name_in_owner = true
-fov = 90.0
+fov = 80.0
 script = ExtResource("2_q3lat")
 
 [node name="Pull Detection Ray" type="ShapeCast3D" parent="Neck/Head/Eyes/Camera" unique_id=47486156]

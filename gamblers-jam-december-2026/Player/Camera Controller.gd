@@ -37,7 +37,17 @@ var head_bobbing_vector = Vector2.ZERO
 var head_bobbing_index = 0.0 # how far along the sin function we are
 var head_bobbing_lerp_speed = 10
 
+#FOV
+var target_fov : float
+var max_fov_velocity : float = 20
+var min_fov_velocity : float = 4
+var base_fov : float
+var fov_lerp_speed : float = 1
+var max_fov : float = 85
+
+
 func _ready():
+	base_fov = fov
 	mouse_sensitivity = PlayerSettings.look_sensitivity
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -61,6 +71,10 @@ func _process(delta):
 	_lerp_slide_tilt(0.04)
 	if head_bobbing_enabled:
 		_head_bobbing(delta)
+	
+	_lerp_camera_fov()
+	
+	
 	
 func _camera_tilt(delta):
 	#print(velocity.x / move_speed)
@@ -126,6 +140,15 @@ func _jump_animation():
 		2:
 			camera_animation_player.play("Jump_3")
 
-
 func _on_options_head_bobbing_changed():
 	head_bobbing_enabled = PlayerSettings.head_bobbing_enabled
+
+func _lerp_camera_fov():
+	print((player.velocity.length() / max_fov_velocity) * (max_fov - base_fov) + base_fov)
+	if player.velocity.length() > min_fov_velocity:
+		target_fov = clampf((player.velocity.length() / max_fov_velocity) * (max_fov - base_fov) + base_fov, base_fov, max_fov)
+	else:
+		target_fov = base_fov
+	print(target_fov)
+	fov = lerp(fov, target_fov, 0.04 * fov_lerp_speed)
+	
