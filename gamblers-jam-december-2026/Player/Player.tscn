@@ -324,12 +324,12 @@ noise = SubResource("FastNoiseLite_dm7nj")
 shader = ExtResource("12_p7tob")
 shader_parameter/noise = SubResource("NoiseTexture2D_p7tob")
 shader_parameter/line_color = Color(1, 1, 1, 1)
-shader_parameter/line_count = 2.0
+shader_parameter/line_count = 0.2500000037253
 shader_parameter/line_density = 0.57200002717
 shader_parameter/line_faloff = 1.0
 shader_parameter/mask_size = 0.0
 shader_parameter/mask_edge = 1.0
-shader_parameter/animation_speed = 53.4650024920875
+shader_parameter/animation_speed = 58.30000272175
 
 [node name="Player" type="CharacterBody3D" unique_id=278132283 groups=["Player"]]
 collision_mask = 30
@@ -573,6 +573,7 @@ color = Color(1, 1, 1, 0)
 metadata/_edit_use_anchors_ = true
 
 [node name="Speed Lines" type="ColorRect" parent="CanvasLayer" unique_id=1500039793]
+unique_name_in_owner = true
 z_index = 1
 material = SubResource("ShaderMaterial_dm7nj")
 anchors_preset = 15
