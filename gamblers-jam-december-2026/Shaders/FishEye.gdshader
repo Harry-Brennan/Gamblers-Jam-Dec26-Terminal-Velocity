@@ -2,6 +2,14 @@ shader_type canvas_item;
 uniform sampler2D SCREEN_TEXTURE:hint_screen_texture,filter_linear;
 // 鱼眼效果强度控制
 uniform float fish_intensity : hint_range(0.0, 2.0) = 1.0;
+
+
+//motion blur
+uniform float blur_intensity : hint_range(0.0, 2.0) = 1.0;
+uniform float blur_falloff : hint_range(0.0, 1.0) = 0.5;
+uniform int blur_samples : hint_range(0, 64) = 16;
+uniform vec2 blur_center = vec2(0.5, 0.5);
+
 void fragment() {
     // 获取屏幕分辨率
     vec2 iResolution = vec2(textureSize(SCREEN_TEXTURE, 0));
@@ -42,4 +50,24 @@ void fragment() {
 		vec4 color = texture(SCREEN_TEXTURE,fuv);
 		COLOR.rgb=mix(color.rgb,color.bgr,length(fuv-0.5));
     }
+	
+	//vec2 blur_uv = SCREEN_UV;
+	//vec2 dir = blur_uv - clamp(blur_center, vec2(0.0), vec2(1.0));
+//
+	//float dist = length(dir) * 2.0;
+	//float fall = pow(min(dist, 1.0), 3.0 * blur_falloff);
+	//float step_scale = blur_intensity / float(blur_samples) * 0.05;
+//
+	//vec4 color = texture(SCREEN_TEXTURE, SCREEN_UV);
+//
+	//for (int i = 1; i <= blur_samples; i++) {
+		//float fi = float(i);
+		//float offset = fi * step_scale * fall;
+		//color += texture(SCREEN_TEXTURE, blur_uv - dir * offset);
+	//}
+//
+	//color /= float(blur_samples + 1);
+	//COLOR = color;
+	
+	
 }

@@ -17,7 +17,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_5wa8t"]
 size = Vector3(1.75, 1.25, 20)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_p7tob"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_5wa8t"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0k0e"]
@@ -25,7 +25,7 @@ resource_local_to_scene = true
 transparency = 1
 no_depth_test = true
 vertex_color_use_as_albedo = true
-albedo_texture = SubResource("ViewportTexture_p7tob")
+albedo_texture = SubResource("ViewportTexture_5wa8t")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_487v6"]
 resource_local_to_scene = true
@@ -250,9 +250,13 @@ shader = ExtResource("8_v0k0e")
 shader_parameter/strength = 2.00000009174012
 shader_parameter/mix_percentage = 0.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_v0k0e"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_p7tob"]
 shader = ExtResource("5_0j2ni")
-shader_parameter/fish_intensity = 1.0000000475
+shader_parameter/fish_intensity = 1.0
+shader_parameter/blur_intensity = 1.0
+shader_parameter/blur_falloff = 0.5
+shader_parameter/blur_samples = 16
+shader_parameter/blur_center = Vector2(0.5, 0.5)
 
 [node name="Player" type="CharacterBody3D" unique_id=278132283 groups=["Player"]]
 collision_mask = 30
@@ -275,6 +279,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera" type="Camera3D" parent="Neck/Head/Eyes" unique_id=2009371993]
 unique_name_in_owner = true
+fov = 90.0
 script = ExtResource("2_q3lat")
 
 [node name="Pull Detection Ray" type="ShapeCast3D" parent="Neck/Head/Eyes/Camera" unique_id=47486156]
@@ -286,7 +291,7 @@ collision_mask = 36
 collide_with_areas = true
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Neck/Head/Eyes/Camera" unique_id=616811913]
+[node name="Optional Trackers Plane" type="MeshInstance3D" parent="Neck/Head/Eyes/Camera" unique_id=616811913]
 transform = Transform3D(0.61, 0, 0, 0, -4.371139e-08, -0.34, 0, 1, -1.4861872e-08, 0, 0, -0.451)
 mesh = SubResource("PlaneMesh_487v6")
 
@@ -345,10 +350,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -201.0
+offset_left = -183.0
 offset_top = 172.0
-offset_right = -168.0
-offset_bottom = 220.0
+offset_right = -150.0
+offset_bottom = 229.0
 grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
 
@@ -477,8 +482,11 @@ mouse_filter = 2
 mouse_force_pass_scroll_events = false
 color = Color(0, 0, 0, 0)
 
-[node name="Shader" type="ColorRect" parent="." unique_id=1672511480]
-material = SubResource("ShaderMaterial_v0k0e")
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=299926657]
+
+[node name="Shader" type="ColorRect" parent="CanvasLayer" unique_id=1672511480]
+z_index = 1
+material = SubResource("ShaderMaterial_p7tob")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
