@@ -45,6 +45,11 @@ var base_fov : float
 var fov_lerp_speed : float = 1
 var max_fov : float = 85
 
+#TERMINAL VELOCITY SHAKING
+var is_shaking : bool
+var terminal_velocity_y_shake_requirement : float = -25.0
+var shaking_current_start_position
+
 
 func _ready():
 	base_fov = fov
@@ -74,7 +79,12 @@ func _process(delta):
 	
 	_lerp_camera_fov()
 	
-	
+	if player.velocity.y <= terminal_velocity_y_shake_requirement:
+		if !is_shaking:
+			_start_terminal_velocity_shaking()
+	else:
+		if is_shaking:
+			_stop_terminal_velocity_shake()
 	
 func _camera_tilt(delta):
 	#print(velocity.x / move_speed)
@@ -144,13 +154,29 @@ func _on_options_head_bobbing_changed():
 	head_bobbing_enabled = PlayerSettings.head_bobbing_enabled
 
 func _lerp_camera_fov():
-	print((player.velocity.length() / max_fov_velocity) * (max_fov - base_fov) + base_fov)
+	#print((player.velocity.length() / max_fov_velocity) * (max_fov - base_fov) + base_fov)
 	if player.velocity.length() > min_fov_velocity:
 		target_fov = clampf((player.velocity.length() / max_fov_velocity) * (max_fov - base_fov) + base_fov, base_fov, max_fov)
 	else:
 		target_fov = base_fov
-	print(target_fov)
+	#print(target_fov)
 	fov = lerp(fov, target_fov, 0.04 * fov_lerp_speed)
 	
 func _pull_animation():
 	%"Camera Animations".play("Pull Animation")
+
+func _start_terminal_velocity_shaking():
+	is_shaking = true
+	shaking_current_start_position = position
+	while is_shaking:
+		_terminal_velocity_shake(abs(player.velocity.y) / terminal_velocity_y_shake_requirement)
+		await get_tree().process_frame
+
+func _terminal_velocity_shake(intensity : float = 0.02):
+	
+	var offset := Vector3(randf_range(-intensity, intensity), randf_range(-intensity, intensity), 0.0)
+	position = shaking_current_start_position + offset
+	print("TERMINAL VELOCITY SHAKING")
+
+func _stop_terminal_velocity_shake():
+	is_shaking = false
