@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://37lpw8254g5"
+path="res://.godot/imported/Button Hover.wav-62438ab66f8cdce62a71d60003c155dc.sample"
+
+[deps]
+
+source_file="res://UI/Audio/Button Hover.wav"
+dest_files=["res://.godot/imported/Button Hover.wav-62438ab66f8cdce62a71d60003c155dc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

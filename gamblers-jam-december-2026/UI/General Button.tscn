@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://b42y1o41wnh0q"]
 
 [ext_resource type="Script" uid="uid://4iwkkjwxvppv" path="res://UI/General Button.gd" id="1_vcpxs"]
+[ext_resource type="AudioStream" uid="uid://37lpw8254g5" path="res://UI/Audio/Button Hover.wav" id="2_ce7nm"]
+[ext_resource type="AudioStream" uid="uid://4eo4nqqdgl7v" path="res://UI/Audio/Button Press.wav" id="3_muecv"]
 
 [sub_resource type="Animation" id="Animation_svkdy"]
 resource_name = "Press"
@@ -116,8 +118,12 @@ text = "test"
 script = ExtResource("1_vcpxs")
 
 [node name="Button Hover Audio" type="AudioStreamPlayer" parent="." unique_id=895739530]
+stream = ExtResource("2_ce7nm")
+volume_db = -8.0
 
 [node name="Button Press Audio" type="AudioStreamPlayer" parent="." unique_id=352560510]
+stream = ExtResource("3_muecv")
+volume_db = -8.0
 
 [node name="General Button Animation Player" type="AnimationPlayer" parent="." unique_id=472070004]
 libraries/ = SubResource("AnimationLibrary_svkdy")
