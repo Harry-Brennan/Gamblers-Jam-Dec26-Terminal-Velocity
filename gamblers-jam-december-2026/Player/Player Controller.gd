@@ -411,9 +411,11 @@ func _pull_point_detection():
 func _pull_point():
 	print("ATTEMPTED PULLING")
 	if can_pull:
-		%Camera._jump_animation()
+		%Camera._pull_animation()
+		$"Hitstop Manager"._add_hitstop(0.2)
 		pull_cooldown_timer = pull_cooldown_time
 		pull_cooldown_active = true
 		var pull_direction = (current_aimed_pull_point.global_position - global_position).normalized()
 		velocity += pull_direction * pull_force
 		target_velocity = velocity
+		

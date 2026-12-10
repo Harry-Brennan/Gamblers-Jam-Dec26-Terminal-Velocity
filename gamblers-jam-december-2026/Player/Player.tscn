@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d3os0rgwqimyo" path="res://UI/Level Complete Screen.tscn" id="8_s1rgi"]
 [ext_resource type="Shader" uid="uid://b7ort2a36d022" path="res://Shaders/BG Blur.gdshader" id="8_v0k0e"]
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
+[ext_resource type="Script" uid="uid://c7vjmthvetcp3" path="res://Player/Hitstop Manager.gd" id="12_5wa8t"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
 
@@ -205,6 +206,33 @@ tracks/1/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0.0034906585, 0.0017453292, 0.010471975), Vector3(0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_3nb2p"]
+resource_name = "Pull Animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.1, -0.1, 0.1), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.02617994, -0.008726646, -0.017453292), Vector3(0, 0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_p7tob"]
 length = 0.001
 tracks/0/type = "value"
@@ -231,6 +259,30 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_p7tob"]
 _data = {
@@ -240,6 +292,7 @@ _data = {
 &"Land": SubResource("Animation_5wa8t"),
 &"Land_2": SubResource("Animation_dm7nj"),
 &"Land_3": SubResource("Animation_3mea3"),
+&"Pull Animation": SubResource("Animation_3nb2p"),
 &"RESET": SubResource("Animation_p7tob")
 }
 
@@ -279,6 +332,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera" type="Camera3D" parent="Neck/Head/Eyes" unique_id=2009371993]
 unique_name_in_owner = true
+process_mode = 3
 fov = 80.0
 script = ExtResource("2_q3lat")
 
@@ -297,6 +351,7 @@ mesh = SubResource("PlaneMesh_487v6")
 
 [node name="Camera Animations" type="AnimationPlayer" parent="Neck/Head/Eyes" unique_id=708882685]
 unique_name_in_owner = true
+process_mode = 3
 root_node = NodePath("../Camera")
 libraries/ = SubResource("AnimationLibrary_p7tob")
 speed_scale = 2.0
@@ -520,6 +575,10 @@ collision_mask = 4
 unique_name_in_owner = true
 target_position = Vector3(-1.5, 0, 0)
 collision_mask = 4
+
+[node name="Hitstop Manager" type="Node" parent="." unique_id=1864539850]
+process_mode = 3
+script = ExtResource("12_5wa8t")
 
 [connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
 [connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]

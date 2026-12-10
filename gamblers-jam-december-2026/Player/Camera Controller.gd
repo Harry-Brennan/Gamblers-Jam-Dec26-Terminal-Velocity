@@ -152,3 +152,5 @@ func _lerp_camera_fov():
 	print(target_fov)
 	fov = lerp(fov, target_fov, 0.04 * fov_lerp_speed)
 	
+func _pull_animation():
+	%"Camera Animations".play("Pull Animation")
