@@ -8,10 +8,10 @@ func _ready():
 
 func _setup_level_complete_screen():
 	if LevelSettings._increment_current_level() == "Null":
-		$".".remove_child($Continue)
+		$VBoxContainer.remove_child(%Continue)
 	$"Level Name".text = str(LevelSettings._format_level_name(LevelSettings.current_level_index - 1))
 	$"Deaths Restarts".text = "Deaths / Restarts: " + str(player.number_of_restarts)
-	$Time.text = str(snappedf(player.optional_trackers.current_time, 0.01))
+	$Time.text = "TIME: " + str(snappedf(player.optional_trackers.current_time, 0.01))
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 
 

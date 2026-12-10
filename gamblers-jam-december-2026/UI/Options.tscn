@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvr2eqy6vh4yt"]
 
 [ext_resource type="Script" uid="uid://ch18v7645432o" path="res://UI/Options.gd" id="1_yb41d"]
+[ext_resource type="AudioStream" uid="uid://37lpw8254g5" path="res://UI/Audio/Button Hover.wav" id="2_0fjul"]
 
 [node name="Options" type="Control" unique_id=873813043]
 z_index = 10
@@ -340,11 +341,24 @@ grow_vertical = 2
 [node name="Head Bobbing Enabled Checkbox" type="CheckBox" parent="VBoxContainer/Head Bobbing Panel/MarginContainer" unique_id=1573366223]
 layout_mode = 2
 
+[node name="Option Hovered Audio" type="AudioStreamPlayer" parent="." unique_id=1926093664]
+stream = ExtResource("2_0fjul")
+volume_db = -20.0
+max_polyphony = 3
+
+[connection signal="mouse_entered" from="VBoxContainer/Master Volume Panel/MarginContainer/Master Volume Slider" to="." method="_option_hovered"]
 [connection signal="value_changed" from="VBoxContainer/Master Volume Panel/MarginContainer/Master Volume Slider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/Music Volume Panel/MarginContainer/Music Volume Slider" to="." method="_option_hovered"]
 [connection signal="value_changed" from="VBoxContainer/Music Volume Panel/MarginContainer/Music Volume Slider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/SFX Volume Panel/MarginContainer/SFX Volume Slider" to="." method="_option_hovered"]
 [connection signal="value_changed" from="VBoxContainer/SFX Volume Panel/MarginContainer/SFX Volume Slider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/Look Sensitivity Panel/MarginContainer/Look Sensitivity Slider" to="." method="_option_hovered"]
 [connection signal="value_changed" from="VBoxContainer/Look Sensitivity Panel/MarginContainer/Look Sensitivity Slider" to="." method="_on_look_sensitivity_slider_value_changed"]
+[connection signal="mouse_entered" from="VBoxContainer/Speed Tracker Panel/MarginContainer/Speed Tracker Enabled Checkbox" to="." method="_option_hovered"]
 [connection signal="toggled" from="VBoxContainer/Speed Tracker Panel/MarginContainer/Speed Tracker Enabled Checkbox" to="." method="_on_speed_tracker_enabled_checkbox_toggled"]
+[connection signal="mouse_exited" from="VBoxContainer/Timer Panel/MarginContainer/Timer Enabled Checkbox" to="." method="_option_hovered"]
 [connection signal="toggled" from="VBoxContainer/Timer Panel/MarginContainer/Timer Enabled Checkbox" to="." method="_on_timer_enabled_checkbox_toggled"]
+[connection signal="mouse_entered" from="VBoxContainer/Motion Blur Panel/MarginContainer/Motion Blur Enabled Checkbox" to="." method="_option_hovered"]
 [connection signal="toggled" from="VBoxContainer/Motion Blur Panel/MarginContainer/Motion Blur Enabled Checkbox" to="." method="_on_motion_blur_enabled_checkbox_toggled"]
+[connection signal="mouse_entered" from="VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox" to="." method="_option_hovered"]
 [connection signal="toggled" from="VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox" to="." method="_on_head_bobbing_enabled_checkbox_toggled"]

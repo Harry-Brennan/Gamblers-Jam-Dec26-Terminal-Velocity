@@ -65,3 +65,7 @@ func _on_motion_blur_enabled_checkbox_toggled(toggled_on):
 func _on_head_bobbing_enabled_checkbox_toggled(toggled_on):
 	PlayerSettings.head_bobbing_enabled = toggled_on
 	head_bobbing_changed.emit()
+
+
+func _option_hovered():
+	$"Option Hovered Audio".play()

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
 [ext_resource type="Script" uid="uid://c7vjmthvetcp3" path="res://Player/Hitstop Manager.gd" id="12_5wa8t"]
 [ext_resource type="Shader" uid="uid://y85qytn1amnm" path="res://Shaders/Speed Lines.gdshader" id="12_p7tob"]
+[ext_resource type="AudioStream" uid="uid://4eo4nqqdgl7v" path="res://UI/Audio/Button Press.wav" id="14_dm7nj"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
 
@@ -613,6 +614,43 @@ collision_mask = 4
 [node name="Hitstop Manager" type="Node" parent="." unique_id=1864539850]
 process_mode = 3
 script = ExtResource("12_5wa8t")
+
+[node name="Footstep Audio 1" type="AudioStreamPlayer3D" parent="." unique_id=1010238354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8827184, 0)
+stream = ExtResource("14_dm7nj")
+bus = &"SFX"
+
+[node name="Footstep Audio 2" type="AudioStreamPlayer3D" parent="." unique_id=1075528175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8827184, 0)
+stream = ExtResource("14_dm7nj")
+bus = &"SFX"
+
+[node name="Footstep Audio 3" type="AudioStreamPlayer3D" parent="." unique_id=639122554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8827184, 0)
+stream = ExtResource("14_dm7nj")
+bus = &"SFX"
+
+[node name="Slide Audio 1" type="AudioStreamPlayer3D" parent="." unique_id=1264103905]
+bus = &"SFX"
+
+[node name="Slide Audio 2" type="AudioStreamPlayer3D" parent="." unique_id=1866609270]
+bus = &"SFX"
+
+[node name="Slide Audio 3" type="AudioStreamPlayer3D" parent="." unique_id=1981561148]
+bus = &"SFX"
+
+[node name="Death Audio" type="AudioStreamPlayer" parent="." unique_id=1810831943]
+bus = &"SFX"
+
+[node name="High Speed Whooshing Audio" type="AudioStreamPlayer" parent="." unique_id=1869453316]
+bus = &"SFX"
+
+[node name="Wall Kick Audio" type="AudioStreamPlayer3D" parent="." unique_id=1195160374]
+bus = &"SFX"
+
+[node name="Pull Audio" type="AudioStreamPlayer3D" parent="." unique_id=1384337155]
+process_mode = 3
+bus = &"SFX"
 
 [connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
 [connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]

@@ -109,10 +109,29 @@ var can_pull : bool = false
 var speed_when_started_in_air : Vector3
 var speed_when_started_ground : Vector3
 
+#AUDIO
+var footstep_audio_timer : float
+var footstep_max_speed : float = 10
+var footstep_min_speed : float = 2
+var footstep_max_time : float = 1
+var footstep_min_time : float = 0.6
+
+#High speed whooshing
+var high_speed_whooshing_max_volume : float = 0.6
+var high_speed_whooshing_speed_activation : float = 12
+var high_speed_whooshing_max_speed : float = 40
+@onready var high_speed_whooshing_audio = $"High Speed Whooshing Audio"
+var high_speed_lerp_speed : float = 3
 
 func _physics_process(delta):
+	
+	if velocity.length() >= high_speed_whooshing_speed_activation:
+		high_speed_whooshing_audio.volume_linear = lerp(high_speed_whooshing_audio.volume_linear, clampf(velocity.length() / high_speed_whooshing_max_speed,0,high_speed_whooshing_max_volume), 0.04 * high_speed_lerp_speed)
+	else:
+		high_speed_whooshing_audio.volume_linear = 0
+	
 	_pull_point_detection()
-	#print(velocity)
+	
 	#print(str(horizontal_impact_ray.global_transform.origin) + " - " + str((transform.origin + velocity)))
 	if velocity:
 		if (horizontal_impact_ray.global_transform.origin) != transform.origin + velocity:
@@ -274,6 +293,13 @@ func _physics_process(delta):
 		pull_cooldown_time -= delta
 		if pull_cooldown_time <= 0:
 			pull_cooldown_active = false
+			
+	#FOOTSTEP AUDIO
+	if current_movement_state == movement_states.Running:
+		if footstep_audio_timer > 0:
+			footstep_audio_timer -= delta
+			if footstep_audio_timer <= 0:
+				_footstep_audio()
 
 func _update_current_state(_new_state : movement_states):
 	if _new_state != current_movement_state:
@@ -284,6 +310,7 @@ func _update_current_state(_new_state : movement_states):
 		match current_movement_state:
 			movement_states.Running:
 				speed_when_started_ground = velocity
+				_footstep_audio()
 			movement_states.Jumping:
 				speed_when_started_in_air = velocity
 			movement_states.Falling:
@@ -311,6 +338,10 @@ func _jump():
 		
 		jump_coyote_time_active = false
 		off_platform_coyote_time_active = false
+		
+	
+		
+		
 
 func _land_on_floor():
 	time_on_floor = 0
@@ -333,8 +364,10 @@ func _sliding():
 	%Camera._start_slide_tilt()
 	slide_timer = slide_max_time
 	_update_current_state(movement_states.Sliding)
-
+	_slide_audio()
+	
 func _end_sliding(_from_ending_sliding : bool):
+	_stop_slide_audio()
 	%Camera._stop_slide_tilt()
 	_update_current_state(movement_states.Running if _from_ending_sliding else movement_states.Jumping)
 	if sliding_standup_ray.is_colliding():
@@ -342,6 +375,7 @@ func _end_sliding(_from_ending_sliding : bool):
 
 func _death():
 	if current_movement_state != movement_states.Respawning:
+		$"Death Audio".play()
 		_update_current_state(movement_states.Respawning)
 		number_of_restarts += 1
 		%"Camera Fade"._start_camera_fade(true)
@@ -405,6 +439,7 @@ func _wall_kick_detection():
 	#print(can_wall_kick)
 
 func _wall_kick():
+	
 	print("WALL KICK")
 	%Camera._jump_animation()
 	wall_kick_cooldown_timer = wall_kick_cooldown_time
@@ -412,6 +447,8 @@ func _wall_kick():
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
 	velocity = (-global_transform.basis.z * (wall_kick_force * 1.1)) + (away_from_wall_direction * (wall_kick_force / 1.5) + Vector3.UP * (wall_kick_force / 1.2))
 	speed_when_started_in_air = velocity
+	$"Wall Kick Audio".position.x = 0.75 if wall_kick_side else -0.75
+	$"Wall Kick Audio".play()
 	move_and_slide()
 
 func _pull_point_detection():
@@ -440,3 +477,38 @@ func _pull_point():
 		if current_movement_state == movement_states.Jumping or movement_states.Falling:
 			speed_when_started_in_air = velocity
 		
+func _footstep_audio():
+	if velocity.length() >= footstep_min_speed:
+		var footstep_velocity_normalized = clampf(velocity.length() / footstep_max_speed,0,1)
+		footstep_audio_timer = lerp(footstep_velocity_normalized, footstep_min_time, footstep_max_time)
+		footstep_audio_timer = footstep_audio_timer / 2
+		var random_footstep_audio_index = randi() % 3
+		match random_footstep_audio_index:
+			0:
+				$"Footstep Audio 1".play()
+			1:
+				$"Footstep Audio 2".play()
+			2:
+				$"Footstep Audio 3".play()
+	else:
+		footstep_audio_timer = footstep_min_time
+
+func _slide_audio():
+	var slide_audio_index = randi() % 3
+	match slide_audio_index:
+		0:
+			$"Slide Audio 1".play()
+		1:
+			$"Slide Audio 2".play()
+		2:
+			$"Slide Audio 3".play()
+
+func _stop_slide_audio():
+	$"Slide Audio 1".stop()
+	$"Slide Audio 2".stop()
+	$"Slide Audio 3".stop()
+
+func _pull_audio():
+	$"Pull Audio".global_position = (current_aimed_pull_point.global_position - global_position).normalized() * 0.75
+	$"Pull Audio".play()
+	

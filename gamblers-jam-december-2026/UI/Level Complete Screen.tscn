@@ -19,12 +19,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -88.0
-offset_top = -105.0
-offset_right = 88.0
-offset_bottom = -82.0
+offset_left = -261.0
+offset_top = -269.0
+offset_right = 261.0
+offset_bottom = -197.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "DEBUG LEVEL NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -35,12 +37,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -89.0
-offset_top = -39.0
-offset_right = 89.0
-offset_bottom = -16.0
+offset_left = -105.0
+offset_top = -159.0
+offset_right = 106.0
+offset_bottom = -110.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "TIME: 00.00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -51,76 +55,57 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -79.0
-offset_top = 12.0
-offset_right = 79.0
-offset_bottom = 35.0
+offset_left = -167.0
+offset_top = -62.0
+offset_right = 167.0
+offset_bottom = -23.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 37
+text = "DEATHS / RESTARTS: 9"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Replay" parent="." unique_id=259868535 instance=ExtResource("2_fjuys")]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=902699257]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -208.0
-offset_top = 63.0
-offset_right = -92.0
-offset_bottom = 94.0
+offset_left = -178.0
+offset_top = 8.0
+offset_right = 178.0
+offset_bottom = 268.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Replay" parent="VBoxContainer" unique_id=259868535 instance=ExtResource("2_fjuys")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 23
 text = "REPLAY LEVEL"
 
-[node name="Continue" parent="." unique_id=1312017159 instance=ExtResource("2_fjuys")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 125.0
-offset_top = -15.0
-offset_right = 216.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Continue" parent="VBoxContainer" unique_id=1312017159 instance=ExtResource("2_fjuys")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 23
 text = "CONTINUE"
 
-[node name="Main Menu" parent="." unique_id=1659060636 instance=ExtResource("2_fjuys")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -208.0
-offset_top = -15.0
-offset_right = -104.0
-offset_bottom = 16.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Main Menu" parent="VBoxContainer" unique_id=1659060636 instance=ExtResource("2_fjuys")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 23
 text = "MAIN MENU"
 
-[node name="Level Select" parent="." unique_id=847451905 instance=ExtResource("2_fjuys")]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 125.0
-offset_top = 63.0
-offset_right = 237.0
-offset_bottom = 94.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Level Select" parent="VBoxContainer" unique_id=847451905 instance=ExtResource("2_fjuys")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 23
 text = "LEVEL SELECT"
 
-[connection signal="pressed" from="Replay" to="." method="_on_replay_pressed"]
-[connection signal="pressed" from="Continue" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="Main Menu" to="." method="_on_main_menu_pressed"]
-[connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
+[connection signal="pressed" from="VBoxContainer/Replay" to="." method="_on_replay_pressed"]
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/Main Menu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/Level Select" to="." method="_on_level_select_pressed"]
