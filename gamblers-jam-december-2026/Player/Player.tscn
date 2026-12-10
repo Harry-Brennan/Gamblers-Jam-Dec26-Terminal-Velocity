@@ -518,6 +518,7 @@ collision_mask = 4
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Quit Game" to="Pause Layer/Pause Manager" method="_on_quit_game_pressed"]
+[connection signal="head_bobbing_changed" from="Pause Layer/Options" to="Neck/Head/Eyes/Camera" method="_on_options_head_bobbing_changed"]
 [connection signal="mouse_sensitivity_changed" from="Pause Layer/Options" to="Neck/Head/Eyes/Camera" method="_on_options_mouse_sensitivity_changed"]
 [connection signal="returning_from_options" from="Pause Layer/Options" to="SubViewport/Optional Trackers Display" method="_setup_optional_trackers_display"]
 [connection signal="returning_from_options" from="Pause Layer/Options" to="Pause Layer/Pause Manager" method="_on_options_returning_from_options"]

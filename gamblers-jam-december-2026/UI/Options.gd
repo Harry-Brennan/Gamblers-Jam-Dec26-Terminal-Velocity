@@ -4,6 +4,8 @@ signal returning_from_options
 signal speed_tracker_toggled
 signal timer_toggled
 signal mouse_sensitivity_changed
+signal head_bobbing_changed
+signal motion_blur_changed
 
 
 
@@ -26,6 +28,8 @@ func _ready():
 	%"SFX Current Volume".text = str(snappedf(AudioServer.get_bus_volume_linear(2), 0.01))
 	%"Look Sensitivity Current Value".text = str(snappedf(PlayerSettings.look_sensitivity, 0.01))
 	$"VBoxContainer/Motion Blur Panel/MarginContainer/Motion Blur Enabled Checkbox".button_pressed = PlayerSettings.motion_blur_enabled
+	$"VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox".button_pressed = PlayerSettings.head_bobbing_enabled
+
 
 func _hide_return_button():
 	$"Return Button".visible = false
@@ -58,3 +62,8 @@ func _on_look_sensitivity_slider_value_changed(value):
 
 func _on_motion_blur_enabled_checkbox_toggled(toggled_on):
 	PlayerSettings.motion_blur_enabled = toggled_on
+	motion_blur_changed.emit()
+
+func _on_head_bobbing_enabled_checkbox_toggled(toggled_on):
+	PlayerSettings.head_bobbing_enabled = toggled_on
+	head_bobbing_changed.emit()

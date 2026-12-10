@@ -29,6 +29,7 @@ var slide_tilt_lerp_speed : float = 0.5
 var slide_tilt_direction : bool = true
 
 #HEADING BOBBING
+var head_bobbing_enabled : bool
 const head_bobbing_speed = 14 # how fast we move side to side and up and down
 const head_bobbing_intensity = 0.2 # how much we move side to side and up and down
 #intensity is in meters
@@ -50,13 +51,16 @@ func _unhandled_input(event):
 			#neck.rotation.x = lerp(neck.rotation.x, deg_to_rad(-event.relative.y * mouse_sensitivity), 0.04 * 5)
 			#neck.rotate_x(deg_to_rad(-event.relative.y * mouse_sensitivity))
 			#neck.rotation.x = clamp(neck.rotation.x, deg_to_rad(-look_down_max_angle),deg_to_rad(look_up_max_angle))
+	head_bobbing_enabled = PlayerSettings.head_bobbing_enabled
+	
 	
 func _process(delta):
 	#print(rotation.z)
 	_camera_tilt(0.04)
 	_rotate_camera_delayed()
 	_lerp_slide_tilt(0.04)
-	_head_bobbing(delta)
+	if head_bobbing_enabled:
+		_head_bobbing(delta)
 	
 func _camera_tilt(delta):
 	#print(velocity.x / move_speed)
@@ -121,3 +125,7 @@ func _jump_animation():
 			camera_animation_player.play("Jump_2")
 		2:
 			camera_animation_player.play("Jump_3")
+
+
+func _on_options_head_bobbing_changed():
+	head_bobbing_enabled = PlayerSettings.head_bobbing_enabled
