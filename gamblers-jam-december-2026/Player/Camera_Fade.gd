@@ -6,6 +6,8 @@ var fade_to_black_tween : Tween
 var fade_to_black_duration = 0.0025
 var fade_from_black_duration = 0.25
 
+@onready var player = $".."
+
 func _start_camera_fade(_to_black : bool):
 	if fade_to_black_tween:
 		if fade_to_black_tween.is_valid():
@@ -30,7 +32,7 @@ func _create_fade_to_black_tween(_to_black):
 
 func _fade_black_finished():
 	print("FADE BLACK FINISHED")
-	$".."._respawn()
+	player._respawn()
 
 func _level_end_fade():
 	fade_to_black_tween = get_tree().create_tween()

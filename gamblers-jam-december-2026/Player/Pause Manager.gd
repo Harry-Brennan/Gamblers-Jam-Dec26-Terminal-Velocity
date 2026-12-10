@@ -5,6 +5,10 @@ var paused : bool = false
 func _ready():
 	if BuildSettings.in_web_build:
 		$"../Pause Menu/VBoxContainer".remove_child($"../Pause Menu/VBoxContainer/Quit Game")
+	
+	$"../Options"._hide_return_button()
+
+
 
 func _process(delta):
 	if Input.is_action_just_pressed("Pause"):
@@ -14,7 +18,7 @@ func _process(delta):
 			_pause()
 
 func _pause():
-	$"../ColorRect".visible = true
+	%"BG Blur".visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	paused = true
 	get_tree().paused = true
@@ -23,7 +27,7 @@ func _pause():
 	$"../Options".visible = false
 	
 func _unpause():
-	$"../ColorRect".visible = false
+	%"BG Blur".visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	paused = false
 	get_tree().paused = false
@@ -31,11 +35,15 @@ func _unpause():
 	$"../Options".visible = false
 
 func _on_options_pressed():
-	$"../Pause Menu".visible = false
-	$"../Options".visible = true
+	if $"../Options".visible == true:
+		$"../Options".visible = false
+	else:
+		$"../Options".visible = true
+	#$"../Pause Menu".visible = false
+	
 
 func _on_options_returning_from_options():
-	$"../Pause Menu".visible = true
+	#$"../Pause Menu".visible = true
 	$"../Options".visible = false
 
 func _on_resume_pressed():

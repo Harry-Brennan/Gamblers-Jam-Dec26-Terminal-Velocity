@@ -17,6 +17,19 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_5wa8t"]
 size = Vector3(1.75, 1.25, 20)
 
+[sub_resource type="ViewportTexture" id="ViewportTexture_p7tob"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0k0e"]
+resource_local_to_scene = true
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("ViewportTexture_p7tob")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_487v6"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_v0k0e")
+
 [sub_resource type="Animation" id="Animation_v0k0e"]
 resource_name = "Jump"
 length = 0.3
@@ -272,6 +285,10 @@ collision_mask = 36
 collide_with_areas = true
 debug_shape_custom_color = Color(1, 1, 1, 1)
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Neck/Head/Eyes/Camera" unique_id=616811913]
+transform = Transform3D(0.61, 0, 0, 0, -4.371139e-08, -0.34, 0, 1, -1.4861872e-08, 0, 0, -0.451)
+mesh = SubResource("PlaneMesh_487v6")
+
 [node name="Camera Animations" type="AnimationPlayer" parent="Neck/Head/Eyes" unique_id=708882685]
 unique_name_in_owner = true
 root_node = NodePath("../Camera")
@@ -283,7 +300,157 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0.665498, 0)
 collision_mask = 4
 
+[node name="SubViewport" type="SubViewport" parent="." unique_id=214679780]
+transparent_bg = true
+size = Vector2i(1920, 1080)
+
+[node name="Optional Trackers Display" type="CanvasLayer" parent="SubViewport" unique_id=1623786382]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("4_ddoul")
+
+[node name="Control" type="Control" parent="SubViewport/Optional Trackers Display" unique_id=853522976]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+metadata/_edit_use_anchors_ = true
+
+[node name="Timer Container" type="PanelContainer" parent="SubViewport/Optional Trackers Display/Control" unique_id=285847321]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -216.0
+offset_top = 95.0
+offset_right = -4.0
+offset_bottom = 143.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
+
+[node name="Timer" type="Label" parent="SubViewport/Optional Trackers Display/Control/Timer Container" unique_id=1291899703]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "0.00	"
+vertical_alignment = 1
+
+[node name="Speed Container" type="PanelContainer" parent="SubViewport/Optional Trackers Display/Control" unique_id=288765515]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -201.0
+offset_top = 172.0
+offset_right = -168.0
+offset_bottom = 220.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
+
+[node name="Speed Tracker" type="Label" parent="SubViewport/Optional Trackers Display/Control/Speed Container" unique_id=766025754]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Level Complete Layer" type="CanvasLayer" parent="." unique_id=1387799350]
+unique_name_in_owner = true
+layer = 13
+visible = false
+
+[node name="LevelCompleteScreen" parent="Level Complete Layer" unique_id=451265596 instance=ExtResource("8_s1rgi")]
+
+[node name="LevelSelect" parent="Level Complete Layer" unique_id=1264929879 instance=ExtResource("9_j23h2")]
+visible = false
+
+[node name="Pause Layer" type="CanvasLayer" parent="." unique_id=1227775186]
+process_mode = 3
+layer = 11
+visible = false
+
+[node name="Pause Menu" type="Control" parent="Pause Layer" unique_id=1462121501]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause Layer/Pause Menu" unique_id=2032415971]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 57.0
+offset_top = -262.0
+offset_right = 400.0
+offset_bottom = 276.0
+grow_vertical = 2
+
+[node name="Resume" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=259868535 instance=ExtResource("6_6ysni")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "RESUME"
+
+[node name="Options" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=429413104 instance=ExtResource("6_6ysni")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "OPTIONS"
+
+[node name="Main Menu" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=741784258 instance=ExtResource("6_6ysni")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "MAIN MENU"
+
+[node name="Quit Game" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=415087161 instance=ExtResource("6_6ysni")]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "QUIT"
+
+[node name="Options" parent="Pause Layer" unique_id=873813043 instance=ExtResource("7_vlldt")]
+process_mode = 3
+visible = false
+offset_left = 475.00003
+offset_top = -79.0
+offset_right = 475.0
+offset_bottom = -79.0
+scale = Vector2(1.25, 1.25)
+
+[node name="Pause Manager" type="Node" parent="Pause Layer" unique_id=747093654]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("5_8g4oa")
+
+[node name="BG Blur" type="ColorRect" parent="." unique_id=538861808]
+unique_name_in_owner = true
+visible = false
+material = SubResource("ShaderMaterial_5wa8t")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+color = Color(1, 1, 1, 0)
+
 [node name="Camera Fade" type="CanvasLayer" parent="." unique_id=395444113]
+unique_name_in_owner = true
 layer = 5
 script = ExtResource("3_tok1r")
 
@@ -308,134 +475,6 @@ grow_vertical = 2
 mouse_filter = 2
 mouse_force_pass_scroll_events = false
 color = Color(0, 0, 0, 0)
-
-[node name="Optional Trackers Display" type="CanvasLayer" parent="." unique_id=1623786382]
-process_mode = 3
-script = ExtResource("4_ddoul")
-
-[node name="Control" type="Control" parent="Optional Trackers Display" unique_id=853522976]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-mouse_force_pass_scroll_events = false
-metadata/_edit_use_anchors_ = true
-
-[node name="Timer Container" type="PanelContainer" parent="Optional Trackers Display/Control" unique_id=285847321]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -170.0
-offset_top = 16.0
-offset_right = 42.0
-offset_bottom = 64.0
-grow_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
-
-[node name="Timer" type="Label" parent="Optional Trackers Display/Control/Timer Container" unique_id=1291899703]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "0.00	"
-vertical_alignment = 1
-
-[node name="Speed Container" type="PanelContainer" parent="Optional Trackers Display/Control" unique_id=288765515]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -155.0
-offset_top = 93.0
-offset_right = -122.0
-offset_bottom = 141.0
-grow_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_487v6")
-
-[node name="Speed Tracker" type="Label" parent="Optional Trackers Display/Control/Speed Container" unique_id=766025754]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Pause Layer" type="CanvasLayer" parent="." unique_id=1227775186]
-process_mode = 3
-layer = 11
-
-[node name="ColorRect" type="ColorRect" parent="Pause Layer" unique_id=538861808]
-visible = false
-material = SubResource("ShaderMaterial_5wa8t")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-mouse_force_pass_scroll_events = false
-color = Color(1, 1, 1, 0)
-
-[node name="Pause Menu" type="Control" parent="Pause Layer" unique_id=1462121501]
-process_mode = 3
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Pause Layer/Pause Menu" unique_id=2032415971]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 39.0
-offset_top = -115.0
-offset_right = 211.0
-offset_bottom = 115.0
-grow_vertical = 2
-
-[node name="Resume" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=259868535 instance=ExtResource("6_6ysni")]
-layout_mode = 2
-size_flags_vertical = 3
-text = "RESUME"
-
-[node name="Options" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=429413104 instance=ExtResource("6_6ysni")]
-layout_mode = 2
-size_flags_vertical = 3
-text = "OPTIONS"
-
-[node name="Main Menu" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=741784258 instance=ExtResource("6_6ysni")]
-layout_mode = 2
-size_flags_vertical = 3
-text = "MAIN MENU"
-
-[node name="Quit Game" parent="Pause Layer/Pause Menu/VBoxContainer" unique_id=415087161 instance=ExtResource("6_6ysni")]
-layout_mode = 2
-size_flags_vertical = 3
-text = "QUIT"
-
-[node name="Options" parent="Pause Layer" unique_id=873813043 instance=ExtResource("7_vlldt")]
-process_mode = 3
-visible = false
-
-[node name="Pause Manager" type="Node" parent="Pause Layer" unique_id=747093654]
-process_mode = 3
-script = ExtResource("5_8g4oa")
-
-[node name="Level Complete Layer" type="CanvasLayer" parent="." unique_id=1387799350]
-layer = 13
-visible = false
-
-[node name="LevelCompleteScreen" parent="Level Complete Layer" unique_id=451265596 instance=ExtResource("8_s1rgi")]
-
-[node name="LevelSelect" parent="Level Complete Layer" unique_id=1264929879 instance=ExtResource("9_j23h2")]
-visible = false
 
 [node name="Shader" type="ColorRect" parent="." unique_id=1672511480]
 material = SubResource("ShaderMaterial_v0k0e")
@@ -473,15 +512,15 @@ unique_name_in_owner = true
 target_position = Vector3(-1.5, 0, 0)
 collision_mask = 4
 
+[connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
+[connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Resume" to="Pause Layer/Pause Manager" method="_on_resume_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Options" to="Pause Layer/Pause Manager" method="_on_options_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Main Menu" to="Pause Layer/Pause Manager" method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Pause Layer/Pause Menu/VBoxContainer/Quit Game" to="Pause Layer/Pause Manager" method="_on_quit_game_pressed"]
 [connection signal="mouse_sensitivity_changed" from="Pause Layer/Options" to="Neck/Head/Eyes/Camera" method="_on_options_mouse_sensitivity_changed"]
-[connection signal="returning_from_options" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
+[connection signal="returning_from_options" from="Pause Layer/Options" to="SubViewport/Optional Trackers Display" method="_setup_optional_trackers_display"]
 [connection signal="returning_from_options" from="Pause Layer/Options" to="Pause Layer/Pause Manager" method="_on_options_returning_from_options"]
-[connection signal="speed_tracker_toggled" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
-[connection signal="timer_toggled" from="Pause Layer/Options" to="Optional Trackers Display" method="_setup_optional_trackers_display"]
-[connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
-[connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]
+[connection signal="speed_tracker_toggled" from="Pause Layer/Options" to="SubViewport/Optional Trackers Display" method="_setup_optional_trackers_display"]
+[connection signal="timer_toggled" from="Pause Layer/Options" to="SubViewport/Optional Trackers Display" method="_setup_optional_trackers_display"]
 [connection signal="timeout" from="Jumping Timer" to="." method="_on_jumping_timer_timeout"]

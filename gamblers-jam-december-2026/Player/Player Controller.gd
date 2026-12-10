@@ -69,7 +69,7 @@ var speed_when_started_slide : float
 #LEVEL DATA TRACKING
 var current_checkpoint : Node3D = null
 var number_of_restarts : int = 0
-@onready var optional_trackers : CanvasLayer = $"Optional Trackers Display"
+@onready var optional_trackers : CanvasLayer = %"Optional Trackers Display"
 var listening_for_movement_input : bool = true
 
 #PREVIOUS FRAME INFORMATION
@@ -140,7 +140,7 @@ func _physics_process(delta):
 	if listening_for_movement_input:
 		if Input.is_action_just_pressed("Move Backward") or Input.is_action_just_pressed("Move Forward") or Input.is_action_just_pressed("Move Right") or Input.is_action_just_pressed("Move Left"):
 			listening_for_movement_input = false
-			$"Optional Trackers Display"._update_waiting_for_movement(false)
+			optional_trackers._update_waiting_for_movement(false)
 	
 	if current_movement_state == movement_states.Running:
 		time_on_floor += delta
@@ -327,7 +327,7 @@ func _death():
 	if current_movement_state != movement_states.Respawning:
 		_update_current_state(movement_states.Respawning)
 		number_of_restarts += 1
-		$"Camera Fade"._start_camera_fade(true)
+		%"Camera Fade"._start_camera_fade(true)
 
 func _respawn():
 	if current_checkpoint:
@@ -338,16 +338,16 @@ func _respawn():
 	else:#
 		velocity = Vector3.ZERO
 		listening_for_movement_input = true
-		$"Optional Trackers Display"._update_waiting_for_movement(true)
+		optional_trackers._update_waiting_for_movement(true)
 		global_position = Vector3(0,1,0)
 		global_rotation = Vector3(0,0,0)
 		%Camera.target_rotation = Vector2(0,0)
 		
 	await get_tree().create_timer(0.5).timeout
-	$"Camera Fade"._start_camera_fade(false)
+	%"Camera Fade"._start_camera_fade(false)
 	
 	if !current_checkpoint:
-		$"Optional Trackers Display"._reset_timer()
+		optional_trackers._reset_timer()
 	
 	await get_tree().create_timer(0.125).timeout
 	_update_current_state(movement_states.Running)
@@ -356,7 +356,7 @@ func _reached_checkpoint(checkpoint : Node3D):
 	current_checkpoint = checkpoint
 
 func _reached_end_level():
-	$"Optional Trackers Display"._level_complete()
+	%"Optional Trackers Display"._level_complete()
 	velocity = Vector3.ZERO
 	$"Camera Fade"._level_end_fade()
 	#print("reached_level_end")

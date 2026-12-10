@@ -27,6 +27,9 @@ func _ready():
 	%"Look Sensitivity Current Value".text = str(snappedf(PlayerSettings.look_sensitivity, 0.01))
 	$"VBoxContainer/Motion Blur Panel/MarginContainer/Motion Blur Enabled Checkbox".button_pressed = PlayerSettings.motion_blur_enabled
 
+func _hide_return_button():
+	$"Return Button".visible = false
+
 func _on_master_volume_slider_value_changed(value):
 	AudioServer.set_bus_volume_linear(0, value)
 	%"Master Current Volume".text = str(snappedf(value, 0.01))

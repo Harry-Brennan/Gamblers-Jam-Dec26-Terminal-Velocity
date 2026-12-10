@@ -7,6 +7,8 @@ var current_time : float = 0
 var level_complete : bool = false
 var waiting_for_movement : bool = true
 
+@onready var player = $"../.."
+
 func _ready():
 	_setup_optional_trackers_display()
 
@@ -25,7 +27,7 @@ func _process(delta):
 	if !get_tree().paused and !level_complete and !waiting_for_movement:
 		current_time = current_time + delta
 		timer.text = str(snappedf(current_time, 0.01))
-		speed_tracker.text = str(snapped($"..".velocity.length(), 1))
+		speed_tracker.text = str(snapped(player.velocity.length(), 1))
 
 func _update_waiting_for_movement(_waiting : bool):
 	waiting_for_movement = _waiting
