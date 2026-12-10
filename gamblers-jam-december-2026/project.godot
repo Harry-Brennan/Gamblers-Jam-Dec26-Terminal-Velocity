@@ -98,6 +98,7 @@ Pause={
 3d_physics/layer_3="Environment"
 3d_physics/layer_4="End Level"
 3d_physics/layer_5="Kill Bounds"
+3d_physics/layer_6="Pull Point"
 
 [physics]
 

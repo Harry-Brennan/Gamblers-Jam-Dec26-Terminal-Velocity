@@ -27,7 +27,6 @@ var time_sliding
 var perfect_jump_time_on_floor : float = 0.1
 var slide_perfect_jump_time :float = 0.2
 
-
 #MOVE SPEED AND JUMPING
 const move_speed : float = 10
 const JUMP_VELOCITY = 5.5
@@ -95,7 +94,19 @@ var wall_kick_cooldown_timer : float
 @onready var wall_kick_ray_left = %"Wall Kick Left"
 var wall_kick_side : bool # true is right false is left
 
+#PULL
+var current_aimed_pull_point : StaticBody3D
+var pull_cooldown_active : bool
+var pull_cooldown_timer : float
+var pull_cooldown_time : float = 1.5
+@onready var pull_detection_ray : ShapeCast3D = %"Pull Detection Ray"
+var pull_force : float = 25
+var can_pull : bool = false
+var sphere
+
+
 func _physics_process(delta):
+	_pull_point_detection()
 	#print(velocity)
 	#print(str(horizontal_impact_ray.global_transform.origin) + " - " + str((transform.origin + velocity)))
 	if velocity:
@@ -246,6 +257,14 @@ func _physics_process(delta):
 			
 	if Input.is_action_just_pressed("Jump") and can_wall_kick:
 		_wall_kick()
+		
+	if Input.is_action_just_pressed("Pull Tether"):
+		_pull_point()
+	
+	if pull_cooldown_active:
+		pull_cooldown_time -= delta
+		if pull_cooldown_time <= 0:
+			pull_cooldown_active = false
 
 func _update_current_state(_new_state : movement_states):
 	if _new_state != current_movement_state:
@@ -376,3 +395,26 @@ func _wall_kick():
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
 	velocity = (-global_transform.basis.z * (wall_kick_force * 1.5)) + (away_from_wall_direction * (wall_kick_force / 2) + Vector3.UP * (wall_kick_force / 3))
 	move_and_slide()
+
+func _pull_point_detection():
+	if pull_detection_ray.is_colliding() and !pull_cooldown_active:
+		print(pull_detection_ray.get_collision_point(0))
+		if pull_detection_ray.get_collider(0).is_class("StaticBody3D"):
+			can_pull = true
+			current_aimed_pull_point = pull_detection_ray.get_collider(0)
+		else:
+			can_pull = false
+			current_aimed_pull_point = null
+	else:
+		can_pull = false
+		current_aimed_pull_point = null
+
+func _pull_point():
+	print("ATTEMPTED PULLING")
+	if can_pull:
+		%Camera._jump_animation()
+		pull_cooldown_timer = pull_cooldown_time
+		pull_cooldown_active = true
+		var pull_direction = (current_aimed_pull_point.global_position - global_position).normalized()
+		velocity += pull_direction * pull_force
+		target_velocity = velocity

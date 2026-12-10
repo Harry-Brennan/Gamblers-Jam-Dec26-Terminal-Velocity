@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://0okpbwx244l8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ktp3"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_487v6"]
+
+[node name="PullPoint" type="StaticBody3D" unique_id=2122231909]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2020313227]
+shape = SubResource("BoxShape3D_7ktp3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=634316389]
+mesh = SubResource("SphereMesh_487v6")

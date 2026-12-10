@@ -14,6 +14,9 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_5wa8t"]
+size = Vector3(1.75, 1.25, 20)
+
 [sub_resource type="Animation" id="Animation_v0k0e"]
 resource_name = "Jump"
 length = 0.3
@@ -259,6 +262,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="Camera" type="Camera3D" parent="Neck/Head/Eyes" unique_id=2009371993]
 unique_name_in_owner = true
 script = ExtResource("2_q3lat")
+
+[node name="Pull Detection Ray" type="ShapeCast3D" parent="Neck/Head/Eyes/Camera" unique_id=47486156]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10.628598)
+shape = SubResource("BoxShape3D_5wa8t")
+target_position = Vector3(0, 0, 0)
+collision_mask = 36
+collide_with_areas = true
+debug_shape_custom_color = Color(1, 1, 1, 1)
 
 [node name="Camera Animations" type="AnimationPlayer" parent="Neck/Head/Eyes" unique_id=708882685]
 unique_name_in_owner = true

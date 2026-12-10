@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dhgn40q10foj" path="res://texture_07.png" id="3_vs2o0"]
 [ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="4_m67uy"]
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="5_ccpif"]
+[ext_resource type="PackedScene" uid="uid://0okpbwx244l8" path="res://Levels/Pull Point.tscn" id="6_avnf0"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w13fm"]
 panorama = ExtResource("1_w13fm")
@@ -88,3 +89,6 @@ transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 11
 
 [node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("5_ccpif")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -26.835985, 2.3757591, 3.1146355)
+
+[node name="PullPoint" parent="." unique_id=2122231909 instance=ExtResource("6_avnf0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8337903, 10.288963, 10.493767)
