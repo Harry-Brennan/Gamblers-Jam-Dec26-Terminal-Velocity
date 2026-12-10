@@ -42,32 +42,48 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 62.0
-offset_top = -134.0
-offset_right = 272.0
-offset_bottom = 134.0
+offset_top = -217.0
+offset_right = 390.0
+offset_bottom = 217.0
 grow_vertical = 2
 
 [node name="Play Continue Button" parent="Main Menu UI/VBoxContainer" unique_id=259868535 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 64
 text = "START"
 
 [node name="Level Select Button" parent="Main Menu UI/VBoxContainer" unique_id=1417675740 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
-text = "LEVEL SELECT"
+size_flags_vertical = 3
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 64
+text = "LEVEL"
 
 [node name="Options Button" parent="Main Menu UI/VBoxContainer" unique_id=1782194103 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 64
 text = "OPTIONS"
 
 [node name="Quit Button" parent="Main Menu UI/VBoxContainer" unique_id=887379745 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/font_size = 64
 text = "QUIT"
 
 [node name="LevelSelect" parent="." unique_id=1264929879 instance=ExtResource("4_n72od")]
 visible = false
 
 [node name="Options" parent="." unique_id=873813043 instance=ExtResource("5_b61v4")]
-visible = false
+offset_left = 435.0
+offset_top = -100.0
+offset_right = 435.0
+offset_bottom = -100.0
+scale = Vector2(1.25, 1.25)
 
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Play Continue Button" to="Main Menu UI" method="_on_play_continue_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Level Select Button" to="Main Menu UI" method="_on_level_select_button_pressed"]

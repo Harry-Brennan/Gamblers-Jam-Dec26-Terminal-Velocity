@@ -31,8 +31,6 @@ func _ready():
 	$"VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox".button_pressed = PlayerSettings.head_bobbing_enabled
 
 
-func _hide_return_button():
-	$"Return Button".visible = false
 
 func _on_master_volume_slider_value_changed(value):
 	AudioServer.set_bus_volume_linear(0, value)

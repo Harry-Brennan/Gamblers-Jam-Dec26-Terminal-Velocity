@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bvr2eqy6vh4yt"]
 
 [ext_resource type="Script" uid="uid://ch18v7645432o" path="res://UI/Options.gd" id="1_yb41d"]
-[ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="2_0fjul"]
 
 [node name="Options" type="Control" unique_id=873813043]
 z_index = 10
@@ -341,18 +340,6 @@ grow_vertical = 2
 [node name="Head Bobbing Enabled Checkbox" type="CheckBox" parent="VBoxContainer/Head Bobbing Panel/MarginContainer" unique_id=1573366223]
 layout_mode = 2
 
-[node name="Return Button" parent="." unique_id=259868535 instance=ExtResource("2_0fjul")]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = -95.0
-offset_right = 111.0
-offset_bottom = -64.0
-grow_vertical = 0
-text = "RETURN"
-
 [connection signal="value_changed" from="VBoxContainer/Master Volume Panel/MarginContainer/Master Volume Slider" to="." method="_on_master_volume_slider_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/Music Volume Panel/MarginContainer/Music Volume Slider" to="." method="_on_music_volume_slider_value_changed"]
 [connection signal="value_changed" from="VBoxContainer/SFX Volume Panel/MarginContainer/SFX Volume Slider" to="." method="_on_sfx_volume_slider_value_changed"]
@@ -361,4 +348,3 @@ text = "RETURN"
 [connection signal="toggled" from="VBoxContainer/Timer Panel/MarginContainer/Timer Enabled Checkbox" to="." method="_on_timer_enabled_checkbox_toggled"]
 [connection signal="toggled" from="VBoxContainer/Motion Blur Panel/MarginContainer/Motion Blur Enabled Checkbox" to="." method="_on_motion_blur_enabled_checkbox_toggled"]
 [connection signal="toggled" from="VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox" to="." method="_on_head_bobbing_enabled_checkbox_toggled"]
-[connection signal="pressed" from="Return Button" to="." method="_on_return_button_pressed"]

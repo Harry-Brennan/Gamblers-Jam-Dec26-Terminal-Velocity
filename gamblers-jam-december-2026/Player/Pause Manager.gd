@@ -6,7 +6,7 @@ func _ready():
 	if BuildSettings.in_web_build:
 		$"../Pause Menu/VBoxContainer".remove_child($"../Pause Menu/VBoxContainer/Quit Game")
 	
-	$"../Options"._hide_return_button()
+
 
 
 

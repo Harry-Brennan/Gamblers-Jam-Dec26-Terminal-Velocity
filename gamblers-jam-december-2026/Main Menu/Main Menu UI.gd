@@ -24,8 +24,10 @@ func _on_level_select_button_pressed():
 
 
 func _on_options_button_pressed():
-	$"../Options".visible = true
-	$".".visible = false
+	if $"../Options".visible == true:
+		$"../Options".visible = false
+	else:
+		$"../Options".visible = true
 
 
 func _on_level_select_returning_from_level_select():
