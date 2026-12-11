@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbs12lyt28x76"]
 
-[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_eclh3"]
+[ext_resource type="Texture2D" uid="uid://crnecox12xoxx" path="res://Levels/Skyboxes/01_Overcast_Grey_equirect_2048x1024.png" id="1_m6n4q"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_iqcad"]
 [ext_resource type="Material" uid="uid://caleklejuescg" path="res://Levels/Materials/M_Concrete.tres" id="3_e3q57"]
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="4_e4oyg"]
@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="7_m6n4q"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_e3q57"]
-panorama = ExtResource("1_eclh3")
+panorama = ExtResource("1_m6n4q")
 
 [sub_resource type="Sky" id="Sky_e4oyg"]
 sky_material = SubResource("PanoramaSkyMaterial_e3q57")

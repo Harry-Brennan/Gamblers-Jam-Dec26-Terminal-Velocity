@@ -53,8 +53,8 @@ var last_input_direction : Vector2
 #SLIDING
 var sliding : bool = false
 var sliding_collision_height : float = .75
-var collision_lerp_speed = 1
-var sliding_required_velocity = 4
+var collision_lerp_speed = 4
+var sliding_required_velocity = 3
 @onready var sliding_standup_ray = %"Sliding Standup Ray"
 var slide_timer : float
 var slide_max_time : float = 3
