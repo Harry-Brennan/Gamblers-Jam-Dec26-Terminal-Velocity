@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://do3yg2mcxvkry"]
+
+[ext_resource type="Texture2D" uid="uid://ceyrkcqvu847q" path="res://Levels/Textures/Concrete 1.png" id="1_gnxbc"]
+
+[resource]
+albedo_color = Color(0.5132329, 0.5132329, 0.5132329, 1)
+albedo_texture = ExtResource("1_gnxbc")

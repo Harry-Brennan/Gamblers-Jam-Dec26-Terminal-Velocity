@@ -497,10 +497,13 @@ func _footstep_audio():
 		var random_footstep_audio_index = randi() % 3
 		match random_footstep_audio_index:
 			0:
+				$"Footstep Audio 1".pitch_scale = randf_range(0.95,1.05)
 				$"Footstep Audio 1".play()
 			1:
+				$"Footstep Audio 2".pitch_scale = randf_range(0.95,1.05)
 				$"Footstep Audio 2".play()
 			2:
+				$"Footstep Audio 3".pitch_scale = randf_range(0.95,1.05)
 				$"Footstep Audio 3".play()
 	else:
 		footstep_audio_timer = footstep_min_time

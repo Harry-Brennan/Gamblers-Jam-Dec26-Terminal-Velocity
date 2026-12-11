@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bqoxtdw7gdvgk"]
+
+[ext_resource type="Texture2D" uid="uid://uubiwrjyhavb" path="res://Levels/Textures/Brick Wall.png" id="1_hmfml"]
+
+[resource]
+albedo_texture = ExtResource("1_hmfml")

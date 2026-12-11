@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpy1585r2ttpx"]
+
+[ext_resource type="Texture2D" uid="uid://ta1dcaq5ry26" path="res://Levels/Textures/Tiled Floor.png" id="1_ug5g7"]
+
+[resource]
+albedo_texture = ExtResource("1_ug5g7")
