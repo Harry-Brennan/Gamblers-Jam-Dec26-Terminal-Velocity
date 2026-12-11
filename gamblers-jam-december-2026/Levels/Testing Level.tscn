@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://c2to67v55oatp" path="res://BinbunGrass/src/materials/grass_01/grass_01.tres" id="8_fku73"]
 [ext_resource type="ArrayMesh" uid="uid://ck8pe5lhk12wu" path="res://Levels/Models/Bench.obj" id="9_fku73"]
 [ext_resource type="PackedScene" uid="uid://y3ysp7gm58ix" path="res://Levels/Popup Prompt Area.tscn" id="10_f2c7l"]
+[ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="11_ffmtr"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w13fm"]
 panorama = ExtResource("1_w13fm")
@@ -50,6 +51,25 @@ buffer = PackedFloat32Array(-1.07601, 0, -1.20455, 2.39808, 0, 1.61516, 0, 0, 1.
 albedo_color = Color(0.8081667, 0.9361479, 0.9139169, 1)
 metallic = 1.0
 roughness = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6abh"]
+render_priority = 0
+shader = ExtResource("11_ffmtr")
+shader_parameter/height_scale = 0.335
+shader_parameter/wave_speed = 0.36
+shader_parameter/upper_transparency = 1.165
+shader_parameter/global_transparency = 0.99
+shader_parameter/time_factor = Vector2(1, 1)
+shader_parameter/uv1_scale = Vector3(5, 5, 5)
+shader_parameter/uv1_offset = Vector3(5, 5, 5)
+shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
+shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_487v6"]
+material = SubResource("ShaderMaterial_b6abh")
+size = Vector2(8, 8)
+subdivide_width = 120
+subdivide_depth = 120
 
 [node name="TestingLevel" type="Node3D" unique_id=1618193564]
 
@@ -125,7 +145,7 @@ transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 0.
 transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 11.133381)
 
 [node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("5_ccpif")]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -26.835985, 2.3757591, 3.1146355)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -53.00688, 2.3757591, 17.17073)
 
 [node name="PullPoint" parent="." unique_id=2122231909 instance=ExtResource("6_avnf0")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8337903, 10.288963, 8.9254055)
@@ -155,3 +175,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_f2c7l")
 transform = Transform3D(2.955, 0, 0, 0, 2.955, 0, 0, 0, 2.955, 4.548189, 2.0957232, 4.7958364)
 duration = 5.0
 text = "THIS A TESTING PROMPT TO SEE WHAT IT WOULD LOOK LIKE"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1851230309]
+transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
+mesh = SubResource("PlaneMesh_487v6")
