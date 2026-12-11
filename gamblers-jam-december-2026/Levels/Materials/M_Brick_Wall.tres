@@ -4,3 +4,4 @@
 
 [resource]
 albedo_texture = ExtResource("1_hmfml")
+uv1_scale = Vector3(5, 5, 5)
