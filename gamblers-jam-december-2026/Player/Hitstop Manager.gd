@@ -17,4 +17,4 @@ func _process(delta):
 func _disable_hitstop():
 	hitstop_active = false
 	get_tree().paused = false
-	
+	$"../Pull Audio 2".play()

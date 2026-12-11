@@ -13,7 +13,20 @@
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
 [ext_resource type="Script" uid="uid://c7vjmthvetcp3" path="res://Player/Hitstop Manager.gd" id="12_5wa8t"]
 [ext_resource type="Shader" uid="uid://y85qytn1amnm" path="res://Shaders/Speed Lines.gdshader" id="12_p7tob"]
-[ext_resource type="AudioStream" uid="uid://4eo4nqqdgl7v" path="res://UI/Audio/Button Press.wav" id="14_dm7nj"]
+[ext_resource type="AudioStream" uid="uid://bdpdfk3nk5dgv" path="res://Player/Audio/Footstep/Footstep 1.wav" id="14_hqjia"]
+[ext_resource type="AudioStream" uid="uid://c8ia8wlpfub6n" path="res://Player/Audio/Footstep/Footstep 2.wav" id="15_x70vp"]
+[ext_resource type="AudioStream" uid="uid://6jxyuqgms1fj" path="res://Player/Audio/Footstep/Footstep 3.wav" id="16_wo5nf"]
+[ext_resource type="AudioStream" uid="uid://d3qawi2w8ohib" path="res://Player/Audio/Slide/Slide 1.wav" id="17_croik"]
+[ext_resource type="AudioStream" uid="uid://dsa85visglol2" path="res://Player/Audio/Slide/Slide 2.wav" id="18_bgaaw"]
+[ext_resource type="AudioStream" uid="uid://celnpp030pe41" path="res://Player/Audio/Slide/Slide 3.wav" id="19_gv3fu"]
+[ext_resource type="AudioStream" uid="uid://u4i1rg001ysp" path="res://Player/Audio/Player Death.wav" id="20_xu7fl"]
+[ext_resource type="AudioStream" uid="uid://cb8goci0rp6pt" path="res://Player/Audio/High Movement Air.wav" id="21_78fhc"]
+[ext_resource type="AudioStream" uid="uid://d0ex2o7bdk6ko" path="res://Player/Audio/Wall Kick.wav" id="22_4n5ed"]
+[ext_resource type="AudioStream" uid="uid://cnjk4jds6bfeq" path="res://Player/Audio/Pull/Pull.wav" id="23_yf47d"]
+[ext_resource type="AudioStream" uid="uid://clmktytcde01g" path="res://Player/Audio/Pull/Pull After Hitstop.wav" id="24_jvfa1"]
+[ext_resource type="AudioStream" uid="uid://bluorebawnbw1" path="res://Player/Audio/Jump/Jump 1.wav" id="25_ib3vm"]
+[ext_resource type="AudioStream" uid="uid://di2vmxotdeiqr" path="res://Player/Audio/Jump/Jump 2.wav" id="26_vtj8b"]
+[ext_resource type="AudioStream" uid="uid://tgly6pfrxwl2" path="res://Player/Audio/Jump/Jump 3.wav" id="27_rqaa0"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qydi"]
 
@@ -617,40 +630,62 @@ script = ExtResource("12_5wa8t")
 
 [node name="Footstep Audio 1" type="AudioStreamPlayer3D" parent="." unique_id=1010238354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8827184, 0)
-stream = ExtResource("14_dm7nj")
+stream = ExtResource("14_hqjia")
 bus = &"SFX"
 
 [node name="Footstep Audio 2" type="AudioStreamPlayer3D" parent="." unique_id=1075528175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8827184, 0)
-stream = ExtResource("14_dm7nj")
+stream = ExtResource("15_x70vp")
 bus = &"SFX"
 
 [node name="Footstep Audio 3" type="AudioStreamPlayer3D" parent="." unique_id=639122554]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8827184, 0)
-stream = ExtResource("14_dm7nj")
+stream = ExtResource("16_wo5nf")
 bus = &"SFX"
 
 [node name="Slide Audio 1" type="AudioStreamPlayer3D" parent="." unique_id=1264103905]
+stream = ExtResource("17_croik")
 bus = &"SFX"
 
 [node name="Slide Audio 2" type="AudioStreamPlayer3D" parent="." unique_id=1866609270]
+stream = ExtResource("18_bgaaw")
 bus = &"SFX"
 
 [node name="Slide Audio 3" type="AudioStreamPlayer3D" parent="." unique_id=1981561148]
+stream = ExtResource("19_gv3fu")
 bus = &"SFX"
 
 [node name="Death Audio" type="AudioStreamPlayer" parent="." unique_id=1810831943]
+stream = ExtResource("20_xu7fl")
 bus = &"SFX"
 
 [node name="High Speed Whooshing Audio" type="AudioStreamPlayer" parent="." unique_id=1869453316]
+stream = ExtResource("21_78fhc")
+autoplay = true
 bus = &"SFX"
 
 [node name="Wall Kick Audio" type="AudioStreamPlayer3D" parent="." unique_id=1195160374]
+stream = ExtResource("22_4n5ed")
 bus = &"SFX"
 
 [node name="Pull Audio" type="AudioStreamPlayer3D" parent="." unique_id=1384337155]
 process_mode = 3
+stream = ExtResource("23_yf47d")
 bus = &"SFX"
+
+[node name="Pull Audio 2" type="AudioStreamPlayer3D" parent="." unique_id=657850520]
+process_mode = 3
+stream = ExtResource("24_jvfa1")
+bus = &"SFX"
+
+[node name="Jump 1" type="AudioStreamPlayer3D" parent="." unique_id=262159102]
+stream = ExtResource("25_ib3vm")
+
+[node name="Jump 2" type="AudioStreamPlayer3D" parent="." unique_id=31758828]
+stream = ExtResource("26_vtj8b")
+
+[node name="Jump 3" type="AudioStreamPlayer3D" parent="." unique_id=1599586945]
+stream = ExtResource("27_rqaa0")
 
 [connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
 [connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]

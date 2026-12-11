@@ -121,7 +121,7 @@ var high_speed_whooshing_max_volume : float = 0.6
 var high_speed_whooshing_speed_activation : float = 12
 var high_speed_whooshing_max_speed : float = 40
 @onready var high_speed_whooshing_audio = $"High Speed Whooshing Audio"
-var high_speed_lerp_speed : float = 3
+var high_speed_lerp_speed : float = 1
 
 func _physics_process(delta):
 	
@@ -318,6 +318,7 @@ func _update_current_state(_new_state : movement_states):
 
 func _jump():
 	if !jumped or is_on_floor():
+		_jump_audio()
 		%Camera._jump_animation()
 		jumped = true
 		#print(time_on_floor)
@@ -447,7 +448,7 @@ func _wall_kick():
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
 	velocity = (-global_transform.basis.z * (wall_kick_force * 1.1)) + (away_from_wall_direction * (wall_kick_force / 1.5) + Vector3.UP * (wall_kick_force / 1.2))
 	speed_when_started_in_air = velocity
-	$"Wall Kick Audio".position.x = 0.75 if wall_kick_side else -0.75
+	$"Wall Kick Audio".position.x = -0.75 if wall_kick_side else 0.75
 	$"Wall Kick Audio".play()
 	move_and_slide()
 
@@ -474,6 +475,7 @@ func _pull_point():
 		var pull_direction = (current_aimed_pull_point.global_position - global_position).normalized()
 		velocity += pull_direction * pull_force
 		target_velocity = velocity
+		_pull_audio()
 		if current_movement_state == movement_states.Jumping or movement_states.Falling:
 			speed_when_started_in_air = velocity
 		
@@ -481,7 +483,7 @@ func _footstep_audio():
 	if velocity.length() >= footstep_min_speed:
 		var footstep_velocity_normalized = clampf(velocity.length() / footstep_max_speed,0,1)
 		footstep_audio_timer = lerp(footstep_velocity_normalized, footstep_min_time, footstep_max_time)
-		footstep_audio_timer = footstep_audio_timer / 2
+		footstep_audio_timer = (footstep_audio_timer / 2) + footstep_audio_timer * (randf_range(-0.1,0.1))
 		var random_footstep_audio_index = randi() % 3
 		match random_footstep_audio_index:
 			0:
@@ -512,3 +514,12 @@ func _pull_audio():
 	$"Pull Audio".global_position = (current_aimed_pull_point.global_position - global_position).normalized() * 0.75
 	$"Pull Audio".play()
 	
+func _jump_audio():
+	var jump_audio_index = randi() % 3
+	match jump_audio_index:
+		0:
+			$"Jump 1".play()
+		1:
+			$"Jump 2".play()
+		2:
+			$"Jump 3".play()
