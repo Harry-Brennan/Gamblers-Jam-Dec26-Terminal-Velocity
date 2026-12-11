@@ -4,6 +4,9 @@
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_487v6"]
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_rp140"]
+size = Vector2(0.745, 0.265)
+
 [node name="Checkpoint" type="Node3D" unique_id=872184042]
 script = ExtResource("1_631uh")
 
@@ -12,6 +15,10 @@ collision_layer = 2
 
 [node name="Collision" type="CollisionShape3D" parent="Checkpoint Area" unique_id=1997660354]
 shape = SubResource("BoxShape3D_487v6")
-debug_color = Color(0, 0.6, 0.69803923, 1)
+debug_color = Color(0.9427938, 7.6046585e-06, 0.60230446, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=199215009]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, -1)
+mesh = SubResource("PlaneMesh_rp140")
 
 [connection signal="body_shape_entered" from="Checkpoint Area" to="." method="_on_checkpoint_area_body_shape_entered"]

@@ -389,7 +389,7 @@ func _respawn():
 		velocity = Vector3.ZERO
 		global_position = current_checkpoint.global_position
 		global_rotation = current_checkpoint.global_rotation
-		%Camera.target_rotation = Vector2(current_checkpoint.global_rotation.x, current_checkpoint.global_rotation.y)
+		%Camera.target_rotation = Vector2(current_checkpoint.global_rotation.y, current_checkpoint.global_rotation.x)
 	else:#
 		velocity = Vector3.ZERO
 		listening_for_movement_input = true

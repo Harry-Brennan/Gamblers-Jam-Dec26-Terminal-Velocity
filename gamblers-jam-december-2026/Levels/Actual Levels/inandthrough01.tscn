@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://ctrihs7uih3e"]
 
-[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_n41nh"]
+[ext_resource type="Texture2D" uid="uid://bdha2ypwpa6rc" path="res://Levels/Skyboxes/02_Smog_Sunset_equirect_2048x1024.png" id="1_68buu"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_5n1r6"]
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="3_5n1r6"]
 [ext_resource type="Material" uid="uid://caleklejuescg" path="res://Levels/Materials/M_Concrete.tres" id="4_acwrx"]
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="5_68buu"]
-[ext_resource type="Material" uid="uid://t03xffv6mwwq" path="res://Levels/Materials/M_Light_In_Window.tres" id="6_pghn7"]
+[ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="6_pghn7"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_acwrx"]
-panorama = ExtResource("1_n41nh")
+panorama = ExtResource("1_68buu")
 
 [sub_resource type="Sky" id="Sky_68buu"]
 sky_material = SubResource("PanoramaSkyMaterial_acwrx")
@@ -29,7 +29,7 @@ shader_parameter/global_transparency = 0.99
 shader_parameter/time_factor = Vector2(1, 1)
 shader_parameter/uv1_scale = Vector3(5, 5, 5)
 shader_parameter/uv1_offset = Vector3(5, 5, 5)
-shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
+shader_parameter/color1 = Color(0.9764706, 0.38039216, 0, 1)
 shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_th4ba"]
@@ -37,9 +37,6 @@ material = SubResource("ShaderMaterial_te7q0")
 size = Vector2(8, 8)
 subdivide_width = 120
 subdivide_depth = 120
-
-[sub_resource type="QuadMesh" id="QuadMesh_487v6"]
-material = ExtResource("6_pghn7")
 
 [node name="Inandthrough01" type="Node3D" unique_id=1467888705]
 
@@ -49,7 +46,7 @@ material = ExtResource("6_pghn7")
 environment = SubResource("Environment_pghn7")
 
 [node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=2028247345]
-transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, 0, -32, 0)
+transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, 70, -32, -51)
 mesh = SubResource("PlaneMesh_th4ba")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=440728367]
@@ -57,12 +54,13 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5
 light_energy = 0.8
 
 [node name="Player" parent="." unique_id=278132283 instance=ExtResource("3_5n1r6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.801, 0)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=848596985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.425898, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.425898, -1.263916)
 use_collision = true
 collision_layer = 4
-size = Vector3(4.5, 5.5078125, 4.5)
+size = Vector3(4.5, 5.5078125, 7.027832)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2137626523]
@@ -94,10 +92,17 @@ size = Vector3(12.291016, 2.4526367, 10.782227)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D31" type="CSGBox3D" parent="." unique_id=1991803339]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 19.484001, 2.5926857, -49.830315)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 19.484001, 2.5926857, -50.692207)
 use_collision = true
 collision_layer = 4
-size = Vector3(9.444336, 2.4526367, 10.2005005)
+size = Vector3(9.444336, 2.4526367, 8.476715)
+material = ExtResource("4_acwrx")
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="." unique_id=938501353]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 21.934166, 2.5926857, -45.696396)
+use_collision = true
+collision_layer = 4
+size = Vector3(4.5057983, 2.4526367, 2.468338)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="." unique_id=538011723]
@@ -129,10 +134,10 @@ size = Vector3(5.147461, 2.4526367, 11.921387)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D28" type="CSGBox3D" parent="." unique_id=1431029233]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.29999998, 44.36057, -1.4073143, -49.53945)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.29999998, 43.996067, -1.4073143, -49.53945)
 use_collision = true
 collision_layer = 4
-size = Vector3(12.291016, 2.4526367, 10.782227)
+size = Vector3(13.02002, 2.4526367, 10.782227)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="." unique_id=1671268347]
@@ -199,10 +204,10 @@ size = Vector3(25.755005, 5.5078125, 10.376404)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D16" type="CSGBox3D" parent="." unique_id=1525336088]
-transform = Transform3D(-1.0331603e-07, 0, 1, 0, 1, 0, -1, 0, -1.0331603e-07, 64.02354, -2.9349022, -35.816948)
+transform = Transform3D(-1.0331603e-07, 0, 1, 0, 1, 0, -1, 0, -1.0331603e-07, 63.840996, -2.9349022, -35.816948)
 use_collision = true
 collision_layer = 4
-size = Vector3(7.2016907, 5.5078125, 10.376404)
+size = Vector3(7.2016907, 5.5078125, 10.011322)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D23" type="CSGBox3D" parent="." unique_id=598010058]
@@ -276,8 +281,7 @@ size = Vector3(4.5, 5.5078125, 4.5)
 material = ExtResource("4_acwrx")
 
 [node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("5_68buu")]
-transform = Transform3D(3.1824996, 0, -5.512252, 0, 6.365, 0, 5.512252, 0, 3.1824996, 150.07426, 4.319005, -77.63936)
+transform = Transform3D(3.1824996, 0, -5.512252, 0, 6.365, 0, 5.512252, 0, 3.1824996, 150.07426, 2.9996328, -77.63936)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=211971536]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
-mesh = SubResource("QuadMesh_487v6")
+[node name="Checkpoint" parent="." unique_id=872184042 instance=ExtResource("6_pghn7")]
+transform = Transform3D(0.23881128, 0, -6.4355702, 0, 6.439998, 0, 6.4355702, 0, 0.23881128, 66.86819, 0.9885702, -37.112)
