@@ -1,15 +1,51 @@
 [gd_scene format=3 uid="uid://0okpbwx244l8"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_7ktp3"]
+[ext_resource type="ArrayMesh" uid="uid://duvu7aje71hv" path="res://Levels/Models/Pull Hook.obj" id="1_lpcf7"]
+[ext_resource type="Script" uid="uid://qx3m42y4nrdj" path="res://Levels/Pull Point.gd" id="1_mcc36"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_487v6"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ktp3"]
+size = Vector3(1.3, 1.729, 1.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rlxlh"]
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_7uwtt"]
+material = SubResource("StandardMaterial3D_rlxlh")
+
+[sub_resource type="Curve" id="Curve_mcc36"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_av4rb"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [node name="PullPoint" type="StaticBody3D" unique_id=2122231909]
 collision_layer = 32
 collision_mask = 0
+script = ExtResource("1_mcc36")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2020313227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3642578, 0)
 shape = SubResource("BoxShape3D_7ktp3")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=634316389]
-mesh = SubResource("SphereMesh_487v6")
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.28809422, 0)
+mesh = ExtResource("1_lpcf7")
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1130492154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0788128, 0.40254688)
+emitting = false
+lifetime = 0.5
+mesh = SubResource("SphereMesh_7uwtt")
+emission_shape = 1
+emission_sphere_radius = 0.5
+gravity = Vector3(0, 0, 0)
+scale_amount_min = 0.3
+scale_amount_max = 0.65
+scale_amount_curve = SubResource("Curve_mcc36")
+color = Color(0.37802696, 9.775355e-05, 0.37802422, 1)
+hue_variation_min = -0.05
+hue_variation_max = 0.05
+hue_variation_curve = SubResource("Curve_av4rb")

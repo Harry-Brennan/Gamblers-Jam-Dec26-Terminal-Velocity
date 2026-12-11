@@ -456,12 +456,19 @@ func _pull_point_detection():
 	if pull_detection_ray.is_colliding() and !pull_cooldown_active:
 		#print(pull_detection_ray.get_collision_point(0))
 		if pull_detection_ray.get_collider(0).is_class("StaticBody3D"):
+			if current_aimed_pull_point:
+				current_aimed_pull_point._toggle_particles(false)
 			can_pull = true
 			current_aimed_pull_point = pull_detection_ray.get_collider(0)
+			current_aimed_pull_point._toggle_particles(true)
 		else:
+			if current_aimed_pull_point:
+				current_aimed_pull_point._toggle_particles(false)
 			can_pull = false
 			current_aimed_pull_point = null
 	else:
+		if current_aimed_pull_point:
+			current_aimed_pull_point._toggle_particles(false)
 		can_pull = false
 		current_aimed_pull_point = null
 
@@ -483,7 +490,7 @@ func _footstep_audio():
 	if velocity.length() >= footstep_min_speed:
 		var footstep_velocity_normalized = clampf(velocity.length() / footstep_max_speed,0,1)
 		footstep_audio_timer = lerp(footstep_velocity_normalized, footstep_min_time, footstep_max_time)
-		footstep_audio_timer = (footstep_audio_timer / 2) + footstep_audio_timer * (randf_range(-0.1,0.1))
+		footstep_audio_timer = (footstep_audio_timer / 2) + footstep_audio_timer * (randf_range(-0.02,0.02))
 		var random_footstep_audio_index = randi() % 3
 		match random_footstep_audio_index:
 			0:

@@ -98,4 +98,4 @@ transform = Transform3D(5.9, 0, 0, 0, 5.9, 0, 0, 0, 5.9, 14.79576, 3.5944214, 11
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -26.835985, 2.3757591, 3.1146355)
 
 [node name="PullPoint" parent="." unique_id=2122231909 instance=ExtResource("6_avnf0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8337903, 10.288963, 10.493767)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8337903, 10.288963, 8.9254055)
