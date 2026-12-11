@@ -123,6 +123,9 @@ var high_speed_whooshing_max_speed : float = 40
 @onready var high_speed_whooshing_audio = $"High Speed Whooshing Audio"
 var high_speed_lerp_speed : float = 1
 
+#POPUP
+@onready var popup_display = %"Popup Layer"
+
 func _physics_process(delta):
 	
 	if velocity.length() >= high_speed_whooshing_speed_activation:

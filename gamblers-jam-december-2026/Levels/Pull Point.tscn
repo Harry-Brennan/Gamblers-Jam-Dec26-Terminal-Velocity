@@ -6,6 +6,16 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ktp3"]
 size = Vector3(1.3, 1.729, 1.3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fku73"]
+metallic = 0.9
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2c7l"]
+albedo_color = Color(0.5431194, 0.40030584, 1, 1)
+metallic = 0.83
+metallic_specular = 1.0
+roughness = 0.0
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rlxlh"]
 vertex_color_use_as_albedo = true
 
@@ -33,6 +43,8 @@ shape = SubResource("BoxShape3D_7ktp3")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=634316389]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.28809422, 0)
 mesh = ExtResource("1_lpcf7")
+surface_material_override/0 = SubResource("StandardMaterial3D_fku73")
+surface_material_override/1 = SubResource("StandardMaterial3D_f2c7l")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1130492154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0788128, 0.40254688)

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://y3ysp7gm58ix"]
+
+[ext_resource type="Script" uid="uid://bfq67psto7hih" path="res://Levels/popup_prompt_area.gd" id="1_fika4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fika4"]
+
+[node name="PopupPromptArea" type="Area3D" unique_id=1588912671]
+collision_layer = 0
+script = ExtResource("1_fika4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=943947031]
+shape = SubResource("BoxShape3D_fika4")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

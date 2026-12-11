@@ -4,13 +4,14 @@
 [ext_resource type="Script" uid="uid://buyvxftv84qnl" path="res://Player/Camera Controller.gd" id="2_q3lat"]
 [ext_resource type="Script" uid="uid://3vwixo1y2w5v" path="res://Player/Camera_Fade.gd" id="3_tok1r"]
 [ext_resource type="Script" uid="uid://hp40muhr4io1" path="res://Player/Optional_Trackers_Display.gd" id="4_ddoul"]
+[ext_resource type="Script" uid="uid://y5qli33d10q7" path="res://Player/Popup Layer.gd" id="4_x70vp"]
 [ext_resource type="Script" uid="uid://dvt7xh8a8i4mn" path="res://Player/Pause Manager.gd" id="5_8g4oa"]
 [ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="6_6ysni"]
 [ext_resource type="PackedScene" uid="uid://bvr2eqy6vh4yt" path="res://UI/Options.tscn" id="7_vlldt"]
 [ext_resource type="PackedScene" uid="uid://d3os0rgwqimyo" path="res://UI/Level Complete Screen.tscn" id="8_s1rgi"]
 [ext_resource type="Shader" uid="uid://b7ort2a36d022" path="res://Shaders/BG Blur.gdshader" id="8_v0k0e"]
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
-[ext_resource type="Shader" uid="uid://nl45fnxvc2en" path="res://Shaders/Main.gdshader" id="11_hqjia"]
+[ext_resource type="Shader" uid="uid://bpnfmdl11237g" path="res://Shaders/FishEye.gdshader" id="11_hqjia"]
 [ext_resource type="Script" uid="uid://c7vjmthvetcp3" path="res://Player/Hitstop Manager.gd" id="12_5wa8t"]
 [ext_resource type="Shader" uid="uid://y85qytn1amnm" path="res://Shaders/Speed Lines.gdshader" id="12_p7tob"]
 [ext_resource type="AudioStream" uid="uid://bdpdfk3nk5dgv" path="res://Player/Audio/Footstep/Footstep 1.wav" id="14_hqjia"]
@@ -313,6 +314,62 @@ _data = {
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_487v6"]
 
+[sub_resource type="Animation" id="Animation_wo5nf"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Label:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(237, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Label:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(749.93, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_x70vp"]
+resource_name = "Toggle"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Label:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(237, 0, 0, 0.16666667, 0, 237, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Label:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(749.93, 0, 0, 0.16666667, -47.321667, 466, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wo5nf"]
+_data = {
+&"RESET": SubResource("Animation_wo5nf"),
+&"Toggle": SubResource("Animation_x70vp")
+}
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5wa8t"]
 shader = ExtResource("8_v0k0e")
 shader_parameter/strength = 2.00000009174012
@@ -321,9 +378,10 @@ shader_parameter/mix_percentage = 0.0
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p7tob"]
 shader = ExtResource("11_hqjia")
 shader_parameter/fish_intensity = 1.0
+shader_parameter/blur_intensity = 1.0
+shader_parameter/blur_falloff = 0.5
+shader_parameter/blur_samples = 16
 shader_parameter/blur_center = Vector2(0.5, 0.5)
-shader_parameter/blur_power = 0.01
-shader_parameter/sampling_count = 6
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dm7nj"]
 noise_type = 5
@@ -452,6 +510,45 @@ theme_override_font_sizes/font_size = 60
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Popup Layer" type="CanvasLayer" parent="." unique_id=573261914]
+unique_name_in_owner = true
+script = ExtResource("4_x70vp")
+
+[node name="Control" type="Control" parent="Popup Layer" unique_id=1724298030]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_force_pass_scroll_events = false
+
+[node name="Label" type="Label" parent="Popup Layer/Control" unique_id=2121421562]
+custom_minimum_size = Vector2(680, 119)
+custom_maximum_size = Vector2(680, 119)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -339.0
+offset_top = 101.92999
+offset_right = 341.0
+offset_bottom = 220.93
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "DEBUG LABEL FOR SHOWING WHAT WOULD BE SHOWN FOR GIVING A BUTTON PROMPT FOR AN ACTION"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Popup Animation" type="AnimationPlayer" parent="Popup Layer" unique_id=15137423]
+libraries/ = SubResource("AnimationLibrary_wo5nf")
+speed_scale = 3.0
 
 [node name="Level Complete Layer" type="CanvasLayer" parent="." unique_id=1387799350]
 unique_name_in_owner = true
