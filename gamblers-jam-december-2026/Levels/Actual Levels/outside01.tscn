@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://bmxgld6wcvtue"]
 
-[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_j6urg"]
+[ext_resource type="Texture2D" uid="uid://crnecox12xoxx" path="res://Levels/Skyboxes/01_Overcast_Grey_equirect_2048x1024.png" id="1_7dvlb"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_hc6p2"]
 [ext_resource type="Material" uid="uid://do3yg2mcxvkry" path="res://Levels/Materials/M_Darker_Concrete.tres" id="3_jqqof"]
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="4_yx0c4"]
 [ext_resource type="PackedScene" uid="uid://y3ysp7gm58ix" path="res://Levels/Popup Prompt Area.tscn" id="5_yx0c4"]
+[ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="6_lc1uf"]
+[ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="7_7dvlb"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_jqqof"]
-panorama = ExtResource("1_j6urg")
+panorama = ExtResource("1_7dvlb")
 
 [sub_resource type="Sky" id="Sky_yx0c4"]
 sky_material = SubResource("PanoramaSkyMaterial_jqqof")
@@ -43,7 +45,7 @@ subdivide_depth = 120
 environment = SubResource("Environment_lc1uf")
 
 [node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=1273122783]
-transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
+transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, 0.9346733, -43.209446, -17.072514)
 mesh = SubResource("PlaneMesh_n3055")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=86444854]
@@ -107,10 +109,17 @@ size = Vector3(6.422119, 6.5649414, 7.9746094)
 material = ExtResource("3_jqqof")
 
 [node name="CSGBox3D17" type="CSGBox3D" parent="." unique_id=2068248136]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 49, -4.5226026, -168.65483)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 49, -4.5226026, -160.8347)
 use_collision = true
 collision_layer = 4
-size = Vector3(29.640259, 6.5649414, 7.9746094)
+size = Vector3(14, 6.5649414, 7.9746094)
+material = ExtResource("3_jqqof")
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="." unique_id=1926028318]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 49, -4.5226026, -174.8347)
+use_collision = true
+collision_layer = 4
+size = Vector3(14, 6.5649414, 7.9746094)
 material = ExtResource("3_jqqof")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="." unique_id=1447601695]
@@ -196,3 +205,9 @@ material = ExtResource("3_jqqof")
 transform = Transform3D(6.095, 0, 0, 0, 6.095, 0, 0, 0, 6.095, 0, 1.4624171, -8.984)
 duration = 5.0
 text = "press space to jump"
+
+[node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("6_lc1uf")]
+transform = Transform3D(3.735, 0, 0, 0, 3.735, 0, 0, 0, 3.735, 49.125965, 0.636696, -177.54115)
+
+[node name="Checkpoint" parent="." unique_id=872184042 instance=ExtResource("7_7dvlb")]
+transform = Transform3D(7.17, 0, 0, 0, 7.17, 0, 0, 0, 7.17, 45.843925, 0.6670556, -98.725945)
