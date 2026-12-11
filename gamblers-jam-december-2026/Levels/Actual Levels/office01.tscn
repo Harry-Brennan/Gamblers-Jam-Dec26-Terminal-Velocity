@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cbs12lyt28x76"]
+
+[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_eclh3"]
+[ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_iqcad"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_e3q57"]
+panorama = ExtResource("1_eclh3")
+
+[sub_resource type="Sky" id="Sky_e4oyg"]
+sky_material = SubResource("PanoramaSkyMaterial_e3q57")
+
+[sub_resource type="Environment" id="Environment_fvpgp"]
+background_mode = 2
+sky = SubResource("Sky_e4oyg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m6n4q"]
+render_priority = 0
+shader = ExtResource("2_iqcad")
+shader_parameter/height_scale = 0.335
+shader_parameter/wave_speed = 0.36
+shader_parameter/upper_transparency = 1.165
+shader_parameter/global_transparency = 0.99
+shader_parameter/time_factor = Vector2(1, 1)
+shader_parameter/uv1_scale = Vector3(5, 5, 5)
+shader_parameter/uv1_offset = Vector3(5, 5, 5)
+shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
+shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_25mgl"]
+material = SubResource("ShaderMaterial_m6n4q")
+size = Vector2(8, 8)
+subdivide_width = 120
+subdivide_depth = 120
+
+[node name="Office01" type="Node3D" unique_id=1158972381]
+
+[node name="World Environment" type="Node3D" parent="." unique_id=1578561534]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World Environment" unique_id=743813658]
+environment = SubResource("Environment_fvpgp")
+
+[node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=850674041]
+transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
+mesh = SubResource("PlaneMesh_25mgl")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=656396822]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
+light_energy = 0.8

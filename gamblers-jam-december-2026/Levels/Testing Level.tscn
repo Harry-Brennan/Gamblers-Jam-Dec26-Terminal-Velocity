@@ -22,6 +22,25 @@ sky_material = SubResource("PanoramaSkyMaterial_w13fm")
 background_mode = 2
 sky = SubResource("Sky_sj08y")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6abh"]
+render_priority = 0
+shader = ExtResource("11_ffmtr")
+shader_parameter/height_scale = 0.335
+shader_parameter/wave_speed = 0.36
+shader_parameter/upper_transparency = 1.165
+shader_parameter/global_transparency = 0.99
+shader_parameter/time_factor = Vector2(1, 1)
+shader_parameter/uv1_scale = Vector3(5, 5, 5)
+shader_parameter/uv1_offset = Vector3(5, 5, 5)
+shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
+shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_487v6"]
+material = SubResource("ShaderMaterial_b6abh")
+size = Vector2(8, 8)
+subdivide_width = 120
+subdivide_depth = 120
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_487v6"]
 albedo_texture = ExtResource("3_vs2o0")
 uv1_triplanar = true
@@ -52,31 +71,18 @@ albedo_color = Color(0.8081667, 0.9361479, 0.9139169, 1)
 metallic = 1.0
 roughness = 0.7
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b6abh"]
-render_priority = 0
-shader = ExtResource("11_ffmtr")
-shader_parameter/height_scale = 0.335
-shader_parameter/wave_speed = 0.36
-shader_parameter/upper_transparency = 1.165
-shader_parameter/global_transparency = 0.99
-shader_parameter/time_factor = Vector2(1, 1)
-shader_parameter/uv1_scale = Vector3(5, 5, 5)
-shader_parameter/uv1_offset = Vector3(5, 5, 5)
-shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
-shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_487v6"]
-material = SubResource("ShaderMaterial_b6abh")
-size = Vector2(8, 8)
-subdivide_width = 120
-subdivide_depth = 120
-
 [node name="TestingLevel" type="Node3D" unique_id=1618193564]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=570557310]
+[node name="World Environment" type="Node3D" parent="." unique_id=1282294755]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World Environment" unique_id=570557310]
 environment = SubResource("Environment_487v6")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=234464019]
+[node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=1851230309]
+transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
+mesh = SubResource("PlaneMesh_487v6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=234464019]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
 light_energy = 0.8
 
@@ -175,7 +181,3 @@ surface_material_override/0 = SubResource("StandardMaterial3D_f2c7l")
 transform = Transform3D(2.955, 0, 0, 0, 2.955, 0, 0, 0, 2.955, 4.548189, 2.0957232, 4.7958364)
 duration = 5.0
 text = "THIS A TESTING PROMPT TO SEE WHAT IT WOULD LOOK LIKE"
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1851230309]
-transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
-mesh = SubResource("PlaneMesh_487v6")

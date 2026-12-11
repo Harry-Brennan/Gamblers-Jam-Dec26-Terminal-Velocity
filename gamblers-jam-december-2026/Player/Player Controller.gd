@@ -131,7 +131,7 @@ func _physics_process(delta):
 	if velocity.length() >= high_speed_whooshing_speed_activation:
 		high_speed_whooshing_audio.volume_linear = lerp(high_speed_whooshing_audio.volume_linear, clampf(velocity.length() / high_speed_whooshing_max_speed,0,high_speed_whooshing_max_volume), 0.04 * high_speed_lerp_speed)
 	else:
-		high_speed_whooshing_audio.volume_linear = 0
+		high_speed_whooshing_audio.volume_linear = lerp(high_speed_whooshing_audio.volume_linear, 0.0, 0.04 * high_speed_lerp_speed)
 	
 	_pull_point_detection()
 	

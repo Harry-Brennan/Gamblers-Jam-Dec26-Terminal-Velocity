@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ctrihs7uih3e"]
+
+[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_n41nh"]
+[ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_5n1r6"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_acwrx"]
+panorama = ExtResource("1_n41nh")
+
+[sub_resource type="Sky" id="Sky_68buu"]
+sky_material = SubResource("PanoramaSkyMaterial_acwrx")
+
+[sub_resource type="Environment" id="Environment_pghn7"]
+background_mode = 2
+sky = SubResource("Sky_68buu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_te7q0"]
+render_priority = 0
+shader = ExtResource("2_5n1r6")
+shader_parameter/height_scale = 0.335
+shader_parameter/wave_speed = 0.36
+shader_parameter/upper_transparency = 1.165
+shader_parameter/global_transparency = 0.99
+shader_parameter/time_factor = Vector2(1, 1)
+shader_parameter/uv1_scale = Vector3(5, 5, 5)
+shader_parameter/uv1_offset = Vector3(5, 5, 5)
+shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
+shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_th4ba"]
+material = SubResource("ShaderMaterial_te7q0")
+size = Vector2(8, 8)
+subdivide_width = 120
+subdivide_depth = 120
+
+[node name="Inandthrough01" type="Node3D" unique_id=1467888705]
+
+[node name="World Environment" type="Node3D" parent="." unique_id=951965565]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World Environment" unique_id=1029219358]
+environment = SubResource("Environment_pghn7")
+
+[node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=2028247345]
+transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
+mesh = SubResource("PlaneMesh_th4ba")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=440728367]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
+light_energy = 0.8
