@@ -4,13 +4,13 @@
 [ext_resource type="Script" uid="uid://buyvxftv84qnl" path="res://Player/Camera Controller.gd" id="2_q3lat"]
 [ext_resource type="Script" uid="uid://3vwixo1y2w5v" path="res://Player/Camera_Fade.gd" id="3_tok1r"]
 [ext_resource type="Script" uid="uid://hp40muhr4io1" path="res://Player/Optional_Trackers_Display.gd" id="4_ddoul"]
-[ext_resource type="Shader" uid="uid://bpnfmdl11237g" path="res://Shaders/FishEye.gdshader" id="5_0j2ni"]
 [ext_resource type="Script" uid="uid://dvt7xh8a8i4mn" path="res://Player/Pause Manager.gd" id="5_8g4oa"]
 [ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="6_6ysni"]
 [ext_resource type="PackedScene" uid="uid://bvr2eqy6vh4yt" path="res://UI/Options.tscn" id="7_vlldt"]
 [ext_resource type="PackedScene" uid="uid://d3os0rgwqimyo" path="res://UI/Level Complete Screen.tscn" id="8_s1rgi"]
 [ext_resource type="Shader" uid="uid://b7ort2a36d022" path="res://Shaders/BG Blur.gdshader" id="8_v0k0e"]
 [ext_resource type="PackedScene" uid="uid://byv536ndlh60t" path="res://UI/Level Select.tscn" id="9_j23h2"]
+[ext_resource type="Shader" uid="uid://nl45fnxvc2en" path="res://Shaders/Main.gdshader" id="11_hqjia"]
 [ext_resource type="Script" uid="uid://c7vjmthvetcp3" path="res://Player/Hitstop Manager.gd" id="12_5wa8t"]
 [ext_resource type="Shader" uid="uid://y85qytn1amnm" path="res://Shaders/Speed Lines.gdshader" id="12_p7tob"]
 [ext_resource type="AudioStream" uid="uid://bdpdfk3nk5dgv" path="res://Player/Audio/Footstep/Footstep 1.wav" id="14_hqjia"]
@@ -319,12 +319,11 @@ shader_parameter/strength = 2.00000009174012
 shader_parameter/mix_percentage = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_p7tob"]
-shader = ExtResource("5_0j2ni")
+shader = ExtResource("11_hqjia")
 shader_parameter/fish_intensity = 1.0
-shader_parameter/blur_intensity = 1.0
-shader_parameter/blur_falloff = 0.5
-shader_parameter/blur_samples = 16
 shader_parameter/blur_center = Vector2(0.5, 0.5)
+shader_parameter/blur_power = 0.01
+shader_parameter/sampling_count = 6
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dm7nj"]
 noise_type = 5
@@ -680,12 +679,15 @@ bus = &"SFX"
 
 [node name="Jump 1" type="AudioStreamPlayer3D" parent="." unique_id=262159102]
 stream = ExtResource("25_ib3vm")
+bus = &"SFX"
 
 [node name="Jump 2" type="AudioStreamPlayer3D" parent="." unique_id=31758828]
 stream = ExtResource("26_vtj8b")
+bus = &"SFX"
 
 [node name="Jump 3" type="AudioStreamPlayer3D" parent="." unique_id=1599586945]
 stream = ExtResource("27_rqaa0")
+bus = &"SFX"
 
 [connection signal="to_level_select" from="Level Complete Layer/LevelCompleteScreen" to="Level Complete Layer/LevelSelect" method="_on_level_complete_screen_to_level_select"]
 [connection signal="returning_from_level_select" from="Level Complete Layer/LevelSelect" to="Level Complete Layer/LevelCompleteScreen" method="_on_level_select_returning_from_level_select"]
