@@ -40,6 +40,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "MASTER VOLUME"
 vertical_alignment = 1
 
@@ -70,6 +73,9 @@ offset_bottom = 40.0
 [node name="Master Current Volume" type="Label" parent="VBoxContainer/Master Volume Panel/MarginContainer2" unique_id=853958911]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -85,6 +91,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "MUSIC VOLUME"
 vertical_alignment = 1
 
@@ -115,6 +124,9 @@ offset_bottom = 40.0
 [node name="Music Current Volume" type="Label" parent="VBoxContainer/Music Volume Panel/MarginContainer2" unique_id=439593228]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -130,6 +142,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "SFX VOLUME"
 vertical_alignment = 1
 
@@ -160,6 +175,9 @@ offset_bottom = 40.0
 [node name="SFX Current Volume" type="Label" parent="VBoxContainer/SFX Volume Panel/MarginContainer2" unique_id=1639324200]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -181,6 +199,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "LOOK SENSITIVITY"
 vertical_alignment = 1
 
@@ -213,6 +234,9 @@ offset_bottom = 40.0
 [node name="Look Sensitivity Current Value" type="Label" parent="VBoxContainer/Look Sensitivity Panel/MarginContainer2" unique_id=325822938]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -228,6 +252,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "SHOW SPEEDOMETER"
 vertical_alignment = 1
 
@@ -259,6 +286,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "SHOW TIMER"
 vertical_alignment = 1
 
@@ -290,6 +320,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/shadow_offset_x = -2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_outline_size = 11
 text = "HEAD BOBBING"
 vertical_alignment = 1
 

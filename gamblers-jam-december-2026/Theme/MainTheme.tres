@@ -8,14 +8,42 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qu2c6"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_htk7t"]
+bg_color = Color(1, 1, 1, 1)
+border_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jme7d"]
+bg_color = Color(0, 0, 0, 1)
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_05nml"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0fjul"]
 
 [resource]
-Button/constants/outline_size = 10
 Button/styles/focus = SubResource("StyleBoxEmpty_htk7t")
 Button/styles/hover = SubResource("StyleBoxEmpty_jme7d")
 Button/styles/normal = SubResource("StyleBoxEmpty_3kgdn")
 Button/styles/pressed = SubResource("StyleBoxEmpty_qu2c6")
+CheckBox/constants/outline_size = 2
+HSlider/constants/center_grabber = 1
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_htk7t")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_jme7d")
+HSlider/styles/slider = SubResource("StyleBoxFlat_05nml")
 Label/colors/font_shadow_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 0
+Label/constants/shadow_offset_x = -5
+Label/constants/shadow_offset_y = 5
 Label/constants/shadow_outline_size = 11
 Panel/styles/panel = SubResource("StyleBoxEmpty_0fjul")

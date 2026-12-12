@@ -53,6 +53,10 @@ subdivide_depth = 1200
 material = ExtResource("7_87fhq")
 size = Vector3(19.181885, 73.59717, 19.660156)
 
+[sub_resource type="BoxMesh" id="BoxMesh_nklb4"]
+material = ExtResource("7_87fhq")
+size = Vector3(4.9941406, 7.2769775, 5.9033203)
+
 [sub_resource type="BoxMesh" id="BoxMesh_vfaiv"]
 material = ExtResource("5_xq18m")
 size = Vector3(2.6621094, 73.59717, 2.4794922)
@@ -130,6 +134,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 54.0
+offset_bottom = 54.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_fxvm1")
@@ -148,28 +154,28 @@ grow_vertical = 2
 [node name="Play Continue Button" parent="Main Menu UI/VBoxContainer" unique_id=259868535 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/outline_size = 30
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 64
 text = "START"
 
 [node name="Level Select Button" parent="Main Menu UI/VBoxContainer" unique_id=1417675740 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/outline_size = 30
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 64
 text = "LEVEL"
 
 [node name="Options Button" parent="Main Menu UI/VBoxContainer" unique_id=1782194103 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/outline_size = 30
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 64
 text = "OPTIONS"
 
 [node name="Quit Button" parent="Main Menu UI/VBoxContainer" unique_id=887379745 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/outline_size = 30
+theme_override_constants/outline_size = 12
 theme_override_font_sizes/font_size = 64
 text = "QUIT"
 
@@ -187,6 +193,14 @@ scale = Vector2(1.25, 1.25)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=398527291]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -15.9978485, -37, -29.814844)
 mesh = SubResource("BoxMesh_487v6")
+
+[node name="MeshInstance3D64" type="MeshInstance3D" parent="." unique_id=1180960446]
+transform = Transform3D(0.49999997, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, 0.49999997, -22.887268, 0.32459354, -34.71886)
+mesh = SubResource("BoxMesh_nklb4")
+
+[node name="MeshInstance3D65" type="MeshInstance3D" parent="." unique_id=558472855]
+transform = Transform3D(-0.5, 0, -0.8660253, 0, 1, 0, 0.8660253, 0, -0.5, 18.112732, 0.6196985, -37.71886)
+mesh = SubResource("BoxMesh_nklb4")
 
 [node name="MeshInstance3D12" type="MeshInstance3D" parent="." unique_id=1705811400]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -19.287285, -36.840614, -16.584581)
@@ -473,7 +487,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -18.063105, -0.17723846, -22.
 transform = Transform3D(-1.0000001, 0, -1.7320508, 0, 2, 0, 1.7320508, 0, -1.0000001, -14.063105, -0.17723846, -31.783352)
 
 [node name="vending_machine_12" parent="." unique_id=1213073327 instance=ExtResource("17_wnkat")]
-transform = Transform3D(1.4142135, 0, 1.4142135, 0, 2, 0, -1.4142135, 0, 1.4142135, -18.272648, 0, -37.23137)
+transform = Transform3D(0, 0, -1.9999999, 0, 2, 0, 1.9999999, 0, 0, -9.171504, 0, -25.868296)
 
 [node name="carpet_mp_13" parent="." unique_id=706253736 instance=ExtResource("14_xm0pp")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 12.342529, 0, -26.317589)
@@ -495,6 +509,24 @@ transform = Transform3D(2.1213202, 0, -2.1213202, 0, 3, 0, 2.1213202, 0, 2.12132
 
 [node name="vending_machine_13" parent="." unique_id=1870195642 instance=ExtResource("17_wnkat")]
 transform = Transform3D(0.51763815, 0, -1.9318516, 0, 2, 0, 1.9318516, 0, 0.51763815, 40.5816, 3.0758638, 6.753235)
+
+[node name="TITLE" type="Label" parent="." unique_id=869666373]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -501.0
+offset_top = 21.0
+offset_right = -192.0
+offset_bottom = 111.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/shadow_offset_x = -10
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/shadow_outline_size = 16
+theme_override_font_sizes/font_size = 95
+text = "VELOCITY"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Play Continue Button" to="Main Menu UI" method="_on_play_continue_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Level Select Button" to="Main Menu UI" method="_on_level_select_button_pressed"]
