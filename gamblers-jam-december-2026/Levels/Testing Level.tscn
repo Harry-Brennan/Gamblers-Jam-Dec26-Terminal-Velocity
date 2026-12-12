@@ -138,10 +138,17 @@ size = Vector3(33.282227, 1, 30.048828)
 material = SubResource("StandardMaterial3D_487v6")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=67379233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.271332, 7.007144, 2.3425827)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.95932, 7.007144, -5.831032)
 use_collision = true
 collision_layer = 4
-size = Vector3(12.646484, 20.63971, 38.200317)
+size = Vector3(38.02246, 20.63971, 21.853088)
+material = SubResource("StandardMaterial3D_487v6")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=480566068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.04355, 7.007144, 24.168968)
+use_collision = true
+collision_layer = 4
+size = Vector3(32.190918, 20.63971, 21.853088)
 material = SubResource("StandardMaterial3D_487v6")
 
 [node name="Checkpoint" parent="." unique_id=872184042 instance=ExtResource("4_m67uy")]

@@ -55,6 +55,12 @@ var speed_lines_minimum_velocity : float = 6
 var speed_lines_maximum_velocity : float = 25
 var speed_lines_max_density : float = 1
 
+#KICK WALL TILTING
+var kick_wall_tilt_active : bool
+var kick_wall_tilt_direction : bool
+var kick_wall_tilt_max : float = 0.2
+var kick_wall_tilt_speed : float = 1.25
+
 
 func _ready():
 	base_fov = fov
@@ -92,6 +98,12 @@ func _process(delta):
 	else:
 		if is_shaking:
 			_stop_terminal_velocity_shake()
+			
+	if kick_wall_tilt_active:
+		_lerp_kick_wall_tilt()
+	else:
+		if player.current_movement_state != player.movement_states.Sliding:
+			rotation.z = lerp(rotation.z, 0.0, slide_tilt_lerp_speed * delta)
 	
 func _camera_tilt(delta):
 	#print(velocity.x / move_speed)
@@ -191,3 +203,13 @@ func _stop_terminal_velocity_shake():
 func _speed_lines_calculations():
 	%"Speed Lines".material.set_shader_parameter("line_density", lerp(%"Speed Lines".material.get_shader_parameter("line_density"),clampf((0 if player.velocity.length() <= speed_lines_minimum_velocity else player.velocity.length() / speed_lines_maximum_velocity) * speed_lines_max_density, 0, 1), 0.04 * 3))
 	#print(%"Speed Lines".material.get_shader_parameter("line_density"))
+
+func _start_kick_wall_tilt(_direction : bool): # direction when true is right, left when false
+	kick_wall_tilt_active = true
+	kick_wall_tilt_direction = _direction
+
+func _stop_kick_wall_tilt():
+	kick_wall_tilt_active = false
+	
+func _lerp_kick_wall_tilt():
+	rotation.z = lerp(rotation.z, -kick_wall_tilt_max if kick_wall_tilt_direction else kick_wall_tilt_max, kick_wall_tilt_speed * 0.04)

@@ -14,7 +14,7 @@ var current_movement_state : movement_states
 #TARGET VELOCITY
 var target_velocity : Vector3 = Vector3.ZERO
 var ground_target_speed : float = 10.0
-var air_target_speed : float = 0.2
+var air_target_speed : float = 2
 
 var max_target_velocity := Vector3(40,100,40)
 
@@ -22,6 +22,9 @@ var max_target_velocity := Vector3(40,100,40)
 var air_friction : float = 0.02
 var ground_friction : float = 1
 var air_control : float = 1.2
+
+var max_effective_time_in_air : float = 1.5
+var in_air_timer : float
 
 #PERFECT JUMPING
 var time_on_floor
@@ -128,6 +131,9 @@ var high_speed_lerp_speed : float = 1
 
 func _physics_process(delta):
 	
+	if current_movement_state == movement_states.Falling:
+		in_air_timer = clampf(delta + in_air_timer, 0, max_effective_time_in_air)
+	
 	if velocity.length() >= high_speed_whooshing_speed_activation:
 		high_speed_whooshing_audio.volume_linear = lerp(high_speed_whooshing_audio.volume_linear, clampf(velocity.length() / high_speed_whooshing_max_speed,0,high_speed_whooshing_max_volume), 0.04 * high_speed_lerp_speed)
 	else:
@@ -231,18 +237,18 @@ func _physics_process(delta):
 		#VELOCITY SETTING
 		if direction:
 			if current_movement_state == movement_states.Sliding:
-				target_velocity = -global_transform.basis.z * (speed_when_started_slide * 1.25) * ((slide_timer / slide_max_time) + 0.1)
+				target_velocity = -global_transform.basis.z * (speed_when_started_slide * 0.9) * ((slide_timer / slide_max_time) + 0.1)
 			elif is_on_floor():
 				target_velocity.x = direction.x * (move_speed)
 				target_velocity.z = direction.z * (move_speed)
 			else:
-				target_velocity.x = (speed_when_started_in_air.x * 0.4) + (direction.x * (move_speed))
-				target_velocity.z = (speed_when_started_in_air.z * 0.4) + (direction.z * (move_speed))
+				target_velocity.x = (speed_when_started_in_air.x * 0.75) * (1 - in_air_timer / max_effective_time_in_air) + (direction.x * (move_speed))
+				target_velocity.z = (speed_when_started_in_air.z * 0.75) * (1 - in_air_timer / max_effective_time_in_air) + (direction.z * (move_speed))
 				#target_velocity.x = move_toward(target_velocity.x, direction.x * (move_speed * ((velocity.x / 2) + 1) * 2), 0.04 * air_control)
 				#target_velocity.z = move_toward(target_velocity.z, direction.z * (move_speed * ((velocity.z / 2) + 1) * 2), 0.04 * air_control)
 		elif is_on_floor():
 			if current_movement_state == movement_states.Sliding:
-				target_velocity = -global_transform.basis.z * sliding_speed * ((slide_timer / slide_max_time) + 0.1)
+				target_velocity = -global_transform.basis.z * (speed_when_started_slide * 0.9) * ((slide_timer / slide_max_time) + 0.1)
 			else:
 				#print("GROUND FRICION")
 				target_velocity.x = move_toward(velocity.x, 0, 0.04 * ground_friction)
@@ -318,6 +324,7 @@ func _update_current_state(_new_state : movement_states):
 				speed_when_started_in_air = velocity
 			movement_states.Falling:
 				speed_when_started_in_air = velocity
+				in_air_timer = 0
 
 func _jump():
 	if !jumped or is_on_floor():
@@ -435,12 +442,16 @@ func _wall_kick_detection():
 	if can_wall_kick:
 		if wall_kick_ray_left.is_colliding() and !wall_kick_ray_right.is_colliding():
 			wall_kick_side = true
+			%Camera._start_kick_wall_tilt(wall_kick_side)
 		elif wall_kick_ray_right.is_colliding() and !wall_kick_ray_left.is_colliding():
 			wall_kick_side = false
+			%Camera._start_kick_wall_tilt(wall_kick_side)
 		elif wall_kick_ray_left.is_colliding() and wall_kick_ray_right.is_colliding():
 			wall_kick_side = true if abs(wall_kick_ray_left.get_collision_point() - global_position) < abs(wall_kick_ray_right.get_collision_point() - global_position) else false
-	
+			%Camera._start_kick_wall_tilt(wall_kick_side)
 	#print(can_wall_kick)
+	else:
+		%Camera._stop_kick_wall_tilt()
 
 func _wall_kick():
 	
@@ -449,10 +460,13 @@ func _wall_kick():
 	wall_kick_cooldown_timer = wall_kick_cooldown_time
 	wall_kick_cooldown = true
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
-	velocity = (-global_transform.basis.z * (wall_kick_force * 1.1)) + (away_from_wall_direction * (wall_kick_force / 1.5) + Vector3.UP * (wall_kick_force / 1.2))
+	print(away_from_wall_direction)
+	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.1)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 2),0,(away_from_wall_direction.z) * (wall_kick_force * 2)) + Vector3.UP * (wall_kick_force / 1.2))
+	
 	speed_when_started_in_air = velocity
-	$"Wall Kick Audio".position.x = -0.75 if wall_kick_side else 0.75
+	$"Wall Kick Audio".position.x = -3 if wall_kick_side else 3
 	$"Wall Kick Audio".play()
+	%Camera._stop_kick_wall_tilt()
 	move_and_slide()
 
 func _pull_point_detection():
