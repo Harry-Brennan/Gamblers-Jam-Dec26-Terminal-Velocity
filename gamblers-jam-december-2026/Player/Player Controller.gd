@@ -499,7 +499,7 @@ func _pull_point():
 		pull_cooldown_timer = pull_cooldown_time
 		pull_cooldown_active = true
 		var pull_direction = (current_aimed_pull_point.global_position - global_position).normalized()
-		velocity += pull_direction * pull_force
+		velocity += pull_direction * (pull_force * 1.5)
 		target_velocity = velocity
 		_pull_audio()
 		if current_movement_state == movement_states.Jumping or movement_states.Falling:
