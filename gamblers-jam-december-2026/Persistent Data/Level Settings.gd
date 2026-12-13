@@ -8,8 +8,14 @@ var level_times : Array[int]
 var level_restarts : Array[int]
 
 var level_names : Array[String] = [
-	"res://Levels/Testing Level.tscn"
-	
+	"res://Levels/Actual Levels/outside01.tscn",
+	"res://Levels/Actual Levels/office01.tscn",
+	"res://Levels/Actual Levels/inandthrough01.tscn",
+	"res://Levels/Actual Levels/boundaries01.tscn",
+	"res://Levels/Actual Levels/alleys01.tscn",
+	"res://Levels/Actual Levels/pulling01.tscn",
+	"res://Levels/Actual Levels/highabove01.tscn",
+	"res://Levels/Actual Levels/abovetheclouds01.tscn"
 ]
 var current_level_index : int = 0
 

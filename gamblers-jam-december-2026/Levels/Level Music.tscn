@@ -19,7 +19,7 @@ script = ExtResource("1_3kru7")
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=510275687]
 stream = SubResource("AudioStreamRandomizer_1s3jq")
-volume_db = -2.0
+volume_db = -4.0
 autoplay = true
 bus = &"Music"
 

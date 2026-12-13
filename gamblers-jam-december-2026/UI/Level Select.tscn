@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3k0i54bocaxl" path="res://UI/Level Select.gd" id="1_v4k1u"]
 [ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="2_lbek1"]
+[ext_resource type="PackedScene" uid="uid://dv5da28b6jtv7" path="res://Levels/Level Select Button.tscn" id="3_vi0qq"]
 
 [node name="LevelSelect" type="Control" unique_id=1264929879]
 z_index = 10
@@ -24,5 +25,67 @@ offset_right = 100.0
 offset_bottom = -44.0
 grow_vertical = 0
 text = "RETURN"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=133883965]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -302.0
+offset_top = -142.0
+offset_right = 302.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=68954959]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LevelSelectButton" parent="VBoxContainer/HBoxContainer" unique_id=1408837535 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LevelSelectButton2" parent="VBoxContainer/HBoxContainer" unique_id=1850316857 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 1
+
+[node name="LevelSelectButton3" parent="VBoxContainer/HBoxContainer" unique_id=1031597232 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 2
+
+[node name="LevelSelectButton4" parent="VBoxContainer/HBoxContainer" unique_id=180838238 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=1096060017]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LevelSelectButton5" parent="VBoxContainer/HBoxContainer2" unique_id=222488722 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 4
+
+[node name="LevelSelectButton6" parent="VBoxContainer/HBoxContainer2" unique_id=485309404 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 5
+
+[node name="LevelSelectButton7" parent="VBoxContainer/HBoxContainer2" unique_id=734029791 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 6
+
+[node name="LevelSelectButton8" parent="VBoxContainer/HBoxContainer2" unique_id=996878879 instance=ExtResource("3_vi0qq")]
+layout_mode = 2
+size_flags_horizontal = 3
+level_index = 7
 
 [connection signal="pressed" from="Return Button" to="." method="_on_return_button_pressed"]

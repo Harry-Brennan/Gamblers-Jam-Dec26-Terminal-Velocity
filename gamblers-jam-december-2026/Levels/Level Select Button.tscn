@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dv5da28b6jtv7"]
+
+[ext_resource type="PackedScene" uid="uid://b42y1o41wnh0q" path="res://UI/General Button.tscn" id="1_8a70s"]
+[ext_resource type="Script" uid="uid://dgom8q1se2nl4" path="res://Levels/Level Select Button.gd" id="1_w4q4m"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w4q4m"]
+
+[node name="LevelSelectButton" type="Control" unique_id=1408837535]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w4q4m")
+
+[node name="GeneralButton" parent="." unique_id=259868535 instance=ExtResource("1_8a70s")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 64
+
+[node name="Panel" type="Panel" parent="." unique_id=1974020607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_w4q4m")
+
+[connection signal="pressed" from="GeneralButton" to="." method="_on_general_button_pressed"]

@@ -364,11 +364,13 @@ func _land_on_floor():
 	#print(last_velocity.y)
 	if abs(last_velocity.y) >= vertical_velocity_death:
 		_death()
+		print("land death")
 
 func _horizontal_impact_check():
 	#print(last_velocity.length())
 	if last_velocity.length() >= velocity_horizontal_death:
 		_death()
+		print("horizontal death")
 
 func _sliding():
 	time_sliding = 0
@@ -384,6 +386,7 @@ func _end_sliding(_from_ending_sliding : bool):
 	_update_current_state(movement_states.Running if _from_ending_sliding else movement_states.Jumping)
 	if sliding_standup_ray.is_colliding():
 		_death()
+		print("sliding death")
 
 func _death():
 	if current_movement_state != movement_states.Respawning:
@@ -462,7 +465,7 @@ func _wall_kick():
 	wall_kick_cooldown = true
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
 	print(away_from_wall_direction)
-	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.1)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 1.2),0,(away_from_wall_direction.z) * (wall_kick_force * 1.2)) + Vector3.UP * (wall_kick_force / 2.1))
+	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.1)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 1.2),0,(away_from_wall_direction.z) * (wall_kick_force * 1.2)) + Vector3.UP * (wall_kick_force / 1.4))
 	target_velocity = velocity
 	speed_when_started_in_air = velocity
 	$"Wall Kick Audio".pitch_scale = randf_range(0.95,1.05)
@@ -473,7 +476,7 @@ func _wall_kick():
 
 func _pull_point_detection():
 	if pull_detection_ray.is_colliding() and !pull_cooldown_active:
-		print(pull_detection_ray.get_collider(0))
+		#print(pull_detection_ray.get_collider(0))
 		if pull_detection_ray.get_collider(0).is_class("StaticBody3D"):
 			if current_aimed_pull_point:
 				current_aimed_pull_point._toggle_particles(false)

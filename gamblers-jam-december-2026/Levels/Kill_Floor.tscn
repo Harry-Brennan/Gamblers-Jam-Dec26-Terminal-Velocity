@@ -11,6 +11,6 @@ script = ExtResource("1_a4bbl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1429362250]
 shape = SubResource("BoxShape3D_487v6")
-debug_color = Color(0.9617395, 0, 0.5058351, 1)
+debug_color = Color(0.65819955, 1.0107458e-06, 0.33880514, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
