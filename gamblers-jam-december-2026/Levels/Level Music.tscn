@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d4ie3yybj4pw1"]
+
+[ext_resource type="Script" uid="uid://v5yrwcmqixd3" path="res://Levels/Level Music.gd" id="1_3kru7"]
+[ext_resource type="AudioStream" uid="uid://dh2g4nmh6l2cq" path="res://Music/lux-aeterna-frosty-dawn-634725.mp3" id="2_po5xe"]
+[ext_resource type="AudioStream" uid="uid://cxlmqsna1k6a6" path="res://Music/lux-aeterna-good-mood-623245.mp3" id="3_02isq"]
+[ext_resource type="AudioStream" uid="uid://bc0843pvd14u1" path="res://Music/lux-aeterna-liminal-rest-603502.mp3" id="4_hyyxg"]
+[ext_resource type="AudioStream" uid="uid://oqo4oahuiqtg" path="res://Music/lux-aeterna-peaceful-moment-631100.mp3" id="5_byqn2"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1s3jq"]
+playback_mode = 1
+streams_count = 4
+stream_0/stream = ExtResource("2_po5xe")
+stream_1/stream = ExtResource("3_02isq")
+stream_2/stream = ExtResource("4_hyyxg")
+stream_3/stream = ExtResource("5_byqn2")
+
+[node name="LevelMusic" type="Node" unique_id=314809956]
+script = ExtResource("1_3kru7")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=510275687]
+stream = SubResource("AudioStreamRandomizer_1s3jq")
+volume_db = -2.0
+autoplay = true
+bus = &"Music"
+
+[connection signal="finished" from="Music" to="." method="_on_music_finished"]

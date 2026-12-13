@@ -3,10 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://bdha2ypwpa6rc" path="res://Levels/Skyboxes/02_Smog_Sunset_equirect_2048x1024.png" id="1_lq4tj"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_qymkf"]
 [ext_resource type="Material" uid="uid://do3yg2mcxvkry" path="res://Levels/Materials/M_Darker_Concrete.tres" id="3_amm22"]
+[ext_resource type="PackedScene" uid="uid://kg47b1u61mnr" path="res://Levels/Kill_Floor.tscn" id="3_wdkrv"]
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="4_7sj6g"]
 [ext_resource type="PackedScene" uid="uid://y3ysp7gm58ix" path="res://Levels/Popup Prompt Area.tscn" id="5_7sj6g"]
 [ext_resource type="PackedScene" uid="uid://0okpbwx244l8" path="res://Levels/Pull Point.tscn" id="6_ddc1a"]
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="7_lq4tj"]
+[ext_resource type="PackedScene" uid="uid://d4ie3yybj4pw1" path="res://Levels/Level Music.tscn" id="9_by70t"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_amm22"]
 panorama = ExtResource("1_lq4tj")
@@ -47,6 +49,9 @@ environment = SubResource("Environment_ddc1a")
 [node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=1191759603]
 transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
 mesh = SubResource("PlaneMesh_r8ens")
+
+[node name="KillFloor" parent="World Environment/Clouds" unique_id=162957977 instance=ExtResource("3_wdkrv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23312132, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=238399393]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
@@ -143,3 +148,5 @@ transform = Transform3D(0.875, 0, -1.5155444, 0, 1.75, 0, 1.5155444, 0, 0.875, 1
 
 [node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("7_lq4tj")]
 transform = Transform3D(-6.556708e-07, 0, -15, 0, 15, 0, 15, 0, -6.556708e-07, 44.264904, 14.25065, -138.11818)
+
+[node name="LevelMusic" parent="." unique_id=314809956 instance=ExtResource("9_by70t")]

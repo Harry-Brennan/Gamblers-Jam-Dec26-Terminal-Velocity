@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="5_e4oyg"]
 [ext_resource type="PackedScene" uid="uid://y3ysp7gm58ix" path="res://Levels/Popup Prompt Area.tscn" id="6_fvpgp"]
 [ext_resource type="PackedScene" uid="uid://hvnn7oaktnfq" path="res://Levels/Checkpoint.tscn" id="7_m6n4q"]
+[ext_resource type="PackedScene" uid="uid://d4ie3yybj4pw1" path="res://Levels/Level Music.tscn" id="9_xjusx"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_e3q57"]
 panorama = ExtResource("1_m6n4q")
@@ -296,3 +297,5 @@ transform = Transform3D(4.09, 0, 0, 0, 4.09, 0, 0, 0, 4.09, -3.2764387, -1.27699
 
 [node name="Checkpoint2" parent="." unique_id=1993556409 instance=ExtResource("7_m6n4q")]
 transform = Transform3D(4.09, 0, 0, 0, 4.09, 0, 0, 0, 4.09, 3.1985574, -3.2769988, -66.68402)
+
+[node name="LevelMusic" parent="." unique_id=314809956 instance=ExtResource("9_xjusx")]

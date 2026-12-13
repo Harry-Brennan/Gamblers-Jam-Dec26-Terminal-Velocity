@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_ixoq3"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_c2egr"]
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="3_c2egr"]
+[ext_resource type="PackedScene" uid="uid://kg47b1u61mnr" path="res://Levels/Kill_Floor.tscn" id="3_v2mwj"]
 [ext_resource type="Material" uid="uid://do3yg2mcxvkry" path="res://Levels/Materials/M_Darker_Concrete.tres" id="4_knuvy"]
 [ext_resource type="PackedScene" uid="uid://0okpbwx244l8" path="res://Levels/Pull Point.tscn" id="5_qbo47"]
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="6_wu3yy"]
+[ext_resource type="PackedScene" uid="uid://d4ie3yybj4pw1" path="res://Levels/Level Music.tscn" id="8_j152v"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_knuvy"]
 panorama = ExtResource("1_ixoq3")
@@ -46,6 +48,9 @@ environment = SubResource("Environment_wu3yy")
 [node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=1713835597]
 transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
 mesh = SubResource("PlaneMesh_v2mwj")
+
+[node name="KillFloor" parent="World Environment/Clouds" unique_id=162957977 instance=ExtResource("3_v2mwj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19890457, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=1630278581]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
@@ -169,3 +174,5 @@ transform = Transform3D(1.4661865, 0, 0.31669638, 0, 1.5, 0, -0.31669638, 0, 1.4
 
 [node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("6_wu3yy")]
 transform = Transform3D(14.709903, 0, 2.9357722, 0, 15, 0, -2.9357722, 0, 14.709903, -9.69595, 25.2122, -165.38425)
+
+[node name="LevelMusic" parent="." unique_id=314809956 instance=ExtResource("8_j152v")]

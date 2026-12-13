@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://c2to67v55oatp" path="res://BinbunGrass/src/materials/grass_01/grass_01.tres" id="8_ggd0k"]
 [ext_resource type="PackedScene" uid="uid://0okpbwx244l8" path="res://Levels/Pull Point.tscn" id="9_4a3r0"]
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="10_ggd0k"]
+[ext_resource type="PackedScene" uid="uid://d4ie3yybj4pw1" path="res://Levels/Level Music.tscn" id="11_fd6h2"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_iyglv"]
 panorama = ExtResource("1_1ipkd")
@@ -327,3 +328,5 @@ transform = Transform3D(-0.86602545, 0, -0.4999999, 0, 1, 0, 0.4999999, 0, -0.86
 
 [node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("10_ggd0k")]
 transform = Transform3D(-3.1300178, 0, -3.899101, 0, 5, 0, 3.899101, 0, -3.1300178, 2.3273745, 20.334482, 22.125196)
+
+[node name="LevelMusic" parent="." unique_id=314809956 instance=ExtResource("11_fd6h2")]
