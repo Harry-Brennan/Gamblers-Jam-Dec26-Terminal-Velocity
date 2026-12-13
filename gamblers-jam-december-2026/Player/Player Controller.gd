@@ -16,7 +16,7 @@ var target_velocity : Vector3 = Vector3.ZERO
 var ground_target_speed : float = 10.0
 var air_target_speed : float = 2
 
-var max_target_velocity := Vector3(50,100,50)
+var max_target_velocity := Vector3(50,15,50)
 
 #FRICTION
 var air_friction : float = 0.02
@@ -90,10 +90,10 @@ var velocity_horizontal_death : float = 35
 var horizontal_impact_ray_y_clamp : float = 10
 
 #WALL KICKS
-var wall_kick_force : float = 15
+var wall_kick_force : float = 10
 var wall_kick_cooldown : bool = false
 var can_wall_kick : bool = false
-var wall_kick_cooldown_time : float = .75
+var wall_kick_cooldown_time : float = .55
 var wall_kick_cooldown_timer : float
 @onready var wall_kick_ray_right = %"Wall Kick Right"
 @onready var wall_kick_ray_left = %"Wall Kick Left"
@@ -289,6 +289,7 @@ func _physics_process(delta):
 	
 	if wall_kick_cooldown:
 		wall_kick_cooldown_timer -= delta
+		print(wall_kick_cooldown_timer)
 		if wall_kick_cooldown_timer <= 0:
 			wall_kick_cooldown = false
 			
@@ -438,7 +439,7 @@ func _on_jumping_timer_timeout():
 		_update_current_state(movement_states.Falling)
 	
 func _wall_kick_detection():
-	can_wall_kick = !is_on_floor() and !wall_kick_cooldown and wall_kick_ray_left.is_colliding() or wall_kick_ray_right.is_colliding()
+	can_wall_kick = !is_on_floor() and !wall_kick_cooldown and (wall_kick_ray_left.is_colliding() or wall_kick_ray_right.is_colliding())
 	if can_wall_kick:
 		if wall_kick_ray_left.is_colliding() and !wall_kick_ray_right.is_colliding():
 			wall_kick_side = true
@@ -461,9 +462,10 @@ func _wall_kick():
 	wall_kick_cooldown = true
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
 	print(away_from_wall_direction)
-	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.4)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 1.5),0,(away_from_wall_direction.z) * (wall_kick_force * 1.5)) + Vector3.UP * (wall_kick_force / 1.2))
-	
+	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.1)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 1.2),0,(away_from_wall_direction.z) * (wall_kick_force * 1.2)) + Vector3.UP * (wall_kick_force / 2.1))
+	target_velocity = velocity
 	speed_when_started_in_air = velocity
+	$"Wall Kick Audio".pitch_scale = randf_range(0.95,1.05)
 	$"Wall Kick Audio".position.x = -3 if wall_kick_side else 3
 	$"Wall Kick Audio".play()
 	%Camera._stop_kick_wall_tilt()

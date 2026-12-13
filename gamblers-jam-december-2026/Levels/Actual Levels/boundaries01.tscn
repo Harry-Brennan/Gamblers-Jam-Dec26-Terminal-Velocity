@@ -56,128 +56,128 @@ mesh = SubResource("PlaneMesh_sbif1")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
 light_energy = 0.8
 
-[node name="Player" parent="World Environment" unique_id=278132283 instance=ExtResource("3_s01x4")]
+[node name="Player" parent="." unique_id=278132283 instance=ExtResource("3_s01x4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043725014, 1.801001, 0.020994186)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="World Environment" unique_id=969909643]
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=969909643]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043725014, -3.4258971, -10.90027)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 5.5078125, 26.34253)
 material = ExtResource("4_q7h51")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="World Environment" unique_id=1156772019]
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1156772019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043725014, 2.5741029, -44.90027)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 5.5078125, 26.34253)
 material = ExtResource("4_q7h51")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="World Environment" unique_id=1872061989]
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1872061989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.711783, 6.2955384, -16.964968)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 14.950684, 14.213135)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="World Environment" unique_id=1531685177]
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1531685177]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.711783, 12.295538, -48.964966)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 14.950684, 14.213135)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D5" type="CSGBox3D" parent="World Environment" unique_id=1600791182]
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=1600791182]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.288217, 12.295538, -73.964966)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 14.950684, 14.213135)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D8" type="CSGBox3D" parent="World Environment" unique_id=732962221]
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=732962221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7117844, 12.295538, -102.964966)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 14.950684, 14.213135)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D9" type="CSGBox3D" parent="World Environment" unique_id=539554355]
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=539554355]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.30925083, 12.295538, -91.46763)
 use_collision = true
 collision_layer = 4
 size = Vector3(8.652344, 14.950684, 23.510376)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D6" type="CSGBox3D" parent="World Environment" unique_id=256885815]
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=256885815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.767365, 6.564703, -73.964966)
 use_collision = true
 collision_layer = 4
 size = Vector3(17.552979, 3.4890137, 18.639648)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="World Environment" unique_id=1953872731]
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1953872731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.767365, 6.564703, -127.83649)
 use_collision = true
 collision_layer = 4
 size = Vector3(17.552979, 3.4890137, 23.680786)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D10" type="CSGBox3D" parent="World Environment" unique_id=1013086758]
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=1013086758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.442352, 6.564703, -136.32036)
 use_collision = true
 collision_layer = 4
 size = Vector3(42.902954, 3.4890137, 6.713043)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="World Environment" unique_id=709957645]
+[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=709957645]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.442352, 19.03272, -143.32036)
 use_collision = true
 collision_layer = 4
 size = Vector3(42.902954, 28.425049, 6.713043)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D13" type="CSGBox3D" parent="World Environment" unique_id=1742913745]
+[node name="CSGBox3D13" type="CSGBox3D" parent="." unique_id=1742913745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.442352, 19.03272, -129.32036)
 use_collision = true
 collision_layer = 4
 size = Vector3(42.902954, 28.425049, 6.713043)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="World Environment" unique_id=1891980299]
+[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=1891980299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104.13898, 18.564703, -136.32036)
 use_collision = true
 collision_layer = 4
 size = Vector3(26.296204, 3.4890137, 6.713043)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D15" type="CSGBox3D" parent="World Environment" unique_id=1170075096]
+[node name="CSGBox3D15" type="CSGBox3D" parent="." unique_id=1170075096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.28708, 25.382057, -127.01834)
 use_collision = true
 collision_layer = 4
 size = Vector3(7.685547, 10.316284, 6.713043)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D16" type="CSGBox3D" parent="World Environment" unique_id=1908848763]
+[node name="CSGBox3D16" type="CSGBox3D" parent="." unique_id=1908848763]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -126.28708, 25.382057, -146.01834)
 use_collision = true
 collision_layer = 4
 size = Vector3(7.685547, 10.316284, 6.713043)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="CSGBox3D14" type="CSGBox3D" parent="World Environment" unique_id=300096466]
+[node name="CSGBox3D14" type="CSGBox3D" parent="." unique_id=300096466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -153.13898, 18.564703, -136.32036)
 use_collision = true
 collision_layer = 4
 size = Vector3(26.296204, 3.4890137, 27.594727)
 material = SubResource("StandardMaterial3D_sbif1")
 
-[node name="PopupPromptArea" parent="World Environment" unique_id=1588912671 instance=ExtResource("6_yix2l")]
+[node name="PopupPromptArea" parent="." unique_id=1588912671 instance=ExtResource("6_yix2l")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0.05454254, 2.020443, -7.672838)
 duration = 6.0
 text = "Jump whilst against a wall and in the air to wall kick"
 
-[node name="LevelEnd" parent="World Environment" unique_id=417451496 instance=ExtResource("7_yix2l")]
+[node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("7_yix2l")]
 transform = Transform3D(-4.371139e-07, 0, 10, 0, 10, 0, -10, 0, -4.371139e-07, -155.67072, 25.351265, -135.621)
 
-[node name="Checkpoint" parent="World Environment" unique_id=872184042 instance=ExtResource("8_sbif1")]
+[node name="Checkpoint" parent="." unique_id=872184042 instance=ExtResource("8_sbif1")]
 transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, -23.813133, 9.575737, -74.60031)
