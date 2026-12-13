@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://crnecox12xoxx" path="res://Levels/Skyboxes/01_Overcast_Grey_equirect_2048x1024.png" id="1_m6n4q"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_iqcad"]
+[ext_resource type="PackedScene" uid="uid://kg47b1u61mnr" path="res://Levels/Kill_Floor.tscn" id="3_25mgl"]
 [ext_resource type="Material" uid="uid://caleklejuescg" path="res://Levels/Materials/M_Concrete.tres" id="3_e3q57"]
 [ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="4_e4oyg"]
 [ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="5_e4oyg"]
@@ -47,6 +48,9 @@ environment = SubResource("Environment_fvpgp")
 [node name="Clouds" type="MeshInstance3D" parent="World Environment" unique_id=850674041]
 transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, -50.065327, -24.209446, -17.072514)
 mesh = SubResource("PlaneMesh_25mgl")
+
+[node name="KillFloor" parent="World Environment/Clouds" unique_id=162957977 instance=ExtResource("3_25mgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2039038, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=656396822]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)

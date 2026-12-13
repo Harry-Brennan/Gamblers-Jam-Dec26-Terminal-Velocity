@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://c5k08h3tu6we8"]
 
-[ext_resource type="Texture2D" uid="uid://bi10socycj5a" path="res://skybox-day.png" id="1_6606l"]
+[ext_resource type="Texture2D" uid="uid://bdha2ypwpa6rc" path="res://Levels/Skyboxes/02_Smog_Sunset_equirect_2048x1024.png" id="1_lq4tj"]
 [ext_resource type="Shader" uid="uid://dxevjq22u4kvc" path="res://Shaders/Clouds.gdshader" id="2_qymkf"]
+[ext_resource type="Material" uid="uid://do3yg2mcxvkry" path="res://Levels/Materials/M_Darker_Concrete.tres" id="3_amm22"]
+[ext_resource type="PackedScene" uid="uid://r8uq86gy1h17" path="res://Player/Player.tscn" id="4_7sj6g"]
+[ext_resource type="PackedScene" uid="uid://y3ysp7gm58ix" path="res://Levels/Popup Prompt Area.tscn" id="5_7sj6g"]
+[ext_resource type="PackedScene" uid="uid://0okpbwx244l8" path="res://Levels/Pull Point.tscn" id="6_ddc1a"]
+[ext_resource type="PackedScene" uid="uid://1vprj334rrih" path="res://Levels/Level_End.tscn" id="7_lq4tj"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_amm22"]
-panorama = ExtResource("1_6606l")
+panorama = ExtResource("1_lq4tj")
 
 [sub_resource type="Sky" id="Sky_7sj6g"]
 sky_material = SubResource("PanoramaSkyMaterial_amm22")
@@ -23,7 +28,7 @@ shader_parameter/global_transparency = 0.99
 shader_parameter/time_factor = Vector2(1, 1)
 shader_parameter/uv1_scale = Vector3(5, 5, 5)
 shader_parameter/uv1_offset = Vector3(5, 5, 5)
-shader_parameter/color1 = Color(0.78, 0.91, 0.93, 1)
+shader_parameter/color1 = Color(0.96587914, 0.5594331, 0.47627026, 1)
 shader_parameter/color2 = Color(0.71, 0.89, 0.95, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_r8ens"]
@@ -46,3 +51,95 @@ mesh = SubResource("PlaneMesh_r8ens")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=238399393]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
 light_energy = 0.8
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1661640724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5226026, -2.5996094)
+use_collision = true
+collision_layer = 4
+size = Vector3(14.325195, 6.5649414, 20.22168)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1999685331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5226026, -26.107971)
+use_collision = true
+collision_layer = 4
+size = Vector3(23.105469, 6.5649414, 26.843811)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=1378317688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.336651, -45.135498)
+use_collision = true
+collision_layer = 4
+size = Vector3(23.105469, 2.8464355, 13.744202)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=1665527142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.676128, -51.135498)
+use_collision = true
+collision_layer = 4
+size = Vector3(23.105469, 14.34668, 13.744202)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="." unique_id=59725275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.054546356, -61.88182)
+use_collision = true
+collision_layer = 4
+size = Vector3(12.492432, 1.4106445, 11.236847)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=233937215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.336651, -87.1355)
+use_collision = true
+collision_layer = 4
+size = Vector3(23.105469, 2.8464355, 13.744202)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=29548597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.336651, -102.47786)
+use_collision = true
+collision_layer = 4
+size = Vector3(8.049805, 2.8464355, 17.059479)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=1558078337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 5.336651, -133.47786)
+use_collision = true
+collision_layer = 4
+size = Vector3(15.708984, 2.8464355, 5.3251953)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=1684226643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4592285, 15.600201, -138.47786)
+use_collision = true
+collision_layer = 4
+size = Vector3(34.62744, 23.373535, 5.3251953)
+material = ExtResource("3_amm22")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=1489572235]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 36.430443, 5.336651, -138.47786)
+use_collision = true
+collision_layer = 4
+size = Vector3(17.795898, 2.8464355, 27.920364)
+material = ExtResource("3_amm22")
+
+[node name="Player" parent="." unique_id=278132283 instance=ExtResource("4_7sj6g")]
+
+[node name="PopupPromptArea" parent="." unique_id=1588912671 instance=ExtResource("5_7sj6g")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0.033327103, 0.75986814, -15.640379)
+duration = 6.0
+text = "Press LMB when aiming at a hook to pull yourself towards it"
+
+[node name="PullPoint" parent="." unique_id=2122231909 instance=ExtResource("6_ddc1a")]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 13.966, -33.649)
+
+[node name="PullPoint2" parent="." unique_id=1952024466 instance=ExtResource("6_ddc1a")]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 13.966, -66.649)
+
+[node name="PullPoint3" parent="." unique_id=1028374944 instance=ExtResource("6_ddc1a")]
+transform = Transform3D(0.875, 0, -1.5155444, 0, 1.75, 0, 1.5155444, 0, 0.875, 0, 13.966, -124.649)
+
+[node name="PullPoint4" parent="." unique_id=158427236 instance=ExtResource("6_ddc1a")]
+transform = Transform3D(0.875, 0, -1.5155444, 0, 1.75, 0, 1.5155444, 0, 0.875, 18.186533, 13.966, -135.149)
+
+[node name="LevelEnd" parent="." unique_id=417451496 instance=ExtResource("7_lq4tj")]
+transform = Transform3D(-6.556708e-07, 0, -15, 0, 15, 0, 15, 0, -6.556708e-07, 44.264904, 14.25065, -138.11818)
