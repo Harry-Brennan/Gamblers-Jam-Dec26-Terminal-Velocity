@@ -435,7 +435,7 @@ transform = Transform3D(6.25, 0, 0, 0, 6.25, 0, 0, 0, 6.25, -6.124071, -1.574270
 [node name="PopupPromptArea" parent="." unique_id=1588912671 instance=ExtResource("6_fvpgp")]
 transform = Transform3D(3.415, 0, 0, 0, 3.415, 0, 0, 0, 3.415, 0.07494354, 1.1340818, -3.2925897)
 duration = 5.0
-text = "Hold Shift to Slide"
+text = "Hold CTRL / C / MOUSE THUMB BUTTON 2 to Slide"
 
 [node name="Checkpoint" parent="." unique_id=872184042 instance=ExtResource("7_m6n4q")]
 transform = Transform3D(4.09, 0, 0, 0, 4.09, 0, 0, 0, 4.09, -3.2764387, -1.2769988, -66.68402)

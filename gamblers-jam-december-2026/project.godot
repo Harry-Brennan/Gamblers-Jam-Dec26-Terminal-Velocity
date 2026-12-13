@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Gamblers Jam December 2026"
-run/main_scene="uid://d3mx7v6jbtg3f"
+run/main_scene="uid://dt1tnnw2222qc"
 run/enable_alt_space_menu=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

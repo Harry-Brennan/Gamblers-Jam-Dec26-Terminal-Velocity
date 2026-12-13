@@ -152,13 +152,6 @@ offset_right = 390.0
 offset_bottom = 217.0
 grow_vertical = 2
 
-[node name="Play Continue Button" parent="Main Menu UI/VBoxContainer" unique_id=259868535 instance=ExtResource("3_2gs5d")]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/outline_size = 12
-theme_override_font_sizes/font_size = 64
-text = "START"
-
 [node name="Level Select Button" parent="Main Menu UI/VBoxContainer" unique_id=1417675740 instance=ExtResource("3_2gs5d")]
 layout_mode = 2
 size_flags_vertical = 3
@@ -531,7 +524,6 @@ vertical_alignment = 1
 
 [node name="LevelMusic" parent="." unique_id=314809956 instance=ExtResource("18_wnkat")]
 
-[connection signal="pressed" from="Main Menu UI/VBoxContainer/Play Continue Button" to="Main Menu UI" method="_on_play_continue_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Level Select Button" to="Main Menu UI" method="_on_level_select_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Options Button" to="Main Menu UI" method="_on_options_button_pressed"]
 [connection signal="pressed" from="Main Menu UI/VBoxContainer/Quit Button" to="Main Menu UI" method="_on_quit_button_pressed"]

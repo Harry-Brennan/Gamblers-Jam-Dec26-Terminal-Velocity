@@ -53,7 +53,7 @@ transform = Transform3D(52.485, 0, 0, 0, 52.485, 0, 0, 0, 52.485, 70, -32, -51)
 mesh = SubResource("PlaneMesh_th4ba")
 
 [node name="KillFloor" parent="World Environment/Clouds" unique_id=162957977 instance=ExtResource("3_te7q0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24768984, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3026611, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="World Environment" unique_id=440728367]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 5.6011143, 0)
@@ -63,10 +63,10 @@ light_energy = 0.8
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.801, 0)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=848596985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.425898, -1.263916)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.425898, 1.513794)
 use_collision = true
 collision_layer = 4
-size = Vector3(4.5, 5.5078125, 7.027832)
+size = Vector3(4.5, 5.5078125, 12.583252)
 material = ExtResource("4_acwrx")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=2137626523]

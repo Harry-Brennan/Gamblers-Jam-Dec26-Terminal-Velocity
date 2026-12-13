@@ -16,17 +16,17 @@ func _on_return_button_pressed():
 	mouse_sensitivity_changed.emit()
 
 func _ready():
-	$"VBoxContainer/Master Volume Panel/MarginContainer/Master Volume Slider".value = AudioServer.get_bus_volume_linear(0)
-	$"VBoxContainer/Music Volume Panel/MarginContainer/Music Volume Slider".value = AudioServer.get_bus_volume_linear(1)
-	$"VBoxContainer/SFX Volume Panel/MarginContainer/SFX Volume Slider".value = AudioServer.get_bus_volume_linear(2)
-	$"VBoxContainer/Look Sensitivity Panel/MarginContainer/Look Sensitivity Slider".value = PlayerSettings.look_sensitivity
-	$"VBoxContainer/Speed Tracker Panel/MarginContainer/Speed Tracker Enabled Checkbox".button_pressed = PlayerSettings.speed_tracker_enabled
-	$"VBoxContainer/Timer Panel/MarginContainer/Timer Enabled Checkbox".button_pressed = PlayerSettings.timer_enabled
+	$"Panel/VBoxContainer/Master Volume Panel/MarginContainer/Master Volume Slider".value = AudioServer.get_bus_volume_linear(0)
+	$"Panel/VBoxContainer/Music Volume Panel/MarginContainer/Music Volume Slider".value = AudioServer.get_bus_volume_linear(1)
+	$"Panel/VBoxContainer/SFX Volume Panel/MarginContainer/SFX Volume Slider".value = AudioServer.get_bus_volume_linear(2)
+	$"Panel/VBoxContainer/Look Sensitivity Panel/MarginContainer/Look Sensitivity Slider".value = PlayerSettings.look_sensitivity
+	$"Panel/VBoxContainer/Speed Tracker Panel/MarginContainer/Speed Tracker Enabled Checkbox".button_pressed = PlayerSettings.speed_tracker_enabled
+	$"Panel/VBoxContainer/Timer Panel/MarginContainer/Timer Enabled Checkbox".button_pressed = PlayerSettings.timer_enabled
 	%"Master Current Volume".text = str(snappedf(AudioServer.get_bus_volume_linear(0), 0.01))
 	%"Music Current Volume".text = str(snappedf(AudioServer.get_bus_volume_linear(1), 0.01))
 	%"SFX Current Volume".text = str(snappedf(AudioServer.get_bus_volume_linear(2), 0.01))
 	%"Look Sensitivity Current Value".text = str(snappedf(PlayerSettings.look_sensitivity, 0.01))
-	$"VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox".button_pressed = PlayerSettings.head_bobbing_enabled
+	$"Panel/VBoxContainer/Head Bobbing Panel/MarginContainer/Head Bobbing Enabled Checkbox".button_pressed = PlayerSettings.head_bobbing_enabled
 
 
 
