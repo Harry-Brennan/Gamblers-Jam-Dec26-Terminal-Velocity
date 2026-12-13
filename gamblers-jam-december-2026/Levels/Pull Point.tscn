@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://qx3m42y4nrdj" path="res://Levels/Pull Point.gd" id="1_mcc36"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7ktp3"]
-size = Vector3(1.3, 1.729, 1.3)
+size = Vector3(3.1796875, 4.076172, 3.6621094)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fku73"]
 metallic = 0.9

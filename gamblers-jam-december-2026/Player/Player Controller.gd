@@ -103,7 +103,7 @@ var wall_kick_side : bool # true is right false is left
 var current_aimed_pull_point : StaticBody3D
 var pull_cooldown_active : bool
 var pull_cooldown_timer : float
-var pull_cooldown_time : float = 1.5
+var pull_cooldown_time : float = 1
 @onready var pull_detection_ray : ShapeCast3D = %"Pull Detection Ray"
 var pull_force : float = 25
 var can_pull : bool = false
@@ -473,7 +473,7 @@ func _wall_kick():
 
 func _pull_point_detection():
 	if pull_detection_ray.is_colliding() and !pull_cooldown_active:
-		#print(pull_detection_ray.get_collision_point(0))
+		print(pull_detection_ray.get_collider(0))
 		if pull_detection_ray.get_collider(0).is_class("StaticBody3D"):
 			if current_aimed_pull_point:
 				current_aimed_pull_point._toggle_particles(false)
@@ -499,7 +499,7 @@ func _pull_point():
 		pull_cooldown_timer = pull_cooldown_time
 		pull_cooldown_active = true
 		var pull_direction = (current_aimed_pull_point.global_position - global_position).normalized()
-		velocity += pull_direction * (pull_force * 1.5)
+		velocity += pull_direction * (pull_force * 1.2)
 		target_velocity = velocity
 		_pull_audio()
 		if current_movement_state == movement_states.Jumping or movement_states.Falling:
