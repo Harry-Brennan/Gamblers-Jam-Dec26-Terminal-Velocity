@@ -16,14 +16,14 @@ var target_velocity : Vector3 = Vector3.ZERO
 var ground_target_speed : float = 10.0
 var air_target_speed : float = 2
 
-var max_target_velocity := Vector3(40,100,40)
+var max_target_velocity := Vector3(50,100,50)
 
 #FRICTION
 var air_friction : float = 0.02
 var ground_friction : float = 1
 var air_control : float = 1.2
 
-var max_effective_time_in_air : float = 1.5
+var max_effective_time_in_air : float = 2.5
 var in_air_timer : float
 
 #PERFECT JUMPING
@@ -82,11 +82,11 @@ var previous_state : movement_states = movement_states.Running
 var last_velocity : Vector3
 
 #VELOCITY DEATH REQUIREMENTS
-var vertical_velocity_death : float = 25
+var vertical_velocity_death : float = 35
 
 #HORIZONTAL DEATH
 @onready var horizontal_impact_ray = %"Horizontal Impact Ray"
-var velocity_horizontal_death : float = 25
+var velocity_horizontal_death : float = 35
 var horizontal_impact_ray_y_clamp : float = 10
 
 #WALL KICKS
@@ -242,8 +242,8 @@ func _physics_process(delta):
 				target_velocity.x = direction.x * (move_speed)
 				target_velocity.z = direction.z * (move_speed)
 			else:
-				target_velocity.x = (speed_when_started_in_air.x * 0.75) * (1 - in_air_timer / max_effective_time_in_air) + (direction.x * (move_speed))
-				target_velocity.z = (speed_when_started_in_air.z * 0.75) * (1 - in_air_timer / max_effective_time_in_air) + (direction.z * (move_speed))
+				target_velocity.x = (speed_when_started_in_air.x * 0.85) * (1 - in_air_timer / max_effective_time_in_air) + (direction.x * (move_speed / 1.5))
+				target_velocity.z = (speed_when_started_in_air.z * 0.85) * (1 - in_air_timer / max_effective_time_in_air) + (direction.z * (move_speed / 1.5))
 				#target_velocity.x = move_toward(target_velocity.x, direction.x * (move_speed * ((velocity.x / 2) + 1) * 2), 0.04 * air_control)
 				#target_velocity.z = move_toward(target_velocity.z, direction.z * (move_speed * ((velocity.z / 2) + 1) * 2), 0.04 * air_control)
 		elif is_on_floor():
@@ -461,7 +461,7 @@ func _wall_kick():
 	wall_kick_cooldown = true
 	var away_from_wall_direction = (global_position - (wall_kick_ray_left.get_collision_point() if wall_kick_side else wall_kick_ray_right.get_collision_point())).normalized()
 	print(away_from_wall_direction)
-	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.1)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 2),0,(away_from_wall_direction.z) * (wall_kick_force * 2)) + Vector3.UP * (wall_kick_force / 1.2))
+	velocity = ((-global_transform.basis.z * (wall_kick_force * 1.4)) + Vector3((away_from_wall_direction.x) * (wall_kick_force * 1.5),0,(away_from_wall_direction.z) * (wall_kick_force * 1.5)) + Vector3.UP * (wall_kick_force / 1.2))
 	
 	speed_when_started_in_air = velocity
 	$"Wall Kick Audio".position.x = -3 if wall_kick_side else 3
