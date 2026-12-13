@@ -11,11 +11,12 @@ func _ready():
 
 
 func _process(delta):
-	if Input.is_action_just_pressed("Pause"):
-		if paused:
-			_unpause()
-		else:
-			_pause()
+	if %"Level Complete Layer".visible == false:
+		if Input.is_action_just_pressed("Pause"):
+			if paused:
+				_unpause()
+			else:
+				_pause()
 
 func _pause():
 	%"BG Blur".visible = true
